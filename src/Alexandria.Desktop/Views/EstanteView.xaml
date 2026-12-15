@@ -1,0 +1,744 @@
+<UserControl x:Class="Alexandria.Desktop.Views.EstanteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles"
+             xmlns:est="clr-namespace:Alexandria.Desktop.Estante"
+             xmlns:bkp="clr-namespace:Alexandria.Desktop.Backup"
+             x:Name="Visao"
+             Focusable="True" FocusVisualStyle="{x:Null}" AllowDrop="True"
+             UseLayoutRounding="True" SnapsToDevicePixels="True"
+             TextElement.FontFamily="Segoe UI" TextElement.FontSize="14"
+             TextElement.Foreground="#EDE6D6"
+             TextOptions.TextFormattingMode="Ideal"
+             AutomationProperties.Name="Estante">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/DialogosDaEstante.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/BackupDaEstante.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <ImageBrush x:Key="GraoDePapiro" ImageSource="pack://application:,,,/Alexandria;component/Tema/grao.png" TileMode="Tile"
+                        ViewportUnits="Absolute" Viewport="0,0,180,180" Stretch="Fill"/>
+            <LinearGradientBrush x:Key="FeixeDeLuz" StartPoint="0,0.35" EndPoint="1,0.65">
+                <GradientStop Color="#24D9A441" Offset="0"/>
+                <GradientStop Color="#00D9A441" Offset="0.46"/>
+            </LinearGradientBrush>
+
+            <Style x:Key="Rotulo" TargetType="ctl:TextoEspacado">
+                <Setter Property="FontFamily" Value="{StaticResource FonteDisplay}"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Espacamento" Value="0.16"/>
+                <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+            </Style>
+
+            <Style x:Key="TextoDaCapa" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource FonteCapa}"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="Foreground" Value="{Binding Paleta.Texto}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Paleta.Digitalizado}" Value="True">
+                        <Setter Property="FontFamily" Value="{StaticResource FonteCapaDigitalizada}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <DataTemplate x:Key="Capa">
+                <Grid Background="{Binding Paleta.Fundo}" ClipToBounds="True">
+                    <Border Margin="6" BorderBrush="{Binding Paleta.Texto}" BorderThickness="1" Opacity="0.35" IsHitTestVisible="False"/>
+                    <Grid Margin="10,14">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Style="{StaticResource TextoDaCapa}" FontSize="12" LineHeight="15"
+                                   LineStackingStrategy="BlockLineHeight" Text="{Binding TituloDaCapa}" TextTrimming="CharacterEllipsis" MaxHeight="90"/>
+                        <TextBlock Grid.Row="2" Style="{StaticResource TextoDaCapa}" FontSize="9" Opacity="0.85"
+                                   Text="{Binding AutorDaCapa}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                    </Grid>
+                    <Border VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Height="3" Background="{StaticResource Ouro}"
+                            RenderTransformOrigin="0,0" Visibility="{Binding PercentualLido, Converter={StaticResource PercentualParaVisibilidade}}">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="{Binding PercentualLido, Converter={StaticResource PercentualParaFracao}}"/>
+                        </Border.RenderTransform>
+                    </Border>
+                    <Rectangle HorizontalAlignment="Left" Width="1" Fill="#14FFFFFF" IsHitTestVisible="False"/>
+                </Grid>
+            </DataTemplate>
+
+            <!-- Capa pendente (importando ou na fila): espaco reservado neutro, filete tracejado, sem texto. A legenda leva o nome do arquivo. -->
+            <DataTemplate x:Key="CapaPendente">
+                <Grid Background="{StaticResource Pedra}">
+                    <Rectangle Margin="6" Stroke="{StaticResource Tinta3}" StrokeThickness="1" StrokeDashArray="3 3" Opacity="0.6" IsHitTestVisible="False"/>
+                </Grid>
+            </DataTemplate>
+
+            <!-- Sombra em bitmap so para o que nao esta na grade (a capa da faixa Continuar e os avisos); na grade a sombra de contato e pintada pelo painel. -->
+            <Style x:Key="SombraDaCapa" TargetType="Border">
+                <Setter Property="Background" Value="Black"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect ShadowDepth="0" BlurRadius="10" Opacity="0.75" Color="Black"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Item da grade: 120 x 268 = capa 168 + 28 ate a legenda + area de legenda de 72. A capa pressionada vai a 92%. -->
+            <DataTemplate x:Key="ItemDaGrade" DataType="{x:Type est:LivroItemViewModel}">
+                <StackPanel Width="120">
+                    <Grid Height="168">
+                        <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False">
+                            <ContentControl.Style>
+                                <Style TargetType="ContentControl">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource Capa}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding EhPendente}" Value="True">
+                                            <Setter Property="ContentTemplate" Value="{StaticResource CapaPendente}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding EstaPressionada, RelativeSource={RelativeSource AncestorType=ctl:CapaDaGrade}}" Value="True">
+                                            <Setter Property="Opacity" Value="0.92"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ContentControl.Style>
+                        </ContentControl>
+                        <!-- O livro que acaba de entrar vai da capa neutra para a sua cor em 200 ms. -->
+                        <Border x:Name="VeuDeEntrada" Background="{StaticResource Pedra}" IsHitTestVisible="False" Visibility="Collapsed"/>
+                    </Grid>
+                    <TextBlock Margin="0,28,0,0" Text="{Binding Titulo}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Marmore}"
+                               TextWrapping="Wrap" TextTrimming="CharacterEllipsis" LineHeight="17" LineStackingStrategy="BlockLineHeight" MaxHeight="36">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding EhPendente}" Value="True">
+                                        <Setter Property="FontWeight" Value="Normal"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Tinta2}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Margin="0,2,0,0" Text="{Binding Legenda}" FontSize="12" Foreground="{StaticResource Tinta3}" TextTrimming="CharacterEllipsis">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding MostrarAvisoDigitalizado}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding TemLegenda}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <Grid Margin="0,2,0,0" Visibility="{Binding MostrarSeloAlterado, Converter={StaticResource BoolParaVisibilidade}}"
+                          ToolTip="{x:Static est:LivroItemViewModel.DicaDoSeloAlterado}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Width="14" Height="14" Margin="0,1,6,0" VerticalAlignment="Top" TextElement.Foreground="{StaticResource Tinta2}">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcAlterado}"/>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="{x:Static est:LivroItemViewModel.TextoSeloAlterado}" FontSize="12"
+                                   Foreground="{StaticResource Tinta2}" TextWrapping="Wrap"/>
+                    </Grid>
+                    <Grid Margin="0,2,0,0" Visibility="{Binding MostrarSemOPdf, Converter={StaticResource BoolParaVisibilidade}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Width="14" Height="14" Margin="0,1,6,0" VerticalAlignment="Top" TextElement.Foreground="{StaticResource Tinta2}">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcSemPdf}"/>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="{x:Static est:LivroItemViewModel.TextoSemOPdf}" FontSize="12"
+                                   Foreground="{StaticResource Tinta2}" TextWrapping="Wrap"/>
+                    </Grid>
+                    <Grid Margin="0,2,0,0" Visibility="{Binding MostrarAvisoDigitalizado, Converter={StaticResource BoolParaVisibilidade}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Width="14" Height="14" Margin="0,1,6,0" VerticalAlignment="Top" TextElement.Foreground="{StaticResource Tinta2}">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcSemBusca}"/>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="{x:Static est:LivroItemViewModel.TextoDigitalizado}" FontSize="12"
+                                   Foreground="{StaticResource Tinta2}" TextWrapping="Wrap"/>
+                    </Grid>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding EntrouAgora}" Value="True">
+                            <Setter TargetName="VeuDeEntrada" Property="Visibility" Value="Visible"/>
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="VeuDeEntrada" Storyboard.TargetProperty="Opacity" From="1" To="0"
+                                                         Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                        </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <ContextMenu x:Key="MenuDoLivroNaGrade" Style="{StaticResource MenuDoLivro}">
+                <MenuItem Header="Abrir" InputGestureText="Enter" Style="{StaticResource ItemDeMenu}"
+                          Command="{Binding PlacementTarget.DataContext.AbrirCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                <MenuItem Header="Editar informações" InputGestureText="F2" Style="{StaticResource ItemDeMenu}"
+                          Command="{Binding PlacementTarget.DataContext.EditarCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                <Separator/>
+                <MenuItem Header="Remover…" InputGestureText="Del" Style="{StaticResource ItemDeMenuPerigo}"
+                          Command="{Binding PlacementTarget.DataContext.RemoverCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                <!-- Backup em andamento: Editar e Remover ficam desligados e esta linha escreve o motivo (tinta3, 12). -->
+                <MenuItem Style="{StaticResource LinhaDeMotivoDoMenu}"
+                          Header="{Binding PlacementTarget.DataContext.MotivoDoBloqueio, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                          Visibility="{Binding PlacementTarget.DataContext.TemMotivoDoBloqueio, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolParaVisibilidade}}"/>
+            </ContextMenu>
+
+            <Style x:Key="ItemDaGradeContainer" TargetType="ctl:CapaDaGrade">
+                <Setter Property="Focusable" Value="True"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="AutomationProperties.Name" Value="{Binding NomeAcessivel}"/>
+                <Setter Property="ContextMenu" Value="{StaticResource MenuDoLivroNaGrade}"/>
+                <EventSetter Event="MouseLeftButtonUp" Handler="AoSoltarOCliqueNoLivro"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ctl:CapaDaGrade">
+                            <Grid Background="Transparent">
+                                <ContentPresenter/>
+                                <!-- Hover: 1 px tinta3, 2 px de afastamento. Foco: ouro 2 px a 2 px, mais o filete poco de 1 px por fora
+                                     (sobre a tabua o ouro sozinho fica a 1,9:1 do realce da madeira). A capa tem 120 x 168 no alto do item. -->
+                                <Border x:Name="Hover" VerticalAlignment="Top" Margin="-3,-3,-3,0" Height="174" BorderBrush="{StaticResource Tinta3}"
+                                        BorderThickness="1" IsHitTestVisible="False" Visibility="Collapsed"/>
+                                <Border x:Name="Poco" VerticalAlignment="Top" Margin="-5,-5,-5,0" Height="178" BorderBrush="{StaticResource Poco}"
+                                        BorderThickness="1" IsHitTestVisible="False" Visibility="Collapsed"/>
+                                <Border x:Name="Foco" VerticalAlignment="Top" Margin="-4,-4,-4,0" Height="176" BorderBrush="{StaticResource Ouro}"
+                                        BorderThickness="2" IsHitTestVisible="False" Visibility="Collapsed"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Hover" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Foco" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Poco" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Hover" Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding EhLivro}" Value="False">
+                                    <Setter Property="Cursor" Value="Arrow"/>
+                                    <Setter Property="ContextMenu" Value="{x:Null}"/>
+                                    <Setter TargetName="Hover" Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="BotaoDaFaixaContinuar" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocoOuroPorDentro}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Rectangle Fill="{StaticResource Pedra}"/>
+                                <Rectangle Fill="{StaticResource GraoDePapiro}"/>
+                                <Rectangle Fill="{StaticResource FeixeDeLuz}"/>
+                                <Border x:Name="Realce" Background="{StaticResource Realce}" Opacity="0"/>
+                                <ContentPresenter/>
+                                <Border BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Realce" Property="Opacity" Value="0.04"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="IconeDoAviso" TargetType="Path" BasedOn="{StaticResource Icone}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Setter Property="Margin" Value="0,1,16,0"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Icone}" Value="Importar">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Setter Property="Data" Value="{StaticResource IcImportar}"/>
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource Ouro}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Icone}" Value="Lixeira">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Setter Property="Data" Value="{StaticResource IcLixeira}"/>
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource Tinta2}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Icone}" Value="Restaurar">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Setter Property="Data" Value="{StaticResource IcRestaurar}"/>
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource Ouro}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Icone}" Value="SemBusca">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Setter Property="Data" Value="{StaticResource IcSemBusca}"/>
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource Tinta2}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <DataTemplate x:Key="ModeloDoAviso" DataType="{x:Type est:AvisoViewModel}">
+                <Grid Margin="0,8,0,0" MinWidth="360" MaxWidth="520" AutomationProperties.Name="{Binding NomeAcessivel}">
+                    <Border Margin="6,14,6,-2" Style="{StaticResource SombraDaCapa}">
+                        <Border.Effect>
+                            <DropShadowEffect ShadowDepth="0" BlurRadius="20" Opacity="0.85" Color="Black"/>
+                        </Border.Effect>
+                    </Border>
+                    <Border Background="{StaticResource Pedra}" BorderThickness="3,0,0,0" Padding="16,12">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding EhErro}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource Terracota}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Grid.Column="0" Style="{StaticResource IconeDoAviso}"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Titulo}" FontSize="13" Foreground="{StaticResource Marmore}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Detalhe}" FontSize="13" Foreground="{StaticResource Tinta3}" TextWrapping="Wrap"
+                                           Visibility="{Binding TemDetalhe, Converter={StaticResource BoolParaVisibilidade}}"/>
+                                <ItemsControl ItemsSource="{Binding Rodape}" Focusable="False" IsTabStop="False"
+                                              Visibility="{Binding TemRodape, Converter={StaticResource BoolParaVisibilidade}}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="12" Foreground="{StaticResource Tinta3}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                      />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <ItemsControl ItemsSource="{Binding Acoes}" Focusable="False" IsTabStop="False" Margin="-12,8,0,-4"
+                                              Visibility="{Binding TemAcoes, Converter={StaticResource BoolParaVisibilidade}}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type est:AcaoDoAviso}">
+                                            <Button Content="{Binding Rotulo}" Command="{Binding Comando}">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource BotaoFantasmaPequeno}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Estilo}" Value="Secundario">
+                                                                <Setter Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                                                                <Setter Property="Foreground" Value="{StaticResource Ouro}"/>
+                                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                <Setter Property="Margin" Value="12,0,0,0"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                            <Button Grid.Column="2" Style="{StaticResource BotaoIconePequeno}" Margin="16,-2,-8,0" VerticalAlignment="Top"
+                                    Command="{Binding FecharCommand}" AutomationProperties.Name="Fechar aviso" ToolTip="Fechar"
+                                    Visibility="{Binding PodeFechar, Converter={StaticResource BoolParaVisibilidade}}">
+                                <Path Style="{StaticResource Icone}" Data="{StaticResource IcX}"/>
+                            </Button>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <UserControl.InputBindings>
+        <KeyBinding Key="F" Modifiers="Control" Command="{Binding FocarBuscaCommand}"/>
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding ImportarCommand}"/>
+    </UserControl.InputBindings>
+
+    <Grid Background="{StaticResource Noite}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra (56) -->
+        <Border Grid.Row="0" Height="56" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1">
+            <Grid Margin="32,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*" MaxWidth="408"/>
+                    <ColumnDefinition Width="0.01*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" AutomationProperties.Name="ALEXANDRIA">
+                    <Border Width="24" Height="24" UseLayoutRounding="True" SnapsToDevicePixels="True" Background="{StaticResource MarcaFarol24}"/>
+                    <ctl:TextoEspacado Margin="12,0,0,0" Texto="Alexandria" FontFamily="{StaticResource FonteDisplay}" FontSize="15"
+                                       FontWeight="SemiBold" Espacamento="0.14" Foreground="{StaticResource Marmore}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Border Grid.Column="1" Height="32" Margin="48,0,0,0" MinWidth="180" Background="{StaticResource Poco}" BorderThickness="1" CornerRadius="2"
+                        Visibility="{Binding MostrarControlesDaBarra, Converter={StaticResource BoolParaVisibilidade}}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding TemTextoDeBusca}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid Margin="12,0,4,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Path Grid.Column="0" Style="{StaticResource Icone}" Data="{StaticResource IcBusca}" Margin="0,0,8,0"
+                              TextElement.Foreground="{StaticResource Tinta3}"/>
+                        <TextBlock Grid.Column="1" Text="Buscar por título ou autor" FontSize="13" Foreground="{StaticResource Tinta3}" VerticalAlignment="Center"
+                                   IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TemTextoDeBusca}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBox x:Name="CaixaDeBusca" Grid.Column="1" Text="{Binding TextoDeBusca, UpdateSourceTrigger=PropertyChanged}"
+                                 Background="Transparent" BorderThickness="0" Foreground="{StaticResource Marmore}" CaretBrush="{StaticResource Marmore}"
+                                 FontSize="13" VerticalAlignment="Center" Padding="0" FocusVisualStyle="{x:Null}"
+                                 AutomationProperties.Name="Buscar por título ou autor" AutomationProperties.AcceleratorKey="Ctrl+F">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Escape" Command="{Binding LimparBuscaCommand}"/>
+                            </TextBox.InputBindings>
+                        </TextBox>
+                        <TextBlock Grid.Column="2" Text="Ctrl+F" FontSize="12" Foreground="{StaticResource Tinta3}" VerticalAlignment="Center"
+                                   Margin="8,0,4,0" IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TemTextoDeBusca}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding BarraCompacta, ElementName=Visao}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Button Grid.Column="3" Style="{StaticResource BotaoIconePequeno}" Command="{Binding LimparBuscaCommand}"
+                                AutomationProperties.Name="Limpar busca" ToolTip="Limpar busca (Esc)"
+                                Visibility="{Binding TemTextoDeBusca, Converter={StaticResource BoolParaVisibilidade}}">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcX}"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Button x:Name="BotaoOrdenar" Grid.Column="3" Style="{StaticResource BotaoFantasma}" Margin="16,0,0,0" Click="AoClicarEmOrdenar"
+                        AutomationProperties.Name="{Binding RotuloDaOrdenacao}" AutomationProperties.HelpText="Escolher a ordem da lista"
+                        Visibility="{Binding MostrarControlesDaBarra, Converter={StaticResource BoolParaVisibilidade}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Icone}" Data="{StaticResource IcOrdenar}" Margin="0,0,8,0"/>
+                        <TextBlock VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding RotuloDaOrdenacao}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding BarraCompacta, ElementName=Visao}" Value="True">
+                                            <Setter Property="Text" Value="Ordenar"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Viewbox Width="14" Height="14" Margin="8,0,0,0">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcBaixo}"/>
+                        </Viewbox>
+                    </StackPanel>
+                </Button>
+
+                <Grid Grid.Column="4" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <Grid.Style>
+                        <Style TargetType="Grid">
+                            <Setter Property="Visibility" Value="{Binding MostrarControlesDaBarra, Converter={StaticResource BoolParaVisibilidade}}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Backup.MostrarBackupNaBarra}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Button Command="{Binding ImportarCommand}" ToolTip="Importar PDF (Ctrl+O)"
+                            AutomationProperties.Name="Importar PDF" AutomationProperties.AcceleratorKey="Ctrl+O">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource BotaoSecundario}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ImportacaoEmAndamento}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Backup.MostrarBackupNaBarra}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcImportar}" Margin="0,0,8,0"/>
+                            <TextBlock Text="Importar PDF" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Border x:Name="BarraDoBackup" Height="32" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="2" Padding="12,0,4,0"
+                            DataContext="{Binding Backup}" AutomationProperties.Name="{Binding AnuncioDoBackup}"
+                            AutomationProperties.HelpText="{Binding NomeAcessivelDoBackup}" AutomationProperties.LiveSetting="Polite"
+                            Visibility="{Binding MostrarBackupNaBarra, Converter={StaticResource BoolParaVisibilidade}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="BACKUP" FontFamily="{StaticResource FonteDisplay}" FontSize="12" Foreground="{StaticResource Tinta3}"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock FontSize="13" Foreground="{StaticResource Marmore}" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{Binding TextoDoBackup}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding BarraCompacta, ElementName=Visao}" Value="True">
+                                                <Setter Property="Text" Value="{Binding TextoCurtoDoBackup}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <Grid Width="96" Height="4" Margin="12,0,12,0" VerticalAlignment="Center">
+                                <Rectangle Height="2" Fill="{StaticResource Linha}"/>
+                                <Rectangle Height="4" Fill="{StaticResource Ouro}" RenderTransformOrigin="0,0.5">
+                                    <Rectangle.RenderTransform>
+                                        <ScaleTransform ScaleX="{Binding FracaoDoBackup}"/>
+                                    </Rectangle.RenderTransform>
+                                </Rectangle>
+                            </Grid>
+                            <Button x:Name="BotaoCancelarBackup" Style="{StaticResource BotaoFantasmaPequeno}" Content="Cancelar" Command="{Binding CancelarBackupCommand}"
+                                    ToolTip="{Binding DicaDoCancelar}" VerticalAlignment="Center" AutomationProperties.Name="Cancelar o backup"
+                                    Visibility="{Binding PodeCancelarOBackup, Converter={StaticResource BoolParaVisibilidade}}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Height="32" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="2" Padding="12,0,4,0"
+                            AutomationProperties.Name="{Binding TextoDoProgresso}" AutomationProperties.LiveSetting="Polite"
+                            Visibility="{Binding ImportacaoEmAndamento, Converter={StaticResource BoolParaVisibilidade}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding TextoDoProgresso}" FontSize="13" Foreground="{StaticResource Marmore}" VerticalAlignment="Center"/>
+                            <Grid Width="96" Height="4" Margin="12,0,12,0" VerticalAlignment="Center">
+                                <Rectangle Height="2" Fill="{StaticResource Linha}"/>
+                                <Rectangle Height="4" Fill="{StaticResource Ouro}" RenderTransformOrigin="0,0.5">
+                                    <Rectangle.RenderTransform>
+                                        <ScaleTransform ScaleX="{Binding FracaoDoProgresso}"/>
+                                    </Rectangle.RenderTransform>
+                                </Rectangle>
+                            </Grid>
+                            <Button Style="{StaticResource BotaoFantasmaPequeno}" Content="Parar importação" Command="{Binding PararImportacaoCommand}"
+                                    ToolTip="Os arquivos que faltam não entram; os que já entraram ficam" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Mais opcoes: backup, restauracao e pasta da biblioteca. Sempre na barra (tambem na estante vazia); os itens chegam no E6. -->
+                <Button x:Name="BotaoMaisOpcoes" Grid.Column="5" Style="{StaticResource BotaoIcone}" Margin="16,0,0,0" VerticalAlignment="Center"
+                        Click="AoClicarEmMaisOpcoes" ToolTip="Backup, restauração e pasta da biblioteca"
+                        AutomationProperties.Name="Mais opções" AutomationProperties.HelpText="Backup, restauração e pasta da biblioteca">
+                    <Path Style="{StaticResource Icone}" Data="{StaticResource IcMais}"/>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Faixa Continuar (184) -->
+        <Button Grid.Row="1" Height="184" Style="{StaticResource BotaoDaFaixaContinuar}" Command="{Binding AbrirContinuarCommand}"
+                AutomationProperties.Name="{Binding Continuar.NomeAcessivel}"
+                Visibility="{Binding MostrarFaixaContinuar, Converter={StaticResource BoolParaVisibilidade}}">
+            <StackPanel Orientation="Horizontal" Margin="32,0" DataContext="{Binding Continuar}" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Grid Width="100" Height="144">
+                    <Border Style="{StaticResource SombraDaCapa}" Margin="6,12,6,0">
+                        <Border.Effect>
+                            <DropShadowEffect ShadowDepth="0" BlurRadius="20" Opacity="0.85" Color="Black"/>
+                        </Border.Effect>
+                    </Border>
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Capa}" Focusable="False" IsTabStop="False"/>
+                </Grid>
+                <StackPanel Margin="32,0,0,0" VerticalAlignment="Center">
+                    <ctl:TextoEspacado Texto="Continuar" Style="{StaticResource Rotulo}" Foreground="{StaticResource Tinta2}"/>
+                    <TextBlock Margin="0,3,0,0" Text="{Binding Titulo}" FontFamily="{StaticResource FonteDisplay}" FontSize="32" FontWeight="Normal"
+                               LineHeight="35" LineStackingStrategy="BlockLineHeight" Foreground="{StaticResource Marmore}" TextTrimming="CharacterEllipsis" MaxWidth="700"/>
+                    <TextBlock Margin="0,4,0,0" Text="{Binding Autor}" Foreground="{StaticResource Tinta2}"
+                               Visibility="{Binding MostrarAutor, Converter={StaticResource BoolParaVisibilidade}}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,17,0,0" Visibility="{Binding Posicao, Converter={StaticResource TextoParaVisibilidade}}">
+                        <Grid Width="320" Height="4" VerticalAlignment="Center">
+                            <Rectangle Height="2" Fill="{StaticResource Linha}"/>
+                            <Rectangle Height="4" Fill="{StaticResource Ouro}" RenderTransformOrigin="0,0.5">
+                                <Rectangle.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding PercentualLido, Converter={StaticResource PercentualParaFracao}}"/>
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Grid>
+                        <TextBlock Margin="12,0,0,0" Text="{Binding Posicao}" FontSize="13" Foreground="{StaticResource Tinta2}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Margin="0,10,0,0" Text="{Binding Quando}" FontSize="12" Foreground="{StaticResource Tinta2}"
+                               Visibility="{Binding Quando, Converter={StaticResource TextoParaVisibilidade}}"/>
+                </StackPanel>
+            </StackPanel>
+        </Button>
+
+        <!-- Conteudo -->
+        <Grid Grid.Row="2">
+            <TextBlock Text="Abrindo a biblioteca…" Foreground="{StaticResource Tinta3}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       AutomationProperties.LiveSetting="Polite"
+                       Visibility="{Binding MostrarCarregando, Converter={StaticResource BoolParaVisibilidade}}"/>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding MostrarErroDeCarga, Converter={StaticResource BoolParaVisibilidade}}">
+                <TextBlock Text="Não deu para abrir a biblioteca" FontFamily="{StaticResource FonteDisplay}" FontSize="26" HorizontalAlignment="Center"/>
+                <TextBlock Margin="0,12,0,24" Text="{Binding MensagemDeErroDeCarga}" Foreground="{StaticResource Marmore}" HorizontalAlignment="Center"
+                           AutomationProperties.LiveSetting="Assertive"/>
+                <Button Style="{StaticResource BotaoPrimario}" Content="Tentar de novo" HorizontalAlignment="Center" Command="{Binding CarregarCommand}"
+                        ctl:FocoInicial.Ativo="True"/>
+            </StackPanel>
+
+            <!-- Estante vazia: o movel inteiro com um andar vazio; a mensagem e o botao ficam no vao, sobre a noite. -->
+            <ctl:MovelDaEstanteVazia Compacto="{Binding BarraCompacta, ElementName=Visao}"
+                                     Visibility="{Binding MostrarVazia, Converter={StaticResource BoolParaVisibilidade}}">
+                <Grid>
+                    <Rectangle StrokeThickness="1" StrokeDashArray="3 3" Fill="Transparent" SnapsToDevicePixels="True">
+                        <Rectangle.Style>
+                            <Style TargetType="Rectangle">
+                                <Setter Property="Stroke" Value="{StaticResource Linha}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding EstaArrastando, ElementName=Visao}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource Ouro}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="Nenhum livro ainda" FontFamily="{StaticResource FonteDisplay}" FontSize="26" FontWeight="Normal"
+                                   HorizontalAlignment="Center" Foreground="{StaticResource Marmore}"/>
+                        <TextBlock Margin="0,12,0,24" Text="Arraste PDFs para esta janela ou escolha na sua pasta." Foreground="{StaticResource Tinta2}"
+                                   HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                        <Button Style="{StaticResource BotaoPrimario}" Command="{Binding ImportarCommand}" HorizontalAlignment="Center"
+                                AutomationProperties.Name="Importar PDF" AutomationProperties.AcceleratorKey="Ctrl+O">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource Icone}" Data="{StaticResource IcImportar}" Margin="0,0,8,0"/>
+                                <TextBlock Text="Importar PDF" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </ctl:MovelDaEstanteVazia>
+
+            <!-- A estante de madeira: o painel pinta a madeira; o cabecalho rola junto, alinhado com a primeira capa. -->
+            <ctl:GradeDeLivros x:Name="Grade" ItemsSource="{Binding Livros}" SelectionMode="Single" Background="Transparent"
+                               BorderThickness="0" Padding="0,16,0,0" Foreground="{StaticResource Marmore}"
+                               Visibility="{Binding MostrarGrade, Converter={StaticResource BoolParaVisibilidade}}"
+                               ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                               ScrollViewer.CanContentScroll="False" VirtualizingPanel.IsVirtualizing="False"
+                               ItemTemplate="{StaticResource ItemDaGrade}" ItemContainerStyle="{StaticResource ItemDaGradeContainer}"
+                               AutomationProperties.Name="Livros da biblioteca" FocusVisualStyle="{x:Null}">
+                <ctl:GradeDeLivros.Template>
+                    <ControlTemplate TargetType="ctl:GradeDeLivros">
+                        <ScrollViewer Focusable="False" Padding="{TemplateBinding Padding}" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <Grid>
+                                <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                <Grid Height="32" VerticalAlignment="Top" HorizontalAlignment="Left" IsHitTestVisible="False"
+                                      Margin="{Binding XDaPrimeiraCapa, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoubleParaMargemEsquerda}}">
+                                    <ctl:TextoEspacado Style="{StaticResource Rotulo}" Texto="{Binding CabecalhoDaLista}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                        </ScrollViewer>
+                    </ControlTemplate>
+                </ctl:GradeDeLivros.Template>
+                <ctl:GradeDeLivros.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ctl:PainelDePrateleira Compacto="{Binding BarraCompacta, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                    </ItemsPanelTemplate>
+                </ctl:GradeDeLivros.ItemsPanel>
+            </ctl:GradeDeLivros>
+
+            <!-- Arrastando arquivos sobre a estante com livros: veu, contorno tracejado ouro e a etiqueta (ESTANTE-MADEIRA.md secao 3). -->
+            <Grid x:Name="SolteParaImportar" Margin="16,12,16,16" Background="#B805090F" IsHitTestVisible="False" Visibility="Collapsed"
+                  AutomationProperties.Name="Solte para importar">
+                <Rectangle Stroke="{StaticResource Ouro}" StrokeThickness="1" StrokeDashArray="3 3" SnapsToDevicePixels="True"/>
+                <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="{StaticResource Pedra}" BorderBrush="{StaticResource Linha}"
+                        BorderThickness="1" Padding="16,10">
+                    <Border.Effect>
+                        <DropShadowEffect ShadowDepth="8" Direction="270" BlurRadius="20" Opacity="0.85" Color="#03060C"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Icone}" Data="{StaticResource IcImportar}" Margin="0,0,8,0" TextElement.Foreground="{StaticResource Ouro}"/>
+                        <TextBlock Text="Solte para importar" FontSize="14" Foreground="{StaticResource Marmore}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Backup ou restauracao em andamento: o arrastar de PDF e recusado. Veu com contorno tracejado em tinta3 e a etiqueta do motivo
+                 (BACKUP-RESTAURACAO.md 4.4, backup-bloqueio-arrastar). -->
+            <Grid x:Name="ArrasteBloqueadoVeu" Margin="16,12,16,16" Background="{StaticResource VeuDoDialogo}" IsHitTestVisible="False" Visibility="Collapsed"
+                  AutomationProperties.Name="{Binding TextoDoVeuBloqueado}">
+                <Rectangle Stroke="{StaticResource Tinta3}" StrokeThickness="1" StrokeDashArray="3 3" SnapsToDevicePixels="True"/>
+                <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="{StaticResource Pedra}" BorderBrush="{StaticResource Linha}"
+                        BorderThickness="1" Padding="16,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Icone}" Data="{StaticResource IcImportar}" Margin="0,0,8,0" TextElement.Foreground="{StaticResource Tinta2}"/>
+                        <TextBlock Text="{Binding TextoDoVeuBloqueado}" FontSize="14" Foreground="{StaticResource Marmore}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <StackPanel Margin="32,96,32,0" VerticalAlignment="Top" AutomationProperties.LiveSetting="Polite"
+                        Visibility="{Binding MostrarBuscaSemResultado, Converter={StaticResource BoolParaVisibilidade}}">
+                <TextBlock Text="{Binding TextoDaBuscaSemResultado}" Foreground="{StaticResource Marmore}" TextWrapping="Wrap"/>
+                <TextBlock Margin="0,4,0,0" Text="Para buscar dentro de um livro, abra-o e use Ctrl+F." Foreground="{StaticResource Tinta2}" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Avisos (canto inferior direito, 32/24) -->
+        <ItemsControl Grid.Row="0" Grid.RowSpan="3" x:Name="ListaDeAvisos" ItemsSource="{Binding Avisos.Ativos}" ItemTemplate="{StaticResource ModeloDoAviso}"
+                      HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,32,24" Focusable="False"
+                      AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="Avisos"/>
+
+        <!-- Anuncio (leitor de tela) de "Remover indisponivel ate o backup terminar" quando Del e pressionado numa capa; sem texto visivel. -->
+        <TextBlock x:Name="AnuncioDeAcaoIndisponivel" Grid.Row="0" Width="0" Height="0" Focusable="False" IsHitTestVisible="False"
+                   AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+
+        <!-- O dialogo modal fica na camada da janela principal (CamadaDeDialogos): serve a Estante e o Leitor. -->
+    </Grid>
+</UserControl>

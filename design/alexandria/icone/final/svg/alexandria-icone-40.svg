@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" shape-rendering="geometricPrecision">
+<title>ALEXANDRIA, icone do sistema, 40 px (desenho proprio na grade de 40)</title>
+<path d="M7 2H33L38 7V33L33 38H7L2 33V7Z" fill="#0E1726"/><path d="M7.2 2.5H32.8L37.5 7.2V32.8L32.8 37.5H7.2L2.5 32.8V7.2Z" fill="none" stroke="#33405F"/>
+<rect x="9" y="33" width="22" height="2" fill="#B7AE9C"/>
+<path d="M12.5 33L14 20H26L27.5 33Z" fill="#B7AE9C"/>
+<rect x="19" y="24" width="2" height="5" fill="#0E1726"/>
+<rect x="13" y="18" width="14" height="2" fill="#EDE6D6"/>
+<path d="M15.5 18L16 12H24L24.5 18Z" fill="#D3CBB9"/>
+<rect x="15" y="11" width="10" height="1" fill="#EDE6D6"/>
+<rect x="17" y="7" width="6" height="4" fill="#EDE6D6"/>
+<rect x="18" y="8" width="4" height="2" fill="#D9A441"/>
+<path d="M16.5 7L20 4L23.5 7Z" fill="#EDE6D6"/>
+</svg>

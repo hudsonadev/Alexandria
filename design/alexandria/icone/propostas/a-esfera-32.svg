@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>ALEXANDRIA, proposta A, 32 px</title>
+<path d="M5 1H27L31 5V27L27 31H5L1 27V5Z" fill="#0E1726"/><path d="M5.2 1.5H26.8L30.5 5.2V26.8L26.8 30.5H5.2L1.5 26.8V5.2Z" fill="none" stroke="#33405F"/>
+<g fill="none">
+<rect x="15" y="3" width="2" height="22" fill="#EDE6D6"/>
+<circle cx="16" cy="14" r="8" stroke="#EDE6D6" stroke-width="1.6"/>
+<path d="M8 14A8 2.6 0 0 0 24 14" stroke="#D9A441" stroke-width="2.2" transform="rotate(-24 16 14)"/>
+</g>
+<rect x="11" y="25" width="10" height="2" fill="#EDE6D6"/>
+</svg>

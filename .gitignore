@@ -1,0 +1,40 @@
+# Build
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Amostra de PDFs do gestor (somente leitura, não versionar)
+livros/
+
+# PoCs: dependências e saídas geradas
+poc/**/node_modules/
+poc/**/out/
+poc/**/*.db
+poc/**/*.db-wal
+poc/**/*.db-shm
+
+# Dados locais e segredos
+*.alexandria-backup
+.env
+# Configuracao local dos agentes (nao versionada)
+.claude/
+poc/**/data/
+poc/**/data-*/
+poc/**/node_modules/
+
+# Testes: copias de trabalho temporarias e PDFs gerados (as fixtures sinteticas sao geradas em memoria)
+alexandria-tests/
+tests/fixtures/**/*.pdf
+
+# Saida de tools/publicar.ps1 (E7-4): pastas publicadas, nunca versionadas
+artefatos/
+
+# Experimentos (PoCs) e imagens de referencia: material de trabalho, nao versionado
+poc/
+referencias/
+
+# Memoria e instrucoes do fluxo de agentes (locais, nao versionadas)
+memory/
+CLAUDE.md

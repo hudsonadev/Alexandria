@@ -1,0 +1,353 @@
+{
+  "formato": 1,
+  "livro": "1984.pdf",
+  "totalPaginas": 346,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "1984-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "líquida",
+      "paginas": [
+        66,
+        137
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "liquida",
+      "paginas": [
+        66,
+        137
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "LÍQUIDA",
+      "paginas": [
+        66,
+        137
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "minúsculas",
+      "paginas": [
+        41
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "minusculas",
+      "paginas": [
+        41
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "MINÚSCULAS",
+      "paginas": [
+        41
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "repetidas",
+      "paginas": [
+        32
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "repetidas",
+      "paginas": [
+        32
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "REPETIDAS",
+      "paginas": [
+        32
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "dedicava",
+      "paginas": [
+        60,
+        62
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "dedicava",
+      "paginas": [
+        60,
+        62
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "DEDICAVA",
+      "paginas": [
+        60,
+        62
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Índia",
+      "paginas": [
+        40,
+        54,
+        155,
+        201
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "india",
+      "paginas": [
+        40,
+        54,
+        155,
+        201
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "ÍNDIA",
+      "paginas": [
+        40,
+        54,
+        155,
+        201
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Antissexo",
+      "paginas": [
+        23,
+        62,
+        82,
+        135,
+        141,
+        143,
+        144
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "antissexo",
+      "paginas": [
+        23,
+        62,
+        82,
+        135,
+        141,
+        143,
+        144
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "ANTISSEXO",
+      "paginas": [
+        23,
+        62,
+        82,
+        135,
+        141,
+        143,
+        144
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"fácil acreditar nela A\"",
+      "paginas": [
+        219
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"facil acreditar nela a\"",
+      "paginas": [
+        219
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"FÁCIL ACREDITAR NELA A\"",
+      "paginas": [
+        219
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"é sempre visto com\"",
+      "paginas": [
+        211
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"e sempre visto com\"",
+      "paginas": [
+        211
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "1984-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"É SEMPRE VISTO COM\"",
+      "paginas": [
+        211
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

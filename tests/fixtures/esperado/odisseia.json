@@ -1,0 +1,458 @@
+{
+  "formato": 1,
+  "livro": "odisseia.pdf",
+  "totalPaginas": 969,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "odisseia-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "sólidos",
+      "paginas": [
+        878
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "solidos",
+      "paginas": [
+        878
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "SÓLIDOS",
+      "paginas": [
+        878
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "esqueçamos",
+      "paginas": [
+        156
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "esquecamos",
+      "paginas": [
+        156
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "ESQUEÇAMOS",
+      "paginas": [
+        156
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "tangendo",
+      "paginas": [
+        131
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "tangendo",
+      "paginas": [
+        131
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "TANGENDO",
+      "paginas": [
+        131
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "lavasse",
+      "paginas": [
+        270,
+        397
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "lavasse",
+      "paginas": [
+        270,
+        397
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "LAVASSE",
+      "paginas": [
+        270,
+        397
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Circe",
+      "paginas": [
+        4,
+        9,
+        15,
+        317,
+        329,
+        371,
+        381,
+        386,
+        388,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        397,
+        398,
+        399,
+        401,
+        402,
+        403,
+        405,
+        406,
+        409,
+        410,
+        411,
+        412,
+        413,
+        416,
+        458,
+        459,
+        460,
+        468,
+        469,
+        474,
+        477,
+        478,
+        480,
+        898
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "circe",
+      "paginas": [
+        4,
+        9,
+        15,
+        317,
+        329,
+        371,
+        381,
+        386,
+        388,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        397,
+        398,
+        399,
+        401,
+        402,
+        403,
+        405,
+        406,
+        409,
+        410,
+        411,
+        412,
+        413,
+        416,
+        458,
+        459,
+        460,
+        468,
+        469,
+        474,
+        477,
+        478,
+        480,
+        898
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "CIRCE",
+      "paginas": [
+        4,
+        9,
+        15,
+        317,
+        329,
+        371,
+        381,
+        386,
+        388,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        397,
+        398,
+        399,
+        401,
+        402,
+        403,
+        405,
+        406,
+        409,
+        410,
+        411,
+        412,
+        413,
+        416,
+        458,
+        459,
+        460,
+        468,
+        469,
+        474,
+        477,
+        478,
+        480,
+        898
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Odisseia",
+      "paginas": [
+        2,
+        3,
+        6,
+        10,
+        19,
+        20,
+        21,
+        946
+      ],
+      "origemDasPaginas": "poc2-parcial(n=14)",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "odisseia",
+      "paginas": [
+        2,
+        3,
+        6,
+        10,
+        19,
+        20,
+        21,
+        946
+      ],
+      "origemDasPaginas": "poc2-parcial(n=14)",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "ODISSEIA",
+      "paginas": [
+        2,
+        3,
+        6,
+        10,
+        19,
+        20,
+        21,
+        946
+      ],
+      "origemDasPaginas": "poc2-parcial(n=14)",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"no convés da popa\"",
+      "paginas": [
+        497
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"no conves da popa\"",
+      "paginas": [
+        497
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"NO CONVÉS DA POPA\"",
+      "paginas": [
+        497
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"com o sacrifício meditava\"",
+      "paginas": [
+        369
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"com o sacrificio meditava\"",
+      "paginas": [
+        369
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "odisseia-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"COM O SACRIFÍCIO MEDITAVA\"",
+      "paginas": [
+        369
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

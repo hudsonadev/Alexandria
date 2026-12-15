@@ -1,0 +1,442 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles"
+                    xmlns:lei="clr-namespace:Alexandria.Desktop.Leitor">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- Painel de destaques e notas do Leitor (E4-3, parte 2). Fonte: design/alexandria/prototipo.html (.filtros, .grp, .it, .ed) e receitas.md
+         (Painel "Nesta leitura"). So cores e medidas do tema: nenhuma cor literal fora deste diretorio. Os comandos vem do ViewModel da LeitorView
+         (ancestral UserControl), porque este dicionario nao enxerga os nomes da tela. -->
+
+    <!-- Rotulo de grupo do item (design .gp): display 12 semibold, espacado, caixa alta, tinta3. -->
+    <Style x:Key="RotuloDoItemDoPainel" TargetType="ctl:TextoEspacado">
+        <Setter Property="FontFamily" Value="{StaticResource FonteDisplay}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Espacamento" Value="0.14"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+    </Style>
+
+    <!-- Texto de item (design .it): 13, tinta2, quebra linha. Os itens limitam a altura a N linhas (LineHeight 18) e mostram reticencias. -->
+    <Style x:Key="TextoDoItemDoPainel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="LineHeight" Value="18"/>
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta2}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        <Setter Property="ctl:TooltipSeTruncado.Ativo" Value="True"/>
+    </Style>
+
+    <Style x:Key="TextoMiudoDoPainel" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+    </Style>
+
+    <!-- Aba do painel (design .filtros span): 13, tinta3; marcada = marmore com sublinhado ouro de 2. Um RadioButton por aba: as setas andam
+         entre elas e o leitor de tela le "selecionado". -->
+    <Style x:Key="AbaDoPainel" TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,16,0"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoOuro}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Sublinhado" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2" Padding="0,6,0,4">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+                            <Setter TargetName="Sublinhado" Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botoes de 28 do rodape da nota (design .btn.peq). -->
+    <Style x:Key="BotaoSecundarioPequeno" TargetType="Button" BasedOn="{StaticResource BotaoSecundario}">
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="12,0"/>
+    </Style>
+    <Style x:Key="BotaoPerigoContornoPequeno" TargetType="Button" BasedOn="{StaticResource BotaoPerigoContorno}">
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="12,0"/>
+    </Style>
+    <!-- "Excluir nota": fantasma em terracota, a esquerda. A margem negativa alinha o TEXTO com a coluna do item; o realce de passar o mouse
+         cobre a folga (a area clicavel fica a mesma do padding). -->
+    <Style x:Key="BotaoTerracotaFantasmaPequeno" TargetType="Button" BasedOn="{StaticResource BotaoFantasmaPequeno}">
+        <Setter Property="Foreground" Value="{StaticResource Terracota}"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Terracota}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Campo da nota (design .ed .in): poco, linha, ouro no foco; varias linhas, quebra de linha, rolagem propria so quando passa do maximo.
+         O texto de apoio ("Escreva a sua nota") some assim que ha texto. Tab sai do campo (nada de armadilha de foco). -->
+    <Style x:Key="CampoDaNota" TargetType="TextBox">
+        <Setter Property="MinHeight" Value="72"/>
+        <Setter Property="MaxHeight" Value="240"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Marmore}"/>
+        <Setter Property="SelectionBrush" Value="#593B6FD8"/>
+        <Setter Property="Background" Value="{StaticResource Poco}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="AcceptsReturn" Value="True"/>
+        <Setter Property="AcceptsTab" Value="False"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Caixa" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2">
+                        <Grid>
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False"
+                                          VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
+                                          HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"/>
+                            <TextBlock x:Name="Apoio" Text="{x:Static lei:TextosDeNotas.CampoVazio}" Margin="12,8,10,8" IsHitTestVisible="False"
+                                       Foreground="{StaticResource Tinta3}" Visibility="Collapsed" VerticalAlignment="Top"
+                                       FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="Apoio" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Caixa" Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botao de linha que ocupa a largura toda e alinha o conteudo ao topo (a citacao pode ter varias linhas). -->
+    <Style x:Key="BotaoDoItemDeDestaque" TargetType="Button" BasedOn="{StaticResource BotaoDoItemDoPainel}">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="Padding" Value="0,2"/>
+    </Style>
+
+    <!-- ============================ ITEM DE DESTAQUE ============================
+         Pagina · citacao (filete ouro) · indicador de nota. Clique/Enter vai ao destaque; a lixeira exclui (com nota: pergunta antes, na linha). -->
+    <DataTemplate x:Key="ItemDeDestaque" DataType="{x:Type lei:DestaqueDoPainel}">
+        <Grid x:Name="Raiz" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Rectangle x:Name="BarraDeSelecao" Grid.Column="0" Fill="Transparent"/>
+            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                <ctl:TextoEspacado x:Name="Rotulo" Texto="{Binding RotuloDaPagina}" Style="{StaticResource RotuloDoItemDoPainel}"/>
+                <Grid x:Name="LinhaDoDestaque" Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="IrParaODestaque" Grid.Column="0" Style="{StaticResource BotaoDoItemDeDestaque}"
+                            Command="{Binding DataContext.IrParaDestaqueCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}"
+                            AutomationProperties.Name="{Binding NomeParaLeitorDeTela}" AutomationProperties.HelpText="{Binding Citacao}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcDestaque}" Width="16" Height="16" Margin="0,1,10,0" VerticalAlignment="Top"/>
+                            <Border Grid.Column="1" BorderBrush="{StaticResource Ouro}" BorderThickness="2,0,0,0" Padding="10,0,0,0">
+                                <TextBlock x:Name="CitacaoDoDestaque" Style="{StaticResource TextoDoItemDoPainel}" Text="{Binding Citacao}" MaxHeight="54"/>
+                            </Border>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="ExcluirODestaque" Grid.Column="1" Style="{StaticResource BotaoIconePequeno}" Foreground="{StaticResource Tinta3}"
+                            VerticalAlignment="Top" AutomationProperties.Name="{Binding NomeParaExcluir}" ToolTip="Excluir destaque">
+                        <Path Style="{StaticResource Icone}" Data="{StaticResource IcLixeira}"/>
+                    </Button>
+                </Grid>
+
+                <!-- A nota ligada: indicador (icone + texto, nao so cor) e "Ver nota"; sem nota, "Adicionar nota". -->
+                <StackPanel x:Name="LinhaDaNotaDoDestaque" Orientation="Horizontal" Margin="26,4,0,0">
+                    <StackPanel x:Name="IndicadorDeNota" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                        <Path Style="{StaticResource Icone}" Data="{StaticResource IcNota}" Width="14" Height="14" TextElement.Foreground="{StaticResource Tinta3}" Margin="0,0,6,0"/>
+                        <TextBlock Text="Com nota" Style="{StaticResource TextoMiudoDoPainel}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button x:Name="AbrirANotaDoDestaque" Style="{StaticResource BotaoFantasmaPequeno}" Content="Ver nota" Margin="4,0,0,0" Visibility="Collapsed"
+                            AutomationProperties.Name="Ver a nota do destaque"/>
+                    <Button x:Name="AdicionarNotaAoDestaque" Style="{StaticResource BotaoFantasmaPequeno}" Content="Adicionar nota" Margin="-12,0,0,0"
+                            Command="{Binding DataContext.CriarNotaDoDestaqueCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}" AutomationProperties.Name="Adicionar nota ao destaque"/>
+                </StackPanel>
+
+                <!-- Excluido ha menos de 5 s, SEM nota (E7-5, A-05): a linha vira "Destaque excluido · Desfazer" no mesmo lugar, no molde do marcador. Pausa com o mouse
+                     ou o foco (a tela chama Pausar/Retomar). -->
+                <Grid x:Name="LinhaDeDesfazerDoDestaque" Margin="0,4,0,0" Height="32" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding TextoDaExclusao}" FontSize="13" Foreground="{StaticResource Tinta3}" VerticalAlignment="Center"/>
+                    <Button x:Name="BotaoDesfazerODestaque" Grid.Column="1" Style="{StaticResource BotaoFantasma}" Height="28" Padding="12,0"
+                            Command="{Binding DataContext.DesfazerExclusaoDeDestaqueCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}" Content="{Binding RotuloDoDesfazer}" AutomationProperties.Name="{Binding NomeParaDesfazer}"/>
+                </Grid>
+
+                <!-- Pergunta antes de excluir um destaque que tem nota (D1): a nota nao se perde. Foco inicial em "Manter"; Esc mantem. -->
+                <StackPanel x:Name="ConfirmacaoDoDestaque" Margin="0,8,0,0" Visibility="Collapsed" AutomationProperties.Name="Confirmar exclusão"
+                            AutomationProperties.HelpText="{Binding ConfirmacaoDeExclusao}">
+                    <TextBlock x:Name="TextoDaConfirmacaoDoDestaque" Text="{Binding ConfirmacaoDeExclusao}" TextWrapping="Wrap" FontSize="12"
+                               Foreground="{StaticResource Marmore}"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button x:Name="ConfirmarExclusaoDoDestaque" Style="{StaticResource BotaoPerigoContornoPequeno}" Content="{x:Static lei:TextosDeNotas.Excluir}"
+                                Command="{Binding DataContext.ExcluirDestaqueDoPainelCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                CommandParameter="{Binding}" AutomationProperties.Name="{Binding NomeParaExcluir}"/>
+                        <Button x:Name="ManterODestaque" Style="{StaticResource BotaoSecundarioPequeno}" Content="{x:Static lei:TextosDeNotas.Manter}" Margin="8,0,0,0"
+                                AutomationProperties.Name="Manter o destaque"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Selecionado}" Value="True">
+                <Setter TargetName="BarraDeSelecao" Property="Fill" Value="{StaticResource Marmore}"/>
+                <Setter TargetName="Rotulo" Property="Foreground" Value="{StaticResource Marmore}"/>
+                <Setter TargetName="Raiz" Property="AutomationProperties.ItemStatus" Value="Selecionado"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding TemNota}" Value="True">
+                <Setter TargetName="IndicadorDeNota" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="AbrirANotaDoDestaque" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="AdicionarNotaAoDestaque" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <Trigger SourceName="Raiz" Property="ctl:EstadoDaLinha.ConfirmandoExclusao" Value="True">
+                <Setter TargetName="ConfirmacaoDoDestaque" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <DataTrigger Binding="{Binding ExclusaoRecente}" Value="True">
+                <Setter TargetName="LinhaDoDestaque" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="LinhaDaNotaDoDestaque" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="ConfirmacaoDoDestaque" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="LinhaDeDesfazerDoDestaque" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- ============================ ITEM DE NOTA ============================
+         Normal: pagina · (citacao) · resumo do corpo, com "Editar". Em edicao: campo, rodape "Excluir nota · estado · Pronto".
+         Perguntando: "Excluir esta nota?" Excluir · Manter no lugar do rodape. -->
+    <DataTemplate x:Key="ItemDeNota" DataType="{x:Type lei:NotaDoPainel}">
+        <Grid x:Name="Raiz" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Rectangle x:Name="BarraDeSelecao" Grid.Column="0" Fill="Transparent"/>
+            <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <ctl:TextoEspacado x:Name="Rotulo" Texto="{Binding RotuloDaPagina}" Style="{StaticResource RotuloDoItemDoPainel}"/>
+                    <TextBlock x:Name="RotuloDeNotaDePagina" Text="{x:Static lei:TextosDoPainelDeAnotacoes.NotaDePagina}" Style="{StaticResource TextoMiudoDoPainel}"
+                               Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <!-- Visao normal -->
+                <Grid x:Name="VisaoNormal" Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="IrParaANota" Grid.Column="0" Style="{StaticResource BotaoDoItemDeDestaque}"
+                            Command="{Binding DataContext.IrParaNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}" AutomationProperties.Name="{Binding NomeParaLeitorDeTela}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcNota}" Width="16" Height="16" Margin="0,1,10,0" VerticalAlignment="Top"/>
+                            <StackPanel Grid.Column="1">
+                                <Border x:Name="CitacaoDaNotaBorda" BorderBrush="{StaticResource Ouro}" BorderThickness="2,0,0,0" Padding="10,0,0,0" Margin="0,0,0,6"
+                                        Visibility="{Binding TemCitacao, Converter={StaticResource BoolParaVisibilidade}}">
+                                    <TextBlock x:Name="CitacaoDaNota" Style="{StaticResource TextoDoItemDoPainel}" Text="{Binding Citacao}" MaxHeight="36"/>
+                                </Border>
+                                <TextBlock x:Name="ResumoDoCorpo" Style="{StaticResource TextoDoItemDoPainel}" Foreground="{StaticResource Marmore}" Text="{Binding Corpo}" MaxHeight="54"/>
+                                <TextBlock x:Name="SemTexto" Style="{StaticResource TextoDoItemDoPainel}" Foreground="{StaticResource Tinta3}"
+                                           Text="{x:Static lei:TextosDoPainelDeAnotacoes.NotaSemTexto}" Visibility="Collapsed" ctl:TooltipSeTruncado.Ativo="False"/>
+                            </StackPanel>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="EditarANota" Grid.Column="1" Style="{StaticResource BotaoFantasmaPequeno}" VerticalAlignment="Top" Margin="4,0,0,0"
+                            Content="{x:Static lei:TextosDoPainelDeAnotacoes.EditarNota}"
+                            Command="{Binding DataContext.EditarNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}" AutomationProperties.Name="{Binding NomeParaEditar}"/>
+                </Grid>
+
+                <!-- Visao de edicao -->
+                <StackPanel x:Name="VisaoDeEdicao" Margin="0,4,0,0" Visibility="Collapsed">
+                    <Border BorderBrush="{StaticResource Ouro}" BorderThickness="2,0,0,0" Padding="10,0,0,0" Margin="0,0,0,8"
+                            Visibility="{Binding TemCitacao, Converter={StaticResource BoolParaVisibilidade}}">
+                        <TextBlock x:Name="CitacaoEmEdicao" Style="{StaticResource TextoDoItemDoPainel}" Text="{Binding Citacao}" MaxHeight="54"/>
+                    </Border>
+                    <TextBox x:Name="CampoDaNota" Style="{StaticResource CampoDaNota}" MaxLength="{x:Static lei:NotaDoPainel.LimiteDoCorpo}"
+                             Text="{Binding Corpo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.Name="{x:Static lei:TextosDeNotas.NomeDoCampo}" AutomationProperties.HelpText="{Binding NomeParaLeitorDeTela}"/>
+                    <Grid x:Name="RodapeDaNota" Margin="0,8,0,0" AutomationProperties.Name="{x:Static lei:TextosDoPainelDeAnotacoes.NomeDoRodapeDaNota}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="ExcluirANota" Grid.Column="0" Style="{StaticResource BotaoTerracotaFantasmaPequeno}" Margin="-12,0,0,0"
+                                Content="{x:Static lei:TextosDeNotas.ExcluirNota}"
+                                Command="{Binding DataContext.PedirExclusaoDeNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                CommandParameter="{Binding}" AutomationProperties.Name="{Binding NomeParaExcluir}"/>
+                        <!-- Em "Nao salvo" (E7-5, A-06) "Excluir nota" vira "Descartar..." (perde so o texto que nao foi gravado; pede confirmacao na linha). -->
+                        <Button x:Name="DescartarOTexto" Grid.Column="0" Style="{StaticResource BotaoTerracotaFantasmaPequeno}" Margin="-12,0,0,0" Visibility="Collapsed"
+                                Content="{x:Static lei:TextosDeNotas.Descartar}"
+                                Command="{Binding DataContext.PedirDescarteCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                CommandParameter="{Binding}" AutomationProperties.Name="{Binding NomeParaDescartar}"/>
+                        <!-- Estado de gravacao: TEXTO (nao e botao). O "ok" so aparece em Salvo; Nao salvo vem em terracota e com texto de apoio. -->
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <Path x:Name="IconeSalvo" Style="{StaticResource Icone}" Data="{StaticResource IcOk}" Width="14" Height="14" Margin="0,0,4,0"
+                                  TextElement.Foreground="{StaticResource Tinta3}" Visibility="Collapsed"/>
+                            <TextBlock x:Name="EstadoDaNota" Text="{Binding TextoDoEstado}" Style="{StaticResource TextoMiudoDoPainel}" VerticalAlignment="Center"
+                                       AutomationProperties.Name="{Binding TextoDoEstado}"/>
+                        </StackPanel>
+                        <Button x:Name="BotaoPronto" Grid.Column="3" Style="{StaticResource BotaoSecundarioPequeno}" Content="{x:Static lei:TextosDeNotas.Pronto}"
+                                Command="{Binding DataContext.ConcluirEdicaoCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                    </Grid>
+                    <StackPanel x:Name="BlocoNaoSalvo" Margin="0,8,0,0" Visibility="Collapsed">
+                        <TextBlock x:Name="ApoioDoNaoSalvo" Text="{Binding TextoDoApoio}" Style="{StaticResource TextoMiudoDoPainel}" TextWrapping="Wrap"
+                                   Foreground="{StaticResource Tinta2}"/>
+                        <TextBlock x:Name="FalhaAoCopiar" Text="{x:Static lei:TextosDeNotas.FalhaAoCopiar}" Style="{StaticResource TextoMiudoDoPainel}" TextWrapping="Wrap"
+                                   Foreground="{StaticResource Terracota}" Margin="0,4,0,0" Visibility="Collapsed"/>
+                        <StackPanel Orientation="Horizontal" Margin="-12,4,0,0">
+                            <Button x:Name="TentarDeNovo" Style="{StaticResource BotaoFantasmaPequeno}"
+                                    Content="{x:Static lei:TextosDeNotas.TentarDeNovo}"
+                                    Command="{Binding DataContext.TentarSalvarNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                    CommandParameter="{Binding}" AutomationProperties.Name="{x:Static lei:TextosDeNotas.NomeDoTentarDeNovo}"/>
+                            <Button x:Name="CopiarOTextoDaNota" Style="{StaticResource BotaoFantasmaPequeno}" Margin="4,0,0,0"
+                                    Content="{x:Static lei:TextosDeNotas.CopiarOTexto}"
+                                    Command="{Binding DataContext.CopiarTextoDaNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                    CommandParameter="{Binding}" AutomationProperties.Name="{x:Static lei:TextosDeNotas.NomeDoCopiarOTexto}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- "Descartar o texto que nao foi salvo?" (E7-5, A-06): na linha, no lugar do rodape e do bloco "Nao salvo". Descartar (perigo-contorno) · Manter (foco; Esc mantem). -->
+                <Grid x:Name="ConfirmacaoDoDescarte" Margin="0,8,0,0" Visibility="Collapsed" AutomationProperties.Name="{x:Static lei:TextosDeNotas.PerguntaDeDescarte}"
+                      AutomationProperties.HelpText="{Binding ExplicacaoDoDescarte}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="{x:Static lei:TextosDeNotas.PerguntaDeDescarte}" FontSize="12" Foreground="{StaticResource Marmore}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="ExplicacaoDoDescarte" Text="{Binding ExplicacaoDoDescarte}" Style="{StaticResource TextoMiudoDoPainel}" TextWrapping="Wrap"
+                                   Foreground="{StaticResource Tinta2}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <Button x:Name="ConfirmarDescarteDaNota" Grid.Column="1" Style="{StaticResource BotaoPerigoContornoPequeno}" Margin="8,0,0,0" VerticalAlignment="Top"
+                            Content="{x:Static lei:TextosDeNotas.ConfirmarDescarte}" AutomationProperties.Name="{Binding NomeParaDescartar}"
+                            Command="{Binding DataContext.ConfirmarDescarteCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}"/>
+                    <Button x:Name="ManterOTextoDaNota" Grid.Column="2" Style="{StaticResource BotaoSecundarioPequeno}" Margin="8,0,0,0" VerticalAlignment="Top"
+                            Content="{x:Static lei:TextosDeNotas.ManterOTexto}" AutomationProperties.Name="{x:Static lei:TextosDeNotas.NomeParaManterOTexto}"
+                            Command="{Binding DataContext.ManterTextoCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}"/>
+                </Grid>
+
+                <!-- "Excluir esta nota?" Excluir (perigo-contorno) · Manter (foco inicial; Esc mantem), no lugar do rodape. -->
+                <Grid x:Name="ConfirmacaoDaNota" Margin="0,8,0,0" Visibility="Collapsed" AutomationProperties.Name="{x:Static lei:TextosDoPainelDeAnotacoes.NomeDaConfirmacao}"
+                      AutomationProperties.HelpText="{x:Static lei:TextosDeNotas.PerguntaDeExclusao}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{x:Static lei:TextosDeNotas.PerguntaDeExclusao}" FontSize="12" Foreground="{StaticResource Marmore}"
+                               VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    <Button x:Name="ConfirmarExclusaoDaNota" Grid.Column="1" Style="{StaticResource BotaoPerigoContornoPequeno}" Margin="8,0,0,0"
+                            Content="{x:Static lei:TextosDeNotas.Excluir}" AutomationProperties.Name="{Binding NomeParaExcluir}"
+                            Command="{Binding DataContext.ConfirmarExclusaoDeNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}"/>
+                    <Button x:Name="ManterANota" Grid.Column="2" Style="{StaticResource BotaoSecundarioPequeno}" Margin="8,0,0,0"
+                            Content="{x:Static lei:TextosDeNotas.Manter}"
+                            Command="{Binding DataContext.ManterNotaCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                            CommandParameter="{Binding}" AutomationProperties.Name="Manter a nota"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding EhDePagina}" Value="True">
+                <Setter TargetName="RotuloDeNotaDePagina" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding EstaVazia}" Value="True">
+                <Setter TargetName="ResumoDoCorpo" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="SemTexto" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Selecionada}" Value="True">
+                <Setter TargetName="BarraDeSelecao" Property="Fill" Value="{StaticResource Marmore}"/>
+                <Setter TargetName="Rotulo" Property="Foreground" Value="{StaticResource Marmore}"/>
+                <Setter TargetName="Raiz" Property="AutomationProperties.ItemStatus" Value="Selecionada"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding EmEdicao}" Value="True">
+                <Setter TargetName="VisaoNormal" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="VisaoDeEdicao" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding EstaSalva}" Value="True">
+                <Setter TargetName="IconeSalvo" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding NaoFoiSalva}" Value="True">
+                <Setter TargetName="EstadoDaNota" Property="Foreground" Value="{StaticResource Terracota}"/>
+                <Setter TargetName="BlocoNaoSalvo" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="ExcluirANota" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="DescartarOTexto" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="BotaoPronto" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FalhouAoCopiar}" Value="True">
+                <Setter TargetName="FalhaAoCopiar" Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding CopiadoAgora}" Value="True">
+                <Setter TargetName="CopiarOTextoDaNota" Property="Content" Value="{x:Static lei:TextosDeNotas.Copiado}"/>
+                <Setter TargetName="CopiarOTextoDaNota" Property="AutomationProperties.Name" Value="{x:Static lei:TextosDeNotas.Copiado}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PedindoExclusao}" Value="True">
+                <Setter TargetName="ConfirmacaoDaNota" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="RodapeDaNota" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="BlocoNaoSalvo" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding PedindoDescarte}" Value="True">
+                <Setter TargetName="ConfirmacaoDoDescarte" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="RodapeDaNota" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="BlocoNaoSalvo" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

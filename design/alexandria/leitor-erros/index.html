@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — erros do Leitor (E3-5)</title>
+<!--
+  Protótipo autocontido (sem rede, sem pacotes). Rota A "Alexandria à noite", dose Média.
+  Uso: index.html                → índice dos estados
+       index.html?s=<estado>     → o estado no tamanho da janela (prints em 1280x800 e 1024x700)
+       &limpo=1                  → sem a faixa de navegação do protótipo (para os prints)
+  Especificação: LEITOR-ERROS.md (mesma pasta). Texto da página = paráfrase própria do protótipo do G3.
+-->
+<style>
+:root{
+  --noite:#0E1726;--pedra:#16213A;--poco:#0A111D;--linha:#26324D;
+  --marmore:#EDE6D6;--tinta2:#B7AE9C;--tinta3:#9A9484;
+  --ouro:#D9A441;--ouro-tinta:#1A1406;--terracota:#D9785B;
+  --sombra-1:0 8px 20px -6px rgba(3,6,12,.85);
+  --sombra-2:0 16px 40px -12px rgba(0,0,0,.9);
+  --f-display:"Bahnschrift SemiCondensed","Bahnschrift",sans-serif;
+  --f-texto:"Segoe UI",sans-serif;
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .84 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--noite);color:var(--marmore);font:14px/1.45 var(--f-texto)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.app{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--noite)}
+.foco{outline:2px solid var(--ouro);outline-offset:2px}
+/* faixa de título (DEC-026) */
+.tb{height:32px;display:flex;justify-content:flex-end;background:var(--noite)}
+.tb span{width:46px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--tinta2)}
+.tb svg{width:10px;height:10px;stroke:currentColor;stroke-width:1;fill:none}
+/* botões (receitas) */
+.btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:2px;font:600 13px var(--f-texto);border:1px solid transparent;color:var(--marmore);background:none;white-space:nowrap}
+.btn.prim{background:var(--ouro);color:var(--ouro-tinta)}
+.btn.sec{border-color:var(--ouro);color:var(--ouro)}
+.btn.fant{color:var(--tinta2);font-weight:400}
+.btn.perigo-c{border-color:var(--terracota);color:var(--terracota)}
+.btn.ico{width:32px;padding:0;justify-content:center;color:var(--tinta2)}
+.btn.peq{height:28px;padding:0 12px}
+.btn.ico.peq{width:28px;padding:0}
+.marcado{color:var(--ouro)!important}.marcado svg{fill:var(--ouro)}
+/* barra do Leitor */
+.lbar{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--linha);position:relative}
+.sep{width:1px;height:20px;background:var(--linha);flex:none}
+.ltit{font:400 17px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ltit small{font:13px var(--f-texto);color:var(--tinta3);margin-left:8px}
+.esp{flex:1}
+.pagina{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tinta2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pagina .in{width:44px;height:28px;line-height:26px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;color:var(--marmore);text-align:center}
+.pagina .in.erro{border-color:var(--terracota)}
+.zoom{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--tinta2);font-variant-numeric:tabular-nums;margin-left:12px}
+.zoom .pct{height:28px;min-width:48px;justify-content:center;padding:0 6px;font-weight:400;color:var(--tinta2)}
+.lbusca{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 12px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;font-size:13px;color:var(--tinta3);flex:none}
+.lbusca .q{flex:1;white-space:nowrap;overflow:hidden}
+.erro-campo{font-size:12px;color:var(--terracota);white-space:nowrap;margin-left:12px}
+/* corpo */
+.corpo{position:absolute;left:0;background:var(--poco);overflow:hidden}
+.folha{position:absolute;background:#fff;color:#1b1b1b;font:13.5px/1.62 Georgia,serif;box-shadow:10px 14px 36px -14px rgba(0,0,0,.95);transform-origin:top left}
+.folha .in{width:520px;height:680px;padding:48px 56px;position:relative}
+.folha .ch{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:24px}
+.folha p{margin:0 0 12px;text-align:justify;hyphens:auto}
+.folha .np{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:11px;color:#666}
+.esq{position:absolute;background:#1A2438}
+.abrindo{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:var(--tinta3)}
+.anel{position:absolute;outline:2px solid var(--ouro);outline-offset:-2px;pointer-events:none}
+/* erro na área da página */
+.erro-area{position:absolute;display:flex;align-items:center;justify-content:center;padding-bottom:56px}
+.erro{width:440px;border-left:2px solid var(--terracota);padding-left:24px}
+.erro h1{margin:0 0 12px;font:400 26px/1.2 var(--f-display);color:var(--marmore)}
+.erro p{margin:0 0 12px;color:var(--tinta2);font-size:14px}
+.erro p.firme{color:var(--marmore)}
+.erro p:last-of-type{margin-bottom:0}
+.erro .acoes{display:flex;gap:8px;margin-top:24px;align-items:center}
+.erro .acoes .dir{margin-left:auto}
+.erro .det{margin-top:16px;padding-top:12px;border-top:1px solid var(--linha);font-size:12px;color:var(--tinta3);font-variant-numeric:tabular-nums}
+.erro .det div{margin-bottom:4px}
+.erro .det .acoes{margin-top:8px}
+/* régua */
+.regua{position:absolute;left:0;height:28px;background:var(--noite);border-top:1px solid var(--linha)}
+.regua .tr{position:absolute;left:24px;right:24px;top:13px;height:2px;background:var(--linha)}
+.regua .lido{position:absolute;left:0;top:0;height:2px;background:var(--tinta3)}
+.regua .mk{position:absolute;top:-5px;width:3px;height:12px;background:var(--ouro);margin-left:-1px}
+.regua .pos{position:absolute;top:-6px;width:14px;height:14px;border:2px solid var(--marmore);background:var(--noite);margin-left:-7px}
+.regua .pos.marcada{background:var(--ouro)}
+/* aviso de marcador */
+.aviso{position:absolute;left:0;height:32px;background:var(--pedra);border-top:1px solid var(--linha);display:flex;align-items:center;padding:0 8px 0 16px;font-size:12px;gap:12px}
+.aviso i{width:2px;height:14px;background:var(--terracota);flex:none}
+.aviso .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso .t span{color:var(--tinta2)}
+/* painel */
+.painel{position:absolute;right:0;width:340px;bottom:0;background:var(--noite) var(--grao);border-left:1px solid var(--linha);padding:16px 20px;overflow:hidden}
+.painel.gaveta{background-color:var(--pedra)}
+.rot{font:600 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3)}
+.ph{display:flex;align-items:center;justify-content:space-between;min-height:18px}
+.painel.gaveta .ph{height:32px}
+.cont{margin-top:12px;padding:6px 0;border-bottom:1px solid var(--linha);font-size:13px;color:var(--tinta3)}
+.grp{margin-top:16px}
+.gp{display:flex;gap:8px}.gp em{font-style:normal;color:var(--ouro)}
+.it{display:flex;align-items:center;margin-top:4px;font-size:13px;height:32px}
+.it .ir{display:flex;align-items:center;gap:10px;flex:1;color:var(--tinta2)}
+.it .ir svg{width:16px;height:16px}
+.it.fora .ir{color:var(--tinta3)}
+.it .lx{color:var(--tinta3)}
+.explica{font-size:12px;color:var(--tinta3);margin-top:6px}
+.desfeito{display:flex;align-items:center;justify-content:space-between;margin-top:4px;height:32px;font-size:13px;color:var(--tinta3)}
+.vazio1{margin-top:20px;font-size:13px;color:var(--tinta2)}
+.vazio2{margin-top:8px;font-size:12px;color:var(--tinta3)}
+/* diálogo */
+.veu{position:absolute;left:0;right:0;bottom:0;background:rgba(5,9,15,.6);display:flex;align-items:center;justify-content:center;z-index:10}
+.dlg{background:var(--pedra);border:1px solid var(--linha);width:440px;padding:24px;box-shadow:var(--sombra-2)}
+.dlg h4{margin:0 0 8px;font:400 20px/1.25 var(--f-display)}
+.dlg p{margin:0 0 12px;color:var(--tinta2);font-size:13px}
+.dlg p.firme{color:var(--marmore)}
+.dlg .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+/* lupa de especificação */
+.lupa{position:absolute;background:var(--noite);border:1px solid var(--linha);padding:16px 20px;z-index:12}
+.lupa .cap{font-size:12px;color:var(--tinta3);margin-top:10px}
+/* wireframe (cinza, sem marca) */
+.wf{position:absolute;left:0;top:0;background:#2a2a2a;color:#ddd;font:13px/1.4 Arial,sans-serif}
+.wf .col{position:absolute;top:0;bottom:0;width:50%;border-right:1px solid #555}
+.wf .tit{position:absolute;top:12px;left:16px;font-weight:bold}
+.wf .bar{position:absolute;top:40px;left:0;right:0;height:36px;background:#3a3a3a;border-bottom:1px solid #555}
+.wf .blk{background:#4a4a4a}
+.wf .btnw{display:inline-block;height:22px;width:90px;background:#666;margin-right:6px}
+.wf .btnw.p{background:#999}
+/* índice */
+.idx{max-width:960px;margin:0 auto;padding:32px}
+.idx h1{font:400 32px var(--f-display);margin:0 0 4px}
+.idx p{color:var(--tinta2)}
+.idx table{border-collapse:collapse;width:100%;font-size:13px;margin-top:16px}
+.idx td{padding:8px;border-bottom:1px solid var(--linha);vertical-align:top}
+.idx a{color:var(--ouro)}
+.nav{position:fixed;left:8px;bottom:8px;z-index:50;font-size:12px;background:var(--pedra);border:1px solid var(--linha);padding:4px 8px}
+.nav a{color:var(--ouro)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-busca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 18 18"><path d="M15 9H3M7.5 4.5L3 9l4.5 4.5"/></symbol>
+  <symbol id="i-marc" viewBox="0 0 18 18"><path d="M4.5 2.5h9v13L9 12l-4.5 3.5z"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 18 18"><path d="M2.5 3.5h13v11h-13zM11 3.5v11"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 18 18"><path d="M5 9h8"/></symbol>
+  <symbol id="i-mais2" viewBox="0 0 18 18"><path d="M5 9h8M9 5v8"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 18 18"><path d="M5 7l4 4 4-4"/></symbol>
+  <symbol id="i-cima" viewBox="0 0 18 18"><path d="M5 11l4-4 4 4"/></symbol>
+  <symbol id="i-lixeira" viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5M7.75 7.5v5M10.25 7.5v5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6"/></symbol>
+</defs></svg>
+<div id="raiz"></div>
+<script>
+const P=new URLSearchParams(location.search), S=P.get("s"), LIMPO=P.get("limpo")==="1";
+const W=+(P.get("w")||innerWidth), H=+(P.get("h")||innerHeight);
+const ic=(n,a="")=>`<svg class="i" ${a}><use href="#i-${n}"/></svg>`;
+const TB=32, BAR=52, REG=28, AV=32, PAINEL=340;
+
+/* ---------- textos finais (iguais ao LEITOR-ERROS.md, seção 3) ---------- */
+const FIRME_ANOT="Os marcadores, destaques e notas deste livro continuam salvos.";
+const ERROS={
+  "arquivo-ausente":{cod:"arquivo_ausente",t:"O PDF deste livro não está mais na pasta",
+    c:"O arquivo “meditacoes.pdf” pode ter sido movido, renomeado ou apagado por fora do ALEXANDRIA.",f:FIRME_ANOT,
+    n:"Se ele foi apagado, restaure-o pela Lixeira do Windows e tente de novo. Se não precisa mais dele, remova o livro da biblioteca.",
+    a:[["sec","Tentar de novo",1],["fant","Abrir a pasta do livro"],["perigo-c dir","Remover…"]]},
+  "pdf-senha":{cod:"leitor_pdf_protegido_por_senha",t:"Este PDF pede senha",
+    c:"O arquivo “meditacoes.pdf” agora está protegido por senha, e o ALEXANDRIA ainda não abre PDF com senha.",f:FIRME_ANOT,
+    n:"Tire a senha em outro programa, salve o PDF no mesmo lugar e tente de novo.",
+    a:[["sec","Tentar de novo",1],["fant","Abrir a pasta do livro"]]},
+  "pdf-invalido":{cod:"leitor_pdf_invalido",t:"Este PDF não abre no leitor",det:1,
+    c:"Ele entrou na biblioteca, mas a parte do ALEXANDRIA que mostra as páginas não consegue lê-lo. O arquivo pode estar danificado ou usar um recurso que o leitor ainda não conhece.",
+    f:"O livro continua na biblioteca, com seus marcadores, destaques e notas.",
+    n:"Se tiver outra cópia do PDF, baixada ou exportada de novo, importe-a: ela entra como um livro novo.",
+    a:[["sec","Voltar à biblioteca",1]]},
+  "viewer-indisponivel":{cod:"viewer_indisponivel",t:"As páginas não carregaram",det:1,
+    c:"A parte do ALEXANDRIA que mostra as páginas não iniciou.",f:"Nada foi alterado.",
+    n:"Tente de novo. Se o erro voltar, feche e abra o ALEXANDRIA.",a:[["prim","Tentar de novo",1]]},
+  "viewer-nao-respondeu":{cod:"viewer_nao_respondeu",t:"As páginas não carregaram",det:1,
+    c:"A parte do ALEXANDRIA que mostra as páginas demorou demais para responder.",f:"Nada foi alterado.",
+    n:"Tente de novo. Se o erro voltar, feche e abra o ALEXANDRIA.",a:[["prim","Tentar de novo",1]]},
+  "viewer-versao":{cod:"viewer_versao_incompativel",t:"As páginas não carregaram",det:1,
+    c:"Os arquivos que mostram as páginas não são desta versão do ALEXANDRIA (1.0.0). A instalação pode ter ficado incompleta.",f:"Nada foi alterado.",
+    n:"Instale o ALEXANDRIA de novo. Seus livros e anotações ficam na pasta de dados e não são afetados.",a:[["sec","Voltar à biblioteca",1]]},
+  "viewer-caiu":{cod:"viewer_caiu",t:"A leitura foi interrompida",det:1,
+    c:"A parte do ALEXANDRIA que mostra as páginas fechou sem aviso.",f:"Sua posição na p. 112 e as anotações deste livro continuam salvas.",
+    a:[["prim","Reabrir na p. 112",1]]},
+  "viewer-caiu-de-novo":{cod:"viewer_caiu",t:"A leitura foi interrompida",det:1,
+    c:"A parte do ALEXANDRIA que mostra as páginas fechou sem aviso, pela segunda vez.",f:"Sua posição na p. 112 e as anotações deste livro continuam salvas.",
+    n:"Se acontecer de novo, feche e abra o ALEXANDRIA.",a:[["prim","Reabrir na p. 112",1]]},
+  "falha-abrir":{cod:"leitor_falha_ao_abrir",t:"Não deu para abrir este livro",det:1,
+    c:"A parte do ALEXANDRIA que mostra as páginas encontrou um erro inesperado ao abrir o PDF.",f:"Nada foi alterado.",
+    n:"Tente de novo. Se o erro voltar, feche e abra o ALEXANDRIA.",a:[["prim","Tentar de novo",1]]},
+  "falha-ler":{cod:"falha_ao_ler",t:"Não deu para abrir este livro",det:1,semTitulo:1,
+    c:"A biblioteca não respondeu ao buscar as informações dele. Às vezes outro programa, como um antivírus ou uma ferramenta de backup, está usando o arquivo dela.",f:"Nada foi alterado.",
+    n:"Espere alguns segundos e tente de novo.",a:[["prim","Tentar de novo",1]]},
+  "livro-removido":{cod:"livro_nao_encontrado",t:"Este livro não está mais na biblioteca",semTitulo:1,
+    c:"",a:[["sec","Voltar à biblioteca",1]]},
+};
+const DESC={
+  "abrindo-inicio":"Pendência: “Abrindo” para livro nunca aberto",
+  "arquivo-ausente":"A-01 · arquivo_ausente",
+  "arquivo-ausente-remover":"A-01 · Remover… (confirmação, variante sem PDF)",
+  "pdf-senha":"A-02 · leitor_pdf_protegido_por_senha",
+  "pdf-invalido":"A-02 · leitor_pdf_invalido (R-10: PDFium aceitou, PDF.js recusa)",
+  "pdf-invalido-detalhes":"A-02 · Detalhes aberto, depois de Copiar",
+  "viewer-indisponivel":"A-02 · viewer_indisponivel",
+  "viewer-nao-respondeu":"A-02 · viewer_nao_respondeu",
+  "viewer-versao":"A-02 · viewer_versao_incompativel",
+  "viewer-caiu":"A-02 · viewer_caiu com o livro aberto",
+  "viewer-caiu-de-novo":"A-02 · viewer_caiu pela 2ª vez no mesmo livro",
+  "falha-abrir":"A-02 · leitor_falha_ao_abrir",
+  "falha-ler":"A-02 · falha_ao_ler (banco)",
+  "livro-removido":"A-02 · livro_nao_encontrado",
+  "marcador-fora":"DATA-MODEL 7.5 · marcador além do fim do PDF (painel; régua sem a marca)",
+  "aviso-marcador":"Aviso de erro de marcador (não bloqueia)",
+  "pagina-erro":"Erro do campo “Ir para a página”",
+  "painel-vazio":"Pendência: estado vazio do painel",
+  "regua-marcada":"Pendência: marca da página atual sob o indicador",
+  "zoom-foco":"Pendência: respiro do foco entre − / 125% / +",
+  "pagina-foco":"Pendência: anel de foco da página (teclado)",
+  "marcador-desfazer":"Pendência (decisão do gestor): desfazer ao excluir marcador",
+  "arquivo-ausente-painel":"A-01 com o painel só de leitura (a partir do E4)",
+  "wireframe":"Wireframe: duas organizações para a área de erro",
+};
+
+/* ---------- peças ---------- */
+const tb=()=>`<div class="tb"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></span></div>`;
+
+function barra(o){
+  const tit=o.semTitulo?"":`<div class="ltit">Meditações<small>Marco Aurélio</small></div>`;
+  const volta=`<button class="btn fant${o.focoVolta?" foco":""}">${ic("volta")}Biblioteca</button>${tit?`<div class="sep"></div>${tit}`:""}`;
+  if(o.erro) return `<div class="lbar">${volta}${o.painelBtn?`<div class="esp"></div><button class="btn ico" style="color:var(--ouro)" aria-label="Painel Nesta leitura">${ic("painel")}</button>`:""}</div>`;
+  const zoomVis=W>=1100;
+  const pg=`<div class="pagina"><span class="in${o.pgErro?" erro":""}">${o.pgErro?"500":(o.pg||112)}</span>de 340</div>`;
+  const zoom=zoomVis?`<div class="zoom"><button class="btn ico">${ic("menos")}</button><button class="btn fant pct${o.focoZoom?" foco":""}">125%</button><button class="btn ico">${ic("mais2")}</button></div>`:"";
+  const erroCampo=o.pgErro?`<div class="erro-campo">Digite uma página de 1 a 340</div>`:"";
+  const bw=W>=1200?280:200;
+  return `<div class="lbar">${volta}<div class="esp"></div>${pg}${zoom}${erroCampo}<div class="esp"></div>
+    <div class="lbusca" style="width:${bw}px">${ic("busca")}<span class="q">Buscar neste livro</span>${W>=1200?'<span style="font-size:12px">Ctrl+F</span>':""}</div>
+    <button class="btn ico${o.marcada?" marcado":""}">${ic("marc")}</button><button class="btn ico" style="${o.painel?"color:var(--ouro)":""}">${ic("painel")}</button></div>`;
+}
+
+function folha(x,y,h){
+  const k=Math.min(h/680,1.25), w=520*k;
+  return {html:`<div class="folha" style="left:${x-w/2}px;top:${y}px;transform:scale(${k})"><div class="in">
+    <div class="ch">Meditações · Livro V</div>
+    <p>1. Ao amanhecer, quando custar levantar-te, tem à mão este pensamento: levanto-me para fazer o trabalho de um ser humano. Por que me queixar, se vou fazer aquilo para que nasci e para que fui trazido ao mundo? Ou fui feito para ficar deitado entre as cobertas, aquecido?</p>
+    <p>— Mas isto é mais agradável. — Nasceste então para o agradável, e não para a ação? Não vês as plantas, os pássaros, as formigas e as abelhas cumprindo cada uma a sua parte na ordem do mundo? A virtude não pede plateia: basta-lhe o próprio ato.</p>
+    <p>2. Como é fácil afastar e apagar toda impressão incômoda ou estranha e logo ficar em plena calma.</p>
+    <p>3. Julga-te digno de toda palavra e ação conforme à natureza; não te desvie a censura nem o falatório de alguns. Se algo é bom de fazer ou dizer, não te julgues indigno dele. Os outros têm o seu próprio guia e seguem o seu próprio impulso; não te distraias com eles, mas segue reto o teu caminho.</p>
+    <p>4. Não admiram a tua agudeza? Que seja. Mas há muitas outras coisas das quais não podes dizer que não nasceste para elas. Mostra então aquelas que dependem inteiramente de ti: a sinceridade, a gravidade, o amor ao trabalho, a virtude sem alarde.</p>
+    <div class="np">112</div></div></div>`,w:w,h:680*k};
+}
+
+function blocoErro(e,o={}){
+  const bt=e.a.map(([cl,t,f])=>`<button class="btn ${cl}${f?" foco":""}">${t}</button>`).join("");
+  const det=e.det?`<button class="btn fant dir">Detalhes${ic("baixo","style='width:14px;height:14px'")}</button>`:"";
+  const btFix=det&&!bt.includes(" dir")?bt+det:bt;
+  const aberto=o.detalhes?`<div class="det"><div>Código: ${e.cod}</div><div>Detalhes no log: %LOCALAPPDATA%\\ALEXANDRIA\\logs</div>
+     <div class="acoes" style="margin-top:8px"><button class="btn fant peq">${ic("ok","style='width:14px;height:14px'")}Copiado</button><button class="btn fant peq">Abrir pasta de logs</button></div></div>`:"";
+  return `<div class="erro" role="alert" aria-label="${e.t}"><h1>${e.t}</h1>${e.c?`<p>${e.c}</p>`:""}${e.f?`<p class="firme">${e.f}</p>`:""}${e.n?`<p>${e.n}</p>`:""}
+    <div class="acoes">${o.detalhes?btFix.replace("Detalhes"+ic("baixo","style='width:14px;height:14px'"),"Detalhes"+ic("cima","style='width:14px;height:14px'")):btFix}</div>${aberto}</div>`;
+}
+
+/* ---------- tela do Leitor ---------- */
+function leitor(o){
+  const top=TB+BAR;
+  const estreito=W<1180;
+  const temPainel=!!o.painel && (!o.erro || o.painel==="leitura");
+  const painelW=temPainel?PAINEL:0;
+  const colW=W-painelW;
+  const regH=o.erro?0:REG, avH=o.aviso?AV:0;
+  const areaH=H-top-regH-avH;
+  let h=tb()+barra(o);
+  // área da página
+  let area=`<div class="corpo" style="top:${top}px;width:${colW}px;height:${areaH}px">`;
+  if(o.erro){
+    area+=`<div class="erro-area" style="left:0;top:0;width:${colW}px;height:${areaH}px">${blocoErro(ERROS[o.erro],o)}</div>`;
+  } else if(o.abrindo){
+    const f=folha(colW/2,16,areaH-32);
+    area+=`<div class="esq" style="left:${colW/2-f.w/2}px;top:16px;width:${f.w}px;height:${f.h}px"></div><div class="abrindo" style="top:${16+f.h/2-10}px">${o.abrindo}</div>`;
+  } else {
+    const f=folha(colW/2,16,areaH-32); area+=f.html;
+    if(o.anel) area+=`<div class="anel" style="left:6px;top:0;width:${colW-12}px;height:${areaH}px"></div>`;
+  }
+  area+=`</div>`;
+  h+=area;
+  if(o.aviso) h+=`<div class="aviso" style="top:${top+areaH}px;width:${colW}px"><i></i><div class="t" role="status">${o.aviso}</div><button class="btn ico peq lx" aria-label="Dispensar o aviso">${ic("x")}</button></div>`;
+  if(!o.erro){
+    const pos=((o.pg||112)-1)/339*100;
+    const marcas=(o.marcas||[97]).map(p=>`<div class="mk" style="left:${(p-1)/339*100}%"></div>`).join("");
+    h+=`<div class="regua" style="top:${H-REG}px;width:${colW}px"><div class="tr"><div class="lido" style="width:${pos}%"></div>${marcas}<div class="pos${o.marcada?" marcada":""}" style="left:${pos}%"></div></div></div>`;
+  }
+  if(temPainel) h+=painel(o,estreito,top);
+  if(o.dialogo) h+=`<div class="veu" style="top:${TB}px">${o.dialogo}</div>`;
+  if(o.lupa) h+=o.lupa(colW,top,areaH);
+  return `<div class="app" style="width:${W}px;height:${H}px">${h}</div>`;
+}
+
+function item(p,txt,{atual,fora,foco}={}){
+  return `<div class="grp"><div class="gp"><span class="rot" style="letter-spacing:.14em">P. ${p}</span>${atual?'<span class="rot" style="color:var(--ouro);letter-spacing:.14em">Esta página</span>':""}</div>
+    <div class="it${fora?" fora":""}"><span class="ir${foco?" foco":""}">${ic("marc")}${txt}</span><button class="btn ico peq lx" aria-label="Excluir marcador da página ${p}">${ic("lixeira")}</button></div></div>`;
+}
+function painel(o,gaveta,top){
+  let corpo="";
+  const cont=n=>`<div class="cont">Marcadores ${n} · Destaques 0 · Notas 0</div>`;
+  switch(o.painel){
+    case "vazio": corpo=cont(0)+`<div class="vazio1">Nenhum marcador neste livro.</div><div class="vazio2">Para marcar a página que você está lendo, tecle Ctrl+D ou use o marcador no alto.</div>`;break;
+    case "fora": corpo=cont(4)+item(97,"Marcador")+item(112,"Marcador",{atual:1})+
+      `<div class="grp" style="margin-top:24px"><div class="rot">Fora do livro</div><div class="explica">O PDF atual tem 340 páginas. Estes marcadores apontam para páginas que ele não tem.</div></div>`+
+      item(412,"Marcador",{fora:1})+item(415,"Marcador",{fora:1});break;
+    case "leitura": corpo=`<div class="cont">Marcadores 2 · Destaques 1 · Notas 1</div>`+
+      `<div class="grp"><div class="gp"><span class="rot" style="letter-spacing:.14em">P. 97</span></div><div class="it"><span class="ir">${ic("marc")}Marcador</span></div></div>`+
+      `<div class="grp"><div class="gp"><span class="rot" style="letter-spacing:.14em">P. 112</span></div><div class="it"><span class="ir">${ic("marc")}Marcador</span></div>`+
+      `<div style="margin-top:8px;font-size:13px;color:var(--tinta2);border-left:2px solid var(--ouro);padding-left:10px">levanto-me para fazer o trabalho de um ser humano.</div><div style="margin-top:6px;font-size:13px">Reler antes do treino de segunda.</div></div>`;break;
+    case "desfazer": corpo=cont(1)+`<div class="grp"><div class="gp"><span class="rot" style="letter-spacing:.14em">P. 97</span></div><div class="desfeito" role="status"><span>Marcador excluído</span><button class="btn fant peq foco">Desfazer</button></div></div>`+item(112,"Marcador",{atual:1});break;
+    default: corpo=cont(o.marcada?2:1)+item(97,"Marcador")+(o.marcada?item(112,"Marcador",{atual:1}):"");
+  }
+  return `<div class="painel${gaveta?" gaveta":""}" style="top:${top}px"><div class="ph"><span class="rot">Nesta leitura</span>${gaveta?`<button class="btn ico">${ic("x")}</button>`:""}</div>${corpo}</div>`;
+}
+
+/* ---------- estados ---------- */
+const DLG_REMOVER=`<div class="dlg" role="alertdialog" aria-label="Remover “Meditações”?"><h4>Remover “Meditações”?</h4>
+  <p class="firme">Os 2 marcadores, 3 destaques e 1 nota deste livro são apagados de vez.</p><p>O PDF já não estava na pasta da biblioteca.</p>
+  <div class="acoes"><button class="btn sec foco">Cancelar</button><button class="btn perigo-c">Remover</button></div></div>`;
+
+function wireframe(){
+  const half=W/2;
+  const blocoA=`<div style="position:absolute;left:${half/2-150}px;top:${(H-120)/2-60}px;width:300px;border-left:3px solid #888;padding-left:12px">
+     <div class="blk" style="height:20px;width:240px"></div><div class="blk" style="height:10px;margin-top:10px"></div><div class="blk" style="height:10px;margin-top:6px;width:80%"></div>
+     <div class="blk" style="height:10px;margin-top:10px;width:70%;background:#777"></div><div class="blk" style="height:10px;margin-top:10px;width:90%"></div>
+     <div style="margin-top:16px"><span class="btnw p"></span><span class="btnw"></span></div></div>`;
+  const pw=Math.min(300,(H-160)*520/680), ph=pw*680/520;
+  const blocoB=`<div style="position:absolute;left:${half/2-pw/2}px;top:110px;width:${pw}px;height:${ph}px;background:#3c3c3c;padding:24px;display:flex;flex-direction:column;justify-content:center">
+     <div class="blk" style="height:18px;width:80%"></div><div class="blk" style="height:9px;margin-top:10px"></div><div class="blk" style="height:9px;margin-top:6px;width:80%"></div>
+     <div class="blk" style="height:9px;margin-top:10px;width:70%;background:#777"></div><div style="margin-top:14px"><span class="btnw p" style="width:70px"></span><span class="btnw" style="width:70px"></span></div></div>`;
+  return `<div class="wf" style="width:${W}px;height:${H}px"><div class="col" style="left:0"><div class="tit">A (recomendada) · texto no lugar da página, coluna de 440</div><div class="bar"></div>${blocoA}</div>
+    <div class="col" style="left:${half}px;border:0"><div class="tit">B · silhueta da página com a mensagem dentro</div><div class="bar"></div>${blocoB}</div></div>`;
+}
+
+function estado(s){
+  if(s==="wireframe") return wireframe();
+  if(ERROS[s]) return leitor({erro:s,semTitulo:ERROS[s].semTitulo});
+  switch(s){
+    case "arquivo-ausente-painel": return leitor({erro:"arquivo-ausente",painel:"leitura",painelBtn:1});
+    case "pdf-invalido-detalhes": return leitor({erro:"pdf-invalido",detalhes:1});
+    case "arquivo-ausente-remover": return leitor({erro:"arquivo-ausente",dialogo:DLG_REMOVER}).replace(' foco">Tentar',' ">Tentar');
+    case "abrindo-inicio": return leitor({abrindo:"Abrindo do início",painel:"vazio",marcas:[],pg:1});
+    case "marcador-fora": return leitor({painel:"fora",marcada:1,marcas:[97,112]});
+    case "aviso-marcador": return leitor({painel:"normal",aviso:`Não deu para marcar a p. 112. <span>Nada foi alterado; tente de novo.</span>`});
+    case "pagina-erro": return leitor({painel:"normal",pgErro:1});
+    case "painel-vazio": return leitor({painel:"vazio",marcas:[]});
+    case "regua-marcada": return leitor({painel:"normal",marcada:1,marcas:[97,112]});
+    case "pagina-foco": return leitor({painel:"normal",anel:1});
+    case "marcador-desfazer": return leitor({painel:"desfazer",marcada:1,marcas:[112]});
+    case "zoom-foco":
+      if(W<1100) return leitor({painel:"normal",lupa:(cw,top,ah)=>`<div class="lupa" style="left:24px;top:${top+24}px;font-size:13px;color:var(--tinta2);width:420px">Abaixo de 1100 px o zoom sai da barra (Ctrl+ e Ctrl− continuam). Este estado vale para 1100 px ou mais.</div>`});
+      return leitor({painel:"normal",focoZoom:1,lupa:(cw,top)=>`<div class="lupa" style="left:24px;top:${top+24}px"><div style="transform:scale(3);transform-origin:top left;width:${(32+4+48+4+32+8)}px;height:40px">
+          <div class="zoom" style="margin:4px 0 0 4px"><button class="btn ico">${ic("menos")}</button><button class="btn fant pct foco">125%</button><button class="btn ico">${ic("mais2")}</button></div></div>
+          <div style="height:${40*2}px"></div><div class="cap">Ampliado 3× · botões 32 · texto 48 × 28 · vão 4 · anel 2 + afastamento 2</div></div>`});
+  }
+  return "";
+}
+
+const raiz=document.getElementById("raiz");
+if(!S){
+  raiz.innerHTML=`<div class="idx"><h1>Erros do Leitor</h1><p>E3-5 · A-01 e A-02 · pendências de design do Leitor. APROVADO pelo gestor em 2026-12-10 (“Adote tudo”, DEC-029). Especificação: <code>LEITOR-ERROS.md</code>.</p>
+   <table>${Object.keys(DESC).map(k=>`<tr><td><a href="?s=${k}">${k}</a></td><td>${DESC[k]}</td></tr>`).join("")}</table></div>`;
+} else {
+  raiz.innerHTML=estado(S)+(LIMPO?"":`<div class="nav"><a href="?">índice</a> · ${S} · ${W}×${H}</div>`);
+}
+</script>
+</body>
+</html>

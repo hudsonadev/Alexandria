@@ -1,0 +1,335 @@
+{
+  "formato": 1,
+  "livro": "viagem_ao_centro_da_terra.pdf",
+  "totalPaginas": 169,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "viagem_ao_centro_da_terra-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "observá",
+      "paginas": [
+        119,
+        168
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "observa",
+      "paginas": [
+        119,
+        168
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "OBSERVÁ",
+      "paginas": [
+        119,
+        168
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "megatério",
+      "paginas": [
+        111
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "megaterio",
+      "paginas": [
+        111
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "MEGATÉRIO",
+      "paginas": [
+        111
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "vendaval",
+      "paginas": [
+        130
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "vendaval",
+      "paginas": [
+        130
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "VENDAVAL",
+      "paginas": [
+        130
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "embriaguez",
+      "paginas": [
+        67
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "embriaguez",
+      "paginas": [
+        67
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "EMBRIAGUEZ",
+      "paginas": [
+        67
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Stromboli",
+      "paginas": [
+        166,
+        167
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "stromboli",
+      "paginas": [
+        166,
+        167
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "STROMBOLI",
+      "paginas": [
+        166,
+        167
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Valquiria",
+      "paginas": [
+        32,
+        35,
+        36,
+        38
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "valquiria",
+      "paginas": [
+        32,
+        35,
+        36,
+        38
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "VALQUIRIA",
+      "paginas": [
+        32,
+        35,
+        36,
+        38
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"Não nos separemos mais\"",
+      "paginas": [
+        106
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"nao nos separemos mais\"",
+      "paginas": [
+        106
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"NÃO NOS SEPAREMOS MAIS\"",
+      "paginas": [
+        106
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"conseguir subir até o\"",
+      "paginas": [
+        82
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"conseguir subir ate o\"",
+      "paginas": [
+        82
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "viagem_ao_centro_da_terra-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"CONSEGUIR SUBIR ATÉ O\"",
+      "paginas": [
+        82
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

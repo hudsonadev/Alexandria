@@ -1,0 +1,86 @@
+{
+  "formato": 1,
+  "descricao": "SHA-256 da amostra livros/ (somente leitura). Hashes nao sao conteudo.",
+  "arquivos": [
+    {
+      "nome": "1984.pdf",
+      "tamanho": 2559873,
+      "sha256": "97276f86162a0babb10005a8bf6c37b3f95e23f009c2f1c47cbb93dabdf19831"
+    },
+    {
+      "nome": "a-republica.pdf",
+      "tamanho": 3258044,
+      "sha256": "09fb3711621be79cc7064d4a5c13e8461f4f5558369773510cebaf3d83733208"
+    },
+    {
+      "nome": "alice-pais-das-maravilhas.pdf",
+      "tamanho": 7507701,
+      "sha256": "603afb98241a65c9119e1d6a22935def4ecb9edbf2c840fc8db43baf57459a6d"
+    },
+    {
+      "nome": "Da-Terra-a-Lua.pdf",
+      "tamanho": 897025,
+      "sha256": "41d3d1d4f71167d1ca99c2b6df1cddec94ba65df3a955fb46b042b532a09b3f3"
+    },
+    {
+      "nome": "DomCasmurro.pdf",
+      "tamanho": 1875032,
+      "sha256": "1411b0a0c1fa9e54e65ec77911b62c26ad0071d96d3004e5f235f6f48de5fe0b"
+    },
+    {
+      "nome": "frankenstein.pdf",
+      "tamanho": 3043953,
+      "sha256": "d43b8f346f2b6804d42e39fe3fa0bf952ab9e4116011d88d9d2827dcd3c1e35e"
+    },
+    {
+      "nome": "ilha-misteriosa.pdf",
+      "tamanho": 4261804,
+      "sha256": "7083bc8e206d3f0d1d6fddb64e83cee2957cedd0d8d492b63a485c3ea8905da1"
+    },
+    {
+      "nome": "memorias-do-subsolo.pdf",
+      "tamanho": 2993283,
+      "sha256": "166b380a5999885aeaeede9a7c918c73e6655c490bbffc96107c55bcaee9650f"
+    },
+    {
+      "nome": "O-Guia-Do-mochileiro-das-galaxias.pdf",
+      "tamanho": 5353211,
+      "sha256": "bdea5d8eaa8d67ba45053dfeb320af4817ce54cc03898d69959dde122058470d"
+    },
+    {
+      "nome": "O-Meu-Pe-De-Laranja-Lima.pdf",
+      "tamanho": 2006489,
+      "sha256": "24c83c22cf6006ed92b705dd4eff4407ae465db4353449ad3609ba562ef21217"
+    },
+    {
+      "nome": "O-Pequeno-Principe.pdf",
+      "tamanho": 6074498,
+      "sha256": "01e406ba3726d349f09fcca9bee786202187e9fa496c3d1d07c1fa1cc43727c1"
+    },
+    {
+      "nome": "odisseia.pdf",
+      "tamanho": 3496152,
+      "sha256": "1df7a421811a50d74977eeee778b953e129b8b9e7e31ca805d6f81798b0672e6"
+    },
+    {
+      "nome": "os-irmaos-karamazov.pdf",
+      "tamanho": 7432209,
+      "sha256": "f744efccf280ceafc150fb56d4e87a2bba54afa3075d0a15bb5b3ffdeda9489d"
+    },
+    {
+      "nome": "os-tres-mosqueteiros.pdf",
+      "tamanho": 1509301,
+      "sha256": "e2bc35e3d62c88e775efc178fe9949d7c46a57ac99bb1e851d21b549c2269e93"
+    },
+    {
+      "nome": "viagem_ao_centro_da_terra.pdf",
+      "tamanho": 423239,
+      "sha256": "8df5246ba1ce8c1a7548dda58f434d9382398f145e1255af6248eea20dcdda84"
+    },
+    {
+      "nome": "Vinte-Mil-Leguas-Submarinas.pdf",
+      "tamanho": 609132,
+      "sha256": "67a4942862620dafc82ed214c498de4813b98c5f9300f3fb793f9d874dab6a37"
+    }
+  ]
+}

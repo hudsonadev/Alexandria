@@ -1,0 +1,383 @@
+{
+  "formato": 1,
+  "livro": "O-Meu-Pe-De-Laranja-Lima.pdf",
+  "totalPaginas": 213,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "fenômeno",
+      "paginas": [
+        20
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "fenomeno",
+      "paginas": [
+        20
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "FENÔMENO",
+      "paginas": [
+        20
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "espécies",
+      "paginas": [
+        204
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "especies",
+      "paginas": [
+        204
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "ESPÉCIES",
+      "paginas": [
+        204
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "enfiava",
+      "paginas": [
+        26,
+        41
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        26,
+        41
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "enfiava",
+      "paginas": [
+        26,
+        41
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        26,
+        41
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "ENFIAVA",
+      "paginas": [
+        26,
+        41
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        26,
+        41
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "precisamos",
+      "paginas": [
+        139
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "precisamos",
+      "paginas": [
+        139
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "PRECISAMOS",
+      "paginas": [
+        139
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Fanny",
+      "paginas": [
+        81,
+        82,
+        84,
+        86,
+        87,
+        88,
+        89
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "fanny",
+      "paginas": [
+        81,
+        82,
+        84,
+        86,
+        87,
+        88,
+        89
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "FANNY",
+      "paginas": [
+        81,
+        82,
+        84,
+        86,
+        87,
+        88,
+        89
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Ariovaldo",
+      "paginas": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        107,
+        139,
+        140,
+        175,
+        180,
+        202
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "ariovaldo",
+      "paginas": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        107,
+        139,
+        140,
+        175,
+        180,
+        202
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "ARIOVALDO",
+      "paginas": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        107,
+        139,
+        140,
+        175,
+        180,
+        202
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"vá fazer papel triste\"",
+      "paginas": [
+        69
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"va fazer papel triste\"",
+      "paginas": [
+        69
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"VÁ FAZER PAPEL TRISTE\"",
+      "paginas": [
+        69
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"no quarto Glória o\"",
+      "paginas": [
+        136
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"no quarto gloria o\"",
+      "paginas": [
+        136
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Meu-Pe-De-Laranja-Lima-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"NO QUARTO GLÓRIA O\"",
+      "paginas": [
+        136
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

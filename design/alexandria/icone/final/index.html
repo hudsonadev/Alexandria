@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA · marca final (o farol, uma luz só)</title>
+<!-- Prova da marca aprovada (proposta B + troca da esfera em todo lugar, gestor: "B e trocar a esfera"). Só design.
+     Os ícones do sistema são os PNG de png/ (renderizados dos SVG de svg/ por fonte/renderizar-png.js), mostrados a 1x.
+     A marca do app usa os SVG alexandria-marca-*.svg. Fontes: Segoe UI e Bahnschrift, as do Windows 10. -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0E1726;color:#EDE6D6;font:13px/1.45 "Segoe UI",sans-serif;padding:24px;width:1280px}
+  h1{font:400 26px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;margin-bottom:4px}
+  .sub{color:#9A9484;font-size:12px;margin-bottom:8px;max-width:110ch}
+  .rot{font:500 12px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A9484;margin:24px 0 8px}
+  .faixa{display:flex;border:1px solid #26324D}
+  .painel{flex:1;padding:16px 20px;display:flex;align-items:flex-end;gap:24px}
+  .claro{background:#E8E8E8;color:#1A1A1A}
+  .escuro{background:#1A1A1A;color:#E8E8E8}
+  .tam{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-variant-numeric:tabular-nums}
+  .tam img,.tam canvas{display:block}
+  canvas.zoom{image-rendering:pixelated}
+  .lado{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  /* barra da Estante (56), como no app */
+  .bar{width:620px;height:56px;background:#0E1726;border:1px solid #26324D;display:flex;align-items:center;padding:0 32px;gap:12px}
+  .bar .nome{font:600 15px "Bahnschrift SemiCondensed","Bahnschrift";letter-spacing:.14em;text-transform:uppercase;color:#EDE6D6}
+  .bar .busca{margin-left:36px;width:300px;height:32px;background:#0A111D;border:1px solid #26324D;border-radius:2px;color:#9A9484;font-size:13px;display:flex;align-items:center;padding:0 12px}
+  /* janela pequena (partida), faixa de 32 */
+  .jan{width:400px;background:#16213A;border:1px solid #26324D}
+  .jan .tb{height:32px;display:flex;align-items:center;gap:8px;padding-left:12px;font:600 12px "Bahnschrift SemiCondensed","Bahnschrift";letter-spacing:.16em;text-transform:uppercase;color:#9A9484}
+  .jan .tb span{flex:1}
+  .jan .tb em{width:46px;height:32px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#B7AE9C}
+  .jan .tb img{display:block}
+  .jan .corpo{padding:8px 24px 20px;font:400 20px "Bahnschrift SemiCondensed","Bahnschrift"}
+  .jan.inativa .tb em{color:#9A9484}
+  .leg{font-size:11px;color:#9A9484;margin-top:6px}
+  /* assistente do Inno 6.7, WizardStyle=modern (aproximação a 100%, sem os 20% do WizardSizePercent) */
+  .inno{width:497px;background:#fff;color:#000;border:1px solid #888;font:12px "Segoe UI"}
+  .inno .tb{height:30px;display:flex;align-items:center;gap:8px;padding-left:8px;border-bottom:1px solid #e5e5e5}
+  .inno .tb span{flex:1}
+  .inno .tb em{width:46px;text-align:center;font-style:normal}
+  .inno .boas{display:flex;height:314px}
+  .inno .boas img{flex:none}
+  .inno .boas .txt{padding:16px 20px}
+  .inno h2{font:600 15px "Segoe UI";margin-bottom:12px}
+  .inno .topo{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 3px 0 20px;border-bottom:1px solid #d9d9d9}
+  .inno .topo b{display:block;font-weight:600}
+  .inno .meio{height:250px;padding:16px 20px}
+  .inno .pe{height:46px;border-top:1px solid #d9d9d9;background:#f0f0f0;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:0 12px}
+  .inno .pe i{font-style:normal;border:1px solid #adadad;background:#e1e1e1;padding:3px 0;width:75px;text-align:center}
+  .inno .pe i.p{border-color:#0078d7}
+</style>
+</head>
+<body>
+<h1>Marca final: o farol, uma luz só</h1>
+<div class="sub">Aprovada pelo gestor ("B e trocar a esfera"). Ícone do sistema com a placa azul-noite; dentro do app, a mesma torre sem a placa, só com cores da paleta. Cada tamanho tem desenho próprio na grade de pixels; 256 é o mestre.</div>
+
+<div class="rot">Ícone do sistema (.ico), 1x, barra clara e escura</div>
+<div class="faixa"><div class="painel claro" id="t1"></div></div>
+<div class="faixa" style="border-top:0"><div class="painel escuro" id="t2"></div></div>
+
+<div class="rot">Ampliado ×6 sem suavizar: 16 · 20 · 24 · 32 · 40</div>
+<div class="faixa"><div class="painel escuro" id="z1" style="flex-wrap:wrap"></div></div>
+
+<div class="rot">Dentro do app</div>
+<div class="lado">
+  <div>
+    <div class="bar"><img src="svg/alexandria-marca-24.svg" width="24" height="24" alt=""><span class="nome">Alexandria</span><span class="busca">Buscar no título ou autor</span></div>
+    <div class="leg">Barra da Estante: marca 24 + ALEXANDRIA (display 15, mármore), sobre noite. Igual com a janela ativa ou inativa.</div>
+  </div>
+  <div>
+    <div class="jan"><div class="tb"><img src="svg/alexandria-marca-16.svg" width="16" height="16" alt=""><span>Alexandria</span><em>✕</em></div><div class="corpo">O ALEXANDRIA já está aberto</div></div>
+    <div class="leg">Janela pequena ativa: marca 16 + rótulo 12 tinta3, sobre pedra.</div>
+    <div class="jan inativa" style="margin-top:12px"><div class="tb"><img src="svg/alexandria-marca-16-inativa.svg" width="16" height="16" alt=""><span>Alexandria</span><em>✕</em></div><div class="corpo">O ALEXANDRIA já está aberto</div></div>
+    <div class="leg">Janela pequena inativa: torre em tinta3, a luz apagada (a janela da lanterna fica da cor da pedra).</div>
+  </div>
+  <div>
+    <div class="faixa"><div class="painel escuro" id="zm" style="gap:16px"></div></div>
+    <div class="leg">Marca do app ×6: 24 · 16 · 16 inativa (sobre noite / pedra).</div>
+  </div>
+</div>
+
+<div class="rot">Assistente do Inno Setup 6.7 (PNG; imagem pequena com fundo transparente)</div>
+<div class="lado">
+  <div class="inno"><div class="tb"><img src="png/alexandria-icone-16.png" width="16" height="16" alt=""><span>Instalar - ALEXANDRIA</span><em>—</em><em>✕</em></div>
+    <div class="boas"><img src="png/inno-assistente-grande-164x314.png" width="164" height="314" alt="">
+    <div class="txt"><h2>Bem-vindo ao Assistente de Instalação do ALEXANDRIA</h2><p>Isto vai instalar o ALEXANDRIA 1.0.0 no seu computador.</p><br><p>Clique em Avançar para continuar, ou em Cancelar para sair.</p></div></div>
+    <div class="pe"><i class="p">Avançar &gt;</i><i>Cancelar</i></div></div>
+  <div class="inno"><div class="tb"><img src="png/alexandria-icone-16.png" width="16" height="16" alt=""><span>Instalar - ALEXANDRIA</span><em>—</em><em>✕</em></div>
+    <div class="topo"><div><b>Selecionar tarefas adicionais</b><span>Quais tarefas adicionais devem ser executadas?</span></div><img src="png/inno-assistente-pequena-58.png" width="58" height="58" alt=""></div>
+    <div class="meio"><p>Atalhos adicionais:</p><p style="margin-top:8px">☐ Criar um atalho na Área de Trabalho</p></div>
+    <div class="pe"><i>&lt; Voltar</i><i class="p">Avançar &gt;</i><i>Cancelar</i></div></div>
+</div>
+
+<script>
+const T=[256,64,48,40,32,24,20,16];
+for(const id of ['t1','t2']) document.getElementById(id).innerHTML=T.map(t=>`<div class="tam"><img src="png/alexandria-icone-${t}.png" width="${t}" height="${t}" alt=""><span>${t}</span></div>`).join('');
+function zoom(alvo,src,t,bg,rot){
+  const box=document.createElement('div');box.className='tam';
+  const c=document.createElement('canvas');c.width=t;c.height=t;c.className='zoom';c.style.width=(t*6)+'px';c.style.height=(t*6)+'px';
+  const s=document.createElement('span');s.textContent=rot;box.append(c,s);alvo.appendChild(box);
+  const im=new Image();im.onload=()=>{const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,t,t);g.drawImage(im,0,0,t,t);};im.src=src;
+}
+const z1=document.getElementById('z1');
+for(const t of [16,20,24,32,40]) zoom(z1,`png/alexandria-icone-${t}.png`,t,'#1A1A1A',t+' ×6');
+const zm=document.getElementById('zm');
+zoom(zm,'svg/alexandria-marca-24.svg',24,'#0E1726','24');
+zoom(zm,'svg/alexandria-marca-16.svg',16,'#16213A','16');
+zoom(zm,'svg/alexandria-marca-16-inativa.svg',16,'#16213A','16 inativa');
+</script>
+</body>
+</html>

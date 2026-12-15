@@ -1,0 +1,341 @@
+{
+  "formato": 1,
+  "livro": "a-republica.pdf",
+  "totalPaginas": 525,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "a-republica-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "precedência",
+      "paginas": [
+        396
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "precedencia",
+      "paginas": [
+        396
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "PRECEDÊNCIA",
+      "paginas": [
+        396
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "arruína",
+      "paginas": [
+        347,
+        494
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "arruina",
+      "paginas": [
+        347,
+        494
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "ARRUÍNA",
+      "paginas": [
+        347,
+        494
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "capricho",
+      "paginas": [
+        176
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "capricho",
+      "paginas": [
+        176
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "CAPRICHO",
+      "paginas": [
+        176
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "engendrem",
+      "paginas": [
+        129
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "engendrem",
+      "paginas": [
+        129
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "ENGENDREM",
+      "paginas": [
+        129
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Crises",
+      "paginas": [
+        130,
+        131,
+        132
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "crises",
+      "paginas": [
+        130,
+        131,
+        132
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "CRISES",
+      "paginas": [
+        130,
+        131,
+        132
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Simônides",
+      "paginas": [
+        26,
+        27,
+        31,
+        32,
+        34
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "simonides",
+      "paginas": [
+        26,
+        27,
+        31,
+        32,
+        34
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "SIMÔNIDES",
+      "paginas": [
+        26,
+        27,
+        31,
+        32,
+        34
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"sensível das ideias pelas\"",
+      "paginas": [
+        333
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"sensivel das ideias pelas\"",
+      "paginas": [
+        333
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"SENSÍVEL DAS IDEIAS PELAS\"",
+      "paginas": [
+        333
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"terá parte alguma na\"",
+      "paginas": [
+        297
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"tera parte alguma na\"",
+      "paginas": [
+        297
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "a-republica-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"TERÁ PARTE ALGUMA NA\"",
+      "paginas": [
+        297
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

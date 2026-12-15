@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA · ícone do app · propostas</title>
+<!-- Proposta de ícone (G6, pedido do gestor). Só design: nada aqui entra no código.
+     Fontes da página: Segoe UI e Bahnschrift SemiCondensed, as do Windows 10 (receitas.md). Os ícones não usam letra nenhuma. -->
+<style>
+  body{background:#0E1726;color:#EDE6D6;font:14px/1.5 "Segoe UI",sans-serif;margin:0}
+  main{max-width:1200px;margin:0 auto;padding:32px}
+  h1{font:400 32px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;margin:0 0 4px}
+  h2{font:400 20px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;margin:32px 0 12px}
+  .rot{font:500 12px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A9484}
+  p,li{color:#B7AE9C;max-width:78ch}
+  b{color:#EDE6D6;font-weight:600}
+  .props{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .prop{background:#16213A;border:1px solid #26324D;border-radius:2px;padding:24px}
+  .prop.rec{border-color:#D9A441}
+  .tira{display:flex;align-items:flex-end;gap:12px;margin:16px 0;padding:12px;background:#E8E8E8}
+  .tira.esc{background:#1A1A1A;margin-top:0}
+  .tira img{display:block}
+  .prop h3{font:400 20px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;margin:0 0 8px}
+  .prop ul{padding-left:18px;margin:8px 0}
+  .prop li{font-size:13px}
+  .links a{color:#B7AE9C;font-size:12px;margin-right:12px}
+  table{border-collapse:collapse;font-size:13px;width:100%}
+  td,th{border-bottom:1px solid #26324D;padding:8px 12px 8px 0;text-align:left;vertical-align:top;color:#B7AE9C}
+  th{color:#9A9484;font-weight:400}
+  td:first-child{color:#EDE6D6;white-space:nowrap}
+  .perg{background:#16213A;border-left:2px solid #D9A441;padding:16px 24px}
+  .perg ol{margin:0;padding-left:20px}
+  .perg li{margin-bottom:8px}
+  code{font:12px Consolas,monospace;color:#EDE6D6}
+</style>
+</head>
+<body>
+<main>
+<div class="rot">G6 · pedido do gestor · proposta de design</div>
+<h1>Ícone do ALEXANDRIA</h1>
+<div class="perg" style="margin:12px 0 16px"><b>Decidido em 2026-12-14:</b> proposta B, o farol, e a esfera sai de todo lugar do app (gestor: "B e trocar a esfera"). Arquivos finais em <a href="final/index.html" style="color:#D9A441">final/</a> e especificação em <code>MARCA.md</code>. Esta página fica como histórico das propostas.</div>
+<p>Um símbolo para o instalador, o <code>Alexandria.exe</code>, o menu Iniciar, a barra de tarefas, a janela e a desinstalação. Três caminhos, todos desenhados do zero na paleta da Rota A, sobre a mesma placa: <b>azul-noite com os cantos cortados</b> (a "pedra cortada" do raio de 2 px, em escala de ícone) e um filete azul que separa a placa da barra escura do Windows. Em cada um, <b>o ouro aparece num lugar só</b>, como a lâmpada da receita.</p>
+<p><b>Papel:</b> o ícone existe para achar o ALEXANDRIA em um relance entre outras janelas e atalhos, e para dizer que é a biblioteca da noite. Ele não é ilustração nem lugar para escrever o nome.</p>
+
+<h2>A lira da Estante: evitar como base</h2>
+<p>A lira do <code>estante-com-lira.jpeg</code> foi avaliada e fica de fora. (1) Ela é cenário com regra própria no <code>gosto.md</code>: sem brilho, sem ouro e só na grade da Estante; virar marca quebraria essa exceção. (2) Abaixo de 48 px as volutas e as cordas viram ruído, e uma lira simplificada lê como app de música. (3) É um desenho raster do gestor; para virar marca teria que ser redesenhada, e aí deixa de ser a lira dele.</p>
+
+<h2>As três propostas</h2>
+<div class="props">
+  <section class="prop">
+    <div class="rot">Proposta A</div><h3>Esfera armilar</h3>
+    <div class="tira"><img src="propostas/a-esfera-256.svg" width="64" height="64" alt=""><img src="propostas/a-esfera-256.svg" width="48" height="48" alt=""><img src="propostas/a-esfera-32.svg" width="32" height="32" alt=""><img src="propostas/a-esfera-24.svg" width="24" height="24" alt=""><img src="propostas/a-esfera-16.svg" width="16" height="16" alt=""></div>
+    <div class="tira esc"><img src="propostas/a-esfera-256.svg" width="64" height="64" alt=""><img src="propostas/a-esfera-256.svg" width="48" height="48" alt=""><img src="propostas/a-esfera-32.svg" width="32" height="32" alt=""><img src="propostas/a-esfera-24.svg" width="24" height="24" alt=""><img src="propostas/a-esfera-16.svg" width="16" height="16" alt=""></div>
+    <p>A marca que o app já usa (<code>receitas.md</code>: "esfera armilar em traço fino ouro"), com aro e eixo em mármore e a eclíptica em ouro, sobre um pé. O planetário das referências.</p>
+    <ul><li><b>Pró:</b> nada muda dentro do app; um símbolo só em todo lugar.</li>
+    <li><b>Contra:</b> é a mais fraca em 16 e 24: lê como globo de mesa e se confunde com ícones de navegador e "internet". O traço fino some primeiro.</li></ul>
+    <div class="links"><a href="prints/a-tamanhos.png">tamanhos</a><a href="prints/a-contexto.png">no Windows</a><a href="prints/a-instalador.png">instalador</a></div>
+  </section>
+  <section class="prop rec">
+    <div class="rot">Proposta B · recomendada</div><h3>O farol, uma luz só</h3>
+    <div class="tira"><img src="propostas/b-farol-256.svg" width="64" height="64" alt=""><img src="propostas/b-farol-256.svg" width="48" height="48" alt=""><img src="propostas/b-farol-32.svg" width="32" height="32" alt=""><img src="propostas/b-farol-24.svg" width="24" height="24" alt=""><img src="propostas/b-farol-16.svg" width="16" height="16" alt=""></div>
+    <div class="tira esc"><img src="propostas/b-farol-256.svg" width="64" height="64" alt=""><img src="propostas/b-farol-256.svg" width="48" height="48" alt=""><img src="propostas/b-farol-32.svg" width="32" height="32" alt=""><img src="propostas/b-farol-24.svg" width="24" height="24" alt=""><img src="propostas/b-farol-16.svg" width="16" height="16" alt=""></div>
+    <p>O Farol de Alexandria (está nas referências do gestor) em três andares de pedra, com <b>a única luz acesa no alto</b>: a lâmpada da Rota A em forma de objeto. A pedra usa mármore e tinta2; o ouro é só a janela da lanterna.</p>
+    <ul><li><b>Pró:</b> a silhueta mais clara em todos os tamanhos, inclusive 16; não se parece com nenhum ícone comum do Windows; liga direto à ideia "uma luz só".</li>
+    <li><b>Contra:</b> diz "Alexandria" e "noite", não "biblioteca". Fora do contexto pode lembrar navegação ou segurança. Pede trocar a esfera de dentro do app (pergunta 2).</li></ul>
+    <div class="links"><a href="prints/b-tamanhos.png">tamanhos</a><a href="prints/b-contexto.png">no Windows</a><a href="prints/b-instalador.png">instalador</a></div>
+  </section>
+  <section class="prop">
+    <div class="rot">Proposta C</div><h3>Frontão sobre lombadas</h3>
+    <div class="tira"><img src="propostas/c-frontao-256.svg" width="64" height="64" alt=""><img src="propostas/c-frontao-256.svg" width="48" height="48" alt=""><img src="propostas/c-frontao-32.svg" width="32" height="32" alt=""><img src="propostas/c-frontao-24.svg" width="24" height="24" alt=""><img src="propostas/c-frontao-16.svg" width="16" height="16" alt=""></div>
+    <div class="tira esc"><img src="propostas/c-frontao-256.svg" width="64" height="64" alt=""><img src="propostas/c-frontao-256.svg" width="48" height="48" alt=""><img src="propostas/c-frontao-32.svg" width="32" height="32" alt=""><img src="propostas/c-frontao-24.svg" width="24" height="24" alt=""><img src="propostas/c-frontao-16.svg" width="16" height="16" alt=""></div>
+    <p>O frontão do Museu de Alexandria fazendo de teto para uma fileira de livros; um livro inclinado mostra que as "colunas" são lombadas, e o livro em leitura é o de ouro, como na faixa Continuar.</p>
+    <ul><li><b>Pró:</b> é a que mais diz "biblioteca"; o ouro tem o mesmo papel do app (o livro que você está lendo).</li>
+    <li><b>Contra:</b> em 16 e 24 o livro inclinado some e sobra o pictograma de "banco / instituição", o mais batido dos três. Também pede trocar a esfera do app.</li></ul>
+    <div class="links"><a href="prints/c-tamanhos.png">tamanhos</a><a href="prints/c-contexto.png">no Windows</a><a href="prints/c-instalador.png">instalador</a></div>
+  </section>
+</div>
+
+<h2>Recomendação: B, o farol</h2>
+<p>Ícone é coisa de reconhecer, não de ler: na barra de tarefas (24 px) e no Explorer (16 px) ele aparece pequeno ao lado de outros. O farol é o único dos três que mantém a forma inteira em 16 px sem desenho especial demais, e a janela de ouro em cima continua visível no claro e no escuro. Ele também carrega a regra da Rota A sem esforço: penumbra de pedra, uma luz só. A A é a mais coerente com o app de hoje, mas no tamanho em que o ícone mais aparece ela vira "globo". A C é a mais literal, e no pequeno vira o pictograma de banco.</p>
+<p>Se o gestor escolher B ou C, a esfera de dentro do app (marca da barra da Estante, estante vazia e janelas de partida) também precisa de uma decisão; ver pergunta 2.</p>
+
+<h2>Como o ícone é feito em cada tamanho</h2>
+<p>256, 64 e 48 saem do desenho mestre (<code>*-256.svg</code>). 32, 24 e 16 têm desenho próprio na grade de pixels (<code>*-32.svg</code>, <code>*-24.svg</code>, <code>*-16.svg</code>): menos peças, traços inteiros em pixel, sem a parte de trás do anel e sem detalhes de janela. A imagem grande do assistente usa <code>*-simbolo.svg</code>, o mesmo desenho sem a placa, porque o fundo já é azul-noite. As provas ampliadas (×6) em <code>prints/*-tamanhos.png</code> mostram o pixel de verdade.</p>
+
+<h2>O que a implementação vai precisar (não implementado)</h2>
+<table>
+<tr><th>Peça</th><th>Formato</th><th>Onde entra</th></tr>
+<tr><td>Alexandria.ico</td><td>Um .ico com 16, 24, 32, 48, 64 e 256, RGBA 32 bits (256 guardado como PNG dentro do .ico). PNG exportado de cada SVG no tamanho exato, sem redimensionar outro tamanho. Opcional depois: 20 e 40 para escalas de 125% e 150%.</td><td>Ícone do <code>Alexandria.exe</code>, que o Windows usa no Explorer, no atalho do menu Iniciar e da Área de Trabalho, na barra de tarefas e em Aplicativos e recursos (o .iss já aponta <code>UninstallDisplayIcon={app}\Alexandria.exe</code>; os atalhos em <code>[Icons]</code> herdam o ícone do exe).</td></tr>
+<tr><td>Setup.exe</td><td>O mesmo .ico</td><td>Diretiva <code>SetupIconFile</code> no <code>[Setup]</code> do Inno: ícone do Setup no Explorer, na barra de título e na barra de tarefas do assistente.</td></tr>
+<tr><td>Imagem pequena do assistente</td><td>55×55 (100%): placa com o símbolo de 48 centrado sobre azul-noite</td><td><code>WizardSmallImageFile</code>, canto superior direito das páginas internas. O Inno 6 aceita versões maiores para DPI alto; conferir a lista de tamanhos e se aceita PNG ou só BMP na ajuda do ISCC usado.</td></tr>
+<tr><td>Imagem grande do assistente</td><td>164×314 (100%): azul-noite com o símbolo sem placa; sem o nome escrito (a página ao lado já diz "ALEXANDRIA")</td><td><code>WizardImageFile</code>, páginas de boas-vindas e de fim. Sem ela, o Inno mostra a imagem padrão dele (a confirmar no ISCC), por isso recomendo fazer as duas.</td></tr>
+<tr><td>WPF</td><td>O mesmo .ico</td><td><code>&lt;ApplicationIcon&gt;</code> no .csproj do app (ícone do exe) e <code>Window.Icon</code> apontando para o .ico como Resource na janela principal e nas janelas de partida, para Alt+Tab e barra de tarefas pegarem o tamanho certo. A barra de título própria (32 px, aprovada sem marca) continua sem desenhar o ícone.</td></tr>
+<tr><td>Dentro do app</td><td>SVG/Geometry já existente</td><td>Só se o gestor escolher B ou C e trocar a marca (pergunta 2): barra da Estante, estante vazia e faixa das janelas de partida passam a usar o símbolo novo.</td></tr>
+<tr><td>Teste</td><td>—</td><td>O Windows guarda ícones em cache: ao reinstalar por cima, um ícone antigo pode continuar aparecendo até reiniciar o Explorer. Conferir em 100%, 125% e 150%, barra clara e escura.</td></tr>
+</table>
+<p>Gerar os PNG pode usar o mesmo Brave headless dos prints; montar o .ico não precisa de dependência nova no app (o formato é simples), mas a ferramenta fica a cargo da Shaka e da engenharia.</p>
+
+<h2>Perguntas para o gestor</h2>
+<div class="perg"><ol>
+<li><b>Qual ícone?</b> (a) B, o farol (recomendado) · (b) A, a esfera armilar · (c) C, o frontão sobre lombadas. Prints: <code>prints/a-*.png</code>, <code>prints/b-*.png</code>, <code>prints/c-*.png</code>.</li>
+<li><b>Se for B ou C, e a esfera de dentro do app?</b> (a) Trocar pela nova marca em todo lugar (recomendado: um símbolo só) · (b) Manter a esfera dentro do app e o novo só fora dele.</li>
+</ol></div>
+</main>
+</body>
+</html>

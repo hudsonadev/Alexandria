@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Alexandria.Infrastructure.Tests</AssemblyName>
+    <RootNamespace>Alexandria.Infrastructure.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Alexandria.Infrastructure\Alexandria.Infrastructure.csproj" />
+    <!-- Garante a ordem de build: os testes de instancia unica iniciam esse executavel como segundo processo. -->
+    <ProjectReference Include="..\Alexandria.Sonda\Alexandria.Sonda.csproj" ReferenceOutputAssembly="false" />
+    <!-- Idem para o Extractor real (E2-2): os testes o iniciam como processo. Ele e copiado para extractor\ abaixo. -->
+    <ProjectReference Include="..\..\src\Alexandria.Extractor\Alexandria.Extractor.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Manifesto SHA-256 da amostra livros/ (hashes, nao conteudo; ARCHITECTURE 8.2). -->
+    <None Include="..\fixtures\amostra-manifesto.json" Link="fixtures\amostra-manifesto.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- As entradas hostis da busca (E5-3) sao as mesmas dos testes puros da Application: um arquivo so, compilado nos dois projetos. -->
+    <Compile Include="..\Alexandria.Application.Tests\Busca\EntradasHostis.cs" Link="Indice\EntradasHostis.cs" />
+  </ItemGroup>
+  <Target Name="CopiarExtractorParaOsTestes" AfterTargets="Build">
+    <!-- A lista e montada dentro do alvo, depois da construcao do Extractor (um glob no nivel do projeto veria a pasta vazia). -->
+    <ItemGroup>
+      <ArquivoDoExtractor Include="..\..\src\Alexandria.Extractor\bin\$(Configuration)\net10.0\win-x64\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArquivoDoExtractor)" DestinationFiles="@(ArquivoDoExtractor->'$(OutDir)extractor\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

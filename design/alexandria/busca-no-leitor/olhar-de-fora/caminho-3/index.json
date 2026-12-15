@@ -1,0 +1,25 @@
+{
+ "passos": [
+  {
+   "passo": 1,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-3/01.png",
+   "o_que_a_pessoa_fez": "A pessoa abriu um livro que é um PDF escaneado e aperta Ctrl+F."
+  },
+  {
+   "passo": 2,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-3/02.png",
+   "o_que_a_pessoa_fez": "Abre outro livro e aperta Ctrl+F."
+  },
+  {
+   "passo": 3,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-3/03.png",
+   "o_que_a_pessoa_fez": "Abre um terceiro livro e aperta Ctrl+F."
+  },
+  {
+   "passo": 4,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-3/04.png",
+   "o_que_a_pessoa_fez": "Abre um quarto livro, com o painel lateral fechado, digita “virtude” e aperta Enter."
+  }
+ ],
+ "pequena": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-3/01-pequena.png"
+}

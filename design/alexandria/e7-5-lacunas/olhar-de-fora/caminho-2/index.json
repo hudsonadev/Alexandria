@@ -1,0 +1,30 @@
+{
+ "passos": [
+  {
+   "passo": 1,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-2/01.png",
+   "o_que_a_pessoa_fez": "Está lendo a p. 112 com o painel aberto em Destaques e leva o foco do teclado até a lixeira do segundo trecho da p. 112."
+  },
+  {
+   "passo": 2,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-2/02.png",
+   "o_que_a_pessoa_fez": "Aperta Enter."
+  },
+  {
+   "passo": 3,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-2/03.png",
+   "o_que_a_pessoa_fez": "Aperta Enter de novo, no botão que ficou com o foco."
+  },
+  {
+   "passo": 4,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-2/04.png",
+   "o_que_a_pessoa_fez": "Clica na lixeira do primeiro trecho da p. 112 (o que tem nota)."
+  },
+  {
+   "passo": 5,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-2/05.png",
+   "o_que_a_pessoa_fez": "Clica em Excluir."
+  }
+ ],
+ "pequena": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-2/01-pequena.png"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>ALEXANDRIA, proposta A: esfera armilar, só o símbolo, sem a placa (imagem grande do assistente)</title>
+<g fill="none">
+<ellipse cx="128" cy="116" rx="72" ry="22" stroke="#6E5528" stroke-width="10" transform="rotate(-24 128 116)"/>
+<line x1="128" y1="34" x2="128" y2="204" stroke="#EDE6D6" stroke-width="8"/>
+<circle cx="128" cy="116" r="72" stroke="#EDE6D6" stroke-width="8"/>
+<ellipse cx="128" cy="116" rx="72" ry="17" stroke="#B7AE9C" stroke-width="5"/>
+<path d="M56 116A72 22 0 0 0 200 116" stroke="#D9A441" stroke-width="12" transform="rotate(-24 128 116)"/>
+</g>
+<path d="M90 218H166L156 202H100Z" fill="#EDE6D6"/>
+</svg>

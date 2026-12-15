@@ -1,0 +1,28 @@
+<UserControl x:Class="Alexandria.Desktop.Views.CamadaDeDialogos"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False" IsTabStop="False" FocusVisualStyle="{x:Null}"
+             UseLayoutRounding="True" SnapsToDevicePixels="True"
+             TextElement.FontFamily="Segoe UI" TextElement.FontSize="14"
+             TextElement.Foreground="#EDE6D6"
+             TextOptions.TextFormattingMode="Ideal">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/DialogosDaEstante.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/DialogosDeBackup.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- Dialogo modal (veu + cartao) da janela principal: UMA camada acima da Estante e do Leitor, para o mesmo dialogo servir as duas telas
+         (a remocao pedida pelo erro "arquivo ausente" abre aqui, sobre o Leitor, sem duplicar o dialogo). Nao ha hwnd debaixo dela nas telas
+         de erro: o WebView2 fica fora da janela (margem -30000), entao o veu pode cobrir a area do Leitor. DataContext = EstanteViewModel. -->
+    <Grid x:Name="VeuDoDialogo" Background="{StaticResource VeuDoDialogo}"
+          Visibility="{Binding Dialogos.TemDialogo, Converter={StaticResource BoolParaVisibilidade}}"
+          KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle">
+        <ContentControl Content="{Binding Dialogos.Atual}" HorizontalAlignment="Center" VerticalAlignment="Center" IsTabStop="False" Focusable="False"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,368 @@
+{
+  "formato": 1,
+  "livro": "Vinte-Mil-Leguas-Submarinas.pdf",
+  "totalPaginas": 216,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "Ibérica",
+      "paginas": [
+        124
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "iberica",
+      "paginas": [
+        124
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "IBÉRICA",
+      "paginas": [
+        124
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "freqüentemente",
+      "paginas": [
+        89,
+        188
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "frequentemente",
+      "paginas": [
+        89,
+        188
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "FREQÜENTEMENTE",
+      "paginas": [
+        89,
+        188
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "organismo",
+      "paginas": [
+        51
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        51
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "organismo",
+      "paginas": [
+        51
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        51
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "ORGANISMO",
+      "paginas": [
+        51
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        51
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "cabanas",
+      "paginas": [
+        174
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "cabanas",
+      "paginas": [
+        174
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "CABANAS",
+      "paginas": [
+        174
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Papuásia",
+      "paginas": [
+        61,
+        63,
+        65,
+        68,
+        70,
+        82,
+        211
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "papuasia",
+      "paginas": [
+        61,
+        63,
+        65,
+        68,
+        70,
+        82,
+        211
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "PAPUÁSIA",
+      "paginas": [
+        61,
+        63,
+        65,
+        68,
+        70,
+        82,
+        211
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Luís",
+      "paginas": [
+        56,
+        57,
+        59,
+        61,
+        63,
+        130,
+        163
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "luis",
+      "paginas": [
+        56,
+        57,
+        59,
+        61,
+        63,
+        130,
+        163
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "LUÍS",
+      "paginas": [
+        56,
+        57,
+        59,
+        61,
+        63,
+        130,
+        163
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"a América entregara os\"",
+      "paginas": [
+        132
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"a america entregara os\"",
+      "paginas": [
+        132
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"A AMÉRICA ENTREGARA OS\"",
+      "paginas": [
+        132
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"entanto o Capitão Nemo\"",
+      "paginas": [
+        141,
+        152
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"entanto o capitao nemo\"",
+      "paginas": [
+        141,
+        152
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "Vinte-Mil-Leguas-Submarinas-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"ENTANTO O CAPITÃO NEMO\"",
+      "paginas": [
+        141,
+        152
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA · partida e barra de título · wireframe cinza (PROPOSTO, não aprovado)</title>
+<!-- Passo 4 da deslop: esqueletos cinza, sem cor nem fonte da marca. Duas organizações por pergunta. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f2;color:#333;font:13px/1.4 Arial,sans-serif;padding:24px}
+h1{font-size:16px;margin:0 0 4px}
+.sub{color:#777;margin:0 0 20px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+.op h2{font-size:14px;margin:0 0 4px}
+.op p{margin:0 0 10px;color:#666;font-size:12px}
+.tela{position:relative;background:#ddd;border:1px solid #aaa;height:300px;overflow:hidden}
+.tit{height:22px;background:#c4c4c4;display:flex;justify-content:flex-end}
+.tit i{width:32px;height:22px;border-left:1px solid #b0b0b0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:#666}
+.bar{height:38px;background:#cfcfcf;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #aaa}
+.bar b{display:block;height:10px;background:#999}
+.bar .sp{flex:1}
+.cont{height:70px;background:#d5d5d5;border-bottom:1px solid #aaa}
+.grade{display:flex;gap:16px;padding:12px}
+.grade div{width:44px;height:62px;background:#bbb}
+.janela{position:absolute;background:#e9e9e9;border:1px solid #888;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.janela .tit{background:#d4d4d4;justify-content:space-between;align-items:center;padding-left:8px;font-size:10px;color:#666}
+.janela .c{padding:12px}
+.l{height:8px;background:#aaa;margin-bottom:6px}
+.l.t{height:12px;background:#888;width:70%;margin-bottom:10px}
+.acoes{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.acoes span{height:18px;width:64px;border:1px solid #888}
+.acoes span.p{background:#888}
+.acoes span.e{margin-right:auto;border:0;background:none;border-bottom:1px solid #999;width:80px;height:12px}
+.campo{height:20px;border:1px solid #999;background:#f6f6f6;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;margin:8px 0}
+.campo i{width:44px;height:12px;border:1px solid #888}
+.desk{background:#bdbdbd}
+.rot{position:absolute;font-size:10px;color:#555;background:#fff;padding:1px 4px;border:1px solid #bbb}
+.rec{display:inline-block;font-size:10px;background:#333;color:#fff;padding:1px 6px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<h1>Partida e barra de título · wireframe cinza</h1>
+<p class="sub">Histórico: o gestor escolheu A nas duas perguntas (2026-12-08). Duas perguntas de estrutura antes de pintar. Cinza de propósito: aqui se decide onde as coisas ficam, não a cor.</p>
+
+<h1 style="font-size:14px">Pergunta 1 · Barra de título da janela principal</h1>
+<div class="par">
+  <div class="op">
+    <h2>A · Faixa própria de 32 px <span class="rec">Recomendada</span></h2>
+    <p>Faixa vazia acima da barra da Estante e da barra do Leitor, com minimizar, maximizar e fechar. A barra do G3 fica exatamente como aprovada. Custa 32 px de altura.</p>
+    <div class="tela">
+      <div class="tit"><i>–</i><i>□</i><i>×</i></div>
+      <div class="bar"><b style="width:70px"></b><b style="width:150px;height:16px;background:#bbb"></b><span class="sp"></span><b style="width:60px"></b><b style="width:14px"></b></div>
+      <div class="cont"></div>
+      <div class="grade"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <span class="rot" style="top:3px;left:8px">arrastar: tudo menos os botões</span>
+    </div>
+  </div>
+  <div class="op">
+    <h2>B · Barra única (título dentro da barra do app)</h2>
+    <p>Os três botões entram na ponta direita da barra da Estante (56) e do Leitor (52). Ganha 32 px de página no Leitor, mas <b>muda a barra aprovada no G3</b> e no Leitor sobra pouco espaço livre para arrastar.</p>
+    <div class="tela">
+      <div class="bar" style="height:44px;padding-right:0"><b style="width:70px"></b><b style="width:150px;height:16px;background:#bbb"></b><span class="sp"></span><b style="width:60px"></b><b style="width:14px"></b><span style="display:flex;align-self:stretch"><i style="width:32px;border-left:1px solid #b0b0b0"></i><i style="width:32px;border-left:1px solid #b0b0b0"></i><i style="width:32px;border-left:1px solid #b0b0b0"></i></span></div>
+      <div class="cont"></div>
+      <div class="grade"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <span class="rot" style="top:30px;left:250px">arrastar: só o vão entre a busca e os botões</span>
+    </div>
+  </div>
+</div>
+
+<h1 style="font-size:14px">Pergunta 2 · Onde aparece um erro de partida (antes de a biblioteca abrir)</h1>
+<div class="par">
+  <div class="op">
+    <h2>A · Janela própria e pequena <span class="rec">Recomendada</span></h2>
+    <p>Uma janela de 480 px com o nome do app na faixa de título, a explicação e as ações. A janela principal nunca chega a abrir. É o lugar do MessageBox de hoje, com a cara do app.</p>
+    <div class="tela desk">
+      <div class="janela" style="left:90px;top:50px;width:300px">
+        <div class="tit">◯ ALEXANDRIA<i>×</i></div>
+        <div class="c"><div class="l t"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="campo"><i></i></div><div class="l" style="width:50%"></div><div class="acoes"><span class="e"></span><span class="p"></span></div></div>
+      </div>
+      <span class="rot" style="left:8px;top:8px">área de trabalho</span>
+    </div>
+  </div>
+  <div class="op">
+    <h2>B · Janela principal vazia com diálogo</h2>
+    <p>A janela grande abre (vazia, só o fundo) e o diálogo aparece sobre ela com véu. Parece que o app abriu e quebrou; a janela grande não tem o que mostrar.</p>
+    <div class="tela">
+      <div class="tit"><i>–</i><i>□</i><i>×</i></div>
+      <div style="position:absolute;inset:22px 0 0 0;background:#c8c8c8"></div>
+      <div class="janela" style="left:110px;top:70px;width:270px">
+        <div class="c"><div class="l t"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="campo"><i></i></div><div class="acoes"><span class="e"></span><span class="p"></span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="sub">Falha geral durante o uso fica sempre dentro da janela principal (diálogo do app, já existente na régua); só a forma muda quando o app precisa fechar.</p>
+</body>
+</html>

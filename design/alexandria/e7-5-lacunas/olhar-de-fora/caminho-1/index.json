@@ -1,0 +1,35 @@
+{
+ "passos": [
+  {
+   "passo": 1,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/01.png",
+   "o_que_a_pessoa_fez": "A pessoa abre o app e vê a biblioteca."
+  },
+  {
+   "passo": 2,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/02.png",
+   "o_que_a_pessoa_fez": "Abre o livro Meditações."
+  },
+  {
+   "passo": 3,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/03.png",
+   "o_que_a_pessoa_fez": "Abre o painel do lado direito."
+  },
+  {
+   "passo": 4,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/04.png",
+   "o_que_a_pessoa_fez": "Aperta F6 até o foco chegar à faixa de baixo."
+  },
+  {
+   "passo": 5,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/05.png",
+   "o_que_a_pessoa_fez": "Fecha a faixa no X, volta à biblioteca e abre o mesmo livro de novo."
+  },
+  {
+   "passo": 6,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/06.png",
+   "o_que_a_pessoa_fez": "Dias depois, o arquivo do livro muda de novo, agora danificado, e ela abre o livro."
+  }
+ ],
+ "pequena": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-1/01-pequena.png"
+}

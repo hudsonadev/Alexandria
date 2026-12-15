@@ -1,0 +1,39 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup Label="Dados (ARCHITECTURE.md 7d, item 2; licenca MIT)">
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup Label="Mapeamento de consultas no Infrastructure (ARCHITECTURE.md 7c e 7d item 3; DEC-016; licenca Apache-2.0 conferida no nuspec da 2.1.100)">
+    <PackageVersion Include="Dapper" Version="2.1.100" />
+  </ItemGroup>
+  <ItemGroup Label="ILogger nas camadas sem acoplar ao Serilog (ARCHITECTURE.md 7d item 9; licenca MIT)">
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+  </ItemGroup>
+  <ItemGroup Label="Logging (ARCHITECTURE.md 7d, itens 10 e 11; licenca Apache-2.0)">
+    <PackageVersion Include="Serilog" Version="4.4.2" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup Label="Composicao e WebView2 (ARCHITECTURE.md 7d, itens 1, 8 e 12; licencas MIT, Apache-2.0 e BSD-3 da Microsoft)">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+  <ItemGroup Label="MVVM do Desktop (ARCHITECTURE.md 7d item 7; DEC-016; licenca MIT conferida no nuspec da 8.4.2, ultima estavel; sem dependencias para net8.0 ou superior)">
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup Label="Extracao de PDF no Alexandria.Extractor (ARCHITECTURE 7a e 7d itens 4 e 5; DEC-016; licenca Apache-2.0 nos nuspec). Versoes EXATAS: nunca faixa nem curinga (o NuGet lista PDFiumCore 4688.0.0 como maior, da numeracao antiga).">
+    <PackageVersion Include="PDFiumCore" Version="[157.0.8100]" />
+    <PackageVersion Include="bblanchon.PDFium.Win32" Version="[157.0.8100]" />
+  </ItemGroup>
+  <ItemGroup Label="Validacao das fixtures sinteticas, uso so em testes (ARCHITECTURE.md 7d, item 6; licenca Apache-2.0)">
+    <PackageVersion Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+  <ItemGroup Label="Teste (ARCHITECTURE.md 7d, itens 13 a 16)">
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA · prova do ícone</title>
+<!-- Prova de legibilidade do ícone. Uso: prova.html?p=a|b|c&v=tamanhos|contexto|instalador
+     Os ícones são os SVG de ../propostas/ desenhados em <img> no tamanho exato (1x), como o Windows mostraria um .ico
+     gerado desses SVG. A ampliação (×6) desenha o ícone num <canvas> do tamanho real e amplia sem suavizar, para ver os pixels.
+     Fontes: Segoe UI e Bahnschrift, as do Windows 10 (nada embarcado). As "outras janelas" da barra são quadrados cinza neutros, não logos reais. -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:13px/1.4 "Segoe UI",sans-serif;background:#0E1726;color:#EDE6D6;padding:24px;width:1280px}
+  h1{font:400 22px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;letter-spacing:.02em;margin-bottom:4px}
+  .sub{color:#9A9484;font-size:12px;margin-bottom:20px}
+  .rot{font:500 12px "Bahnschrift SemiCondensed","Bahnschrift",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A9484;margin:20px 0 8px}
+  .faixa{display:flex;gap:0;border:1px solid #26324D}
+  .painel{flex:1;padding:20px 24px;display:flex;align-items:flex-end;gap:28px}
+  .claro{background:#E8E8E8;color:#1A1A1A}
+  .escuro{background:#1A1A1A;color:#E8E8E8}
+  .tam{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-variant-numeric:tabular-nums}
+  .tam img,.tam canvas{display:block}
+  canvas.zoom{image-rendering:pixelated}
+  /* barra de tarefas do Windows 10 (aproximação) */
+  .barra{height:40px;display:flex;align-items:stretch;padding-left:0}
+  .barra .ini{width:48px;display:flex;align-items:center;justify-content:center}
+  .barra .ini i{width:16px;height:16px;display:grid;grid-template-columns:7px 7px;gap:2px}
+  .barra .ini i b{background:currentColor;opacity:.85}
+  .barra .app{width:48px;display:flex;align-items:center;justify-content:center;position:relative}
+  .barra .app .neutro{width:24px;height:24px;border-radius:2px}
+  .barra .app.ativo::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:2px;background:#76B9ED}
+  .barra .app.ativo{background:rgba(255,255,255,.10)}
+  .claro .barra .app.ativo{background:rgba(0,0,0,.07)}
+  .claro .barra .app.ativo::after{background:#0063B1}
+  .ctx{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .caixa{border:1px solid #26324D;padding:12px 16px}
+  .caixa .leg{font-size:11px;color:#9A9484;margin-top:8px}
+  .claro .leg,.escuro .leg{color:inherit;opacity:.65}
+  .lista{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;font:13px "Segoe UI"}
+  .atalho{width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;font:12px "Segoe UI";text-align:center;padding:6px 0}
+  .detalhe{display:flex;align-items:center;gap:6px;font:12px "Segoe UI";height:22px;padding:0 8px}
+  .partida{width:400px;background:#16213A;border:1px solid #26324D}
+  .partida .tb{height:32px;display:flex;align-items:center;gap:8px;padding-left:12px;font:500 12px "Bahnschrift SemiCondensed","Bahnschrift";letter-spacing:.14em;color:#9A9484}
+  .partida .tb span{flex:1}
+  .partida .tb em{width:46px;height:32px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#B7AE9C}
+  .partida .corpo{padding:8px 24px 20px;font:400 20px "Bahnschrift SemiCondensed","Bahnschrift"}
+  /* assistente do Inno Setup 6, WizardStyle=modern (aproximação, 100%) */
+  .inno{width:497px;background:#fff;color:#000;border:1px solid #888;font:12px "Segoe UI"}
+  .inno .tb{height:30px;display:flex;align-items:center;gap:8px;padding-left:8px;background:#fff;border-bottom:1px solid #e5e5e5}
+  .inno .tb span{flex:1}
+  .inno .tb em{width:46px;text-align:center;font-style:normal}
+  .inno .boas{display:flex;height:314px}
+  .inno .boas .img{width:164px;height:314px;flex:none}
+  .inno .boas .txt{padding:16px 20px}
+  .inno h2{font:600 15px "Segoe UI";margin-bottom:12px}
+  .inno .topo{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 20px;border-bottom:1px solid #d9d9d9}
+  .inno .topo b{display:block;font-weight:600}
+  .inno .meio{height:256px;padding:16px 20px}
+  .inno .pe{height:46px;border-top:1px solid #d9d9d9;background:#f0f0f0;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:0 12px}
+  .inno .pe i{font-style:normal;border:1px solid #adadad;background:#e1e1e1;padding:3px 0;width:75px;text-align:center}
+  .inno .pe i.p{border-color:#0078d7}
+  .wimg{background:#0E1726;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative}
+  .wimg .nome{font:400 15px "Bahnschrift SemiCondensed","Bahnschrift";letter-spacing:.16em;color:#B7AE9C}
+  .wsmall{width:55px;height:55px;background:#0E1726;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<h1 id="tit"></h1>
+<div class="sub" id="sub"></div>
+<div id="corpo"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const p=q.get('p')||'a', v=q.get('v')||'tamanhos';
+const NOMES={a:['a-esfera','A · Esfera armilar'],b:['b-farol','B · O farol, uma luz só'],c:['c-frontao','C · Frontão sobre lombadas']};
+const [arq,nome]=NOMES[p];
+const src=t=>`../propostas/${arq}-${t>=48?256:t}.svg`;
+const img=t=>`<img src="${src(t)}" width="${t}" height="${t}" alt="">`;
+document.getElementById('tit').textContent='Proposta '+nome;
+const corpo=document.getElementById('corpo');
+const neutro=c=>`<div class="app"><div class="neutro" style="background:${c}"></div></div>`;
+
+if(v==='tamanhos'){
+  document.getElementById('sub').textContent='Tamanhos do .ico, 1x, sobre o cinza claro e o cinza escuro da barra de tarefas. 256, 64 e 48 saem do desenho mestre; 32, 24 e 16 têm desenho próprio na grade de pixels.';
+  const linha=cls=>`<div class="painel ${cls}">${[256,64,48,32,24,16].map(t=>`<div class="tam">${img(t)}<span>${t}</span></div>`).join('')}</div>`;
+  corpo.innerHTML=`<div class="rot">Tamanhos reais</div><div class="faixa">${linha('claro')}</div><div class="faixa" style="border-top:0">${linha('escuro')}</div>
+  <div class="rot">Ampliado ×6, sem suavizar (o que o pixel mostra de fato)</div>
+  <div class="faixa"><div class="painel claro" id="zc"></div><div class="painel escuro" id="ze"></div></div>`;
+  for(const [id,bg] of [['zc','#E8E8E8'],['ze','#1A1A1A']]){
+    const alvo=document.getElementById(id);
+    for(const t of [32,24,16]){
+      const im=new Image(); im.src=src(t);
+      const box=document.createElement('div'); box.className='tam';
+      const c=document.createElement('canvas'); c.width=t; c.height=t; c.className='zoom'; c.style.width=(t*6)+'px'; c.style.height=(t*6)+'px';
+      box.appendChild(c); const s=document.createElement('span'); s.textContent=t+' ×6'; box.appendChild(s); alvo.appendChild(box);
+      im.onload=()=>{const g=c.getContext('2d'); g.fillStyle=bg; g.fillRect(0,0,t,t); g.drawImage(im,0,0,t,t);};
+    }
+  }
+}
+
+if(v==='contexto'){
+  document.getElementById('sub').textContent='Onde o ícone aparece no Windows 10, a 100% de escala. Barra de tarefas (24), menu Iniciar (32), atalho da Área de Trabalho (48), Explorer e Aplicativos e recursos (16), janela de partida do app (16). Os quadrados cinza são outras janelas abertas.';
+  const barra=cls=>`<div class="painel ${cls}" style="padding:0;display:block"><div class="barra"><div class="ini"><i><b></b><b></b><b></b><b></b></i></div>${neutro('#7A7A7A')}${neutro('#9C9C9C')}<div class="app ativo">${img(24)}</div>${neutro('#6A6A6A')}</div></div>`;
+  corpo.innerHTML=`
+  <div class="rot">Barra de tarefas, 24 px (ativa, com a janela aberta)</div>
+  <div class="faixa">${barra('escuro')}${barra('claro')}</div>
+  <div class="rot">Menu Iniciar, Área de Trabalho, Explorer, Aplicativos e recursos</div>
+  <div class="ctx">
+    <div class="caixa escuro" style="width:300px;padding:0"><div class="lista">${img(32)}<span>ALEXANDRIA</span></div><div class="lista" style="opacity:.75"><div style="width:32px;height:32px;background:#555"></div><span>ALEXANDRIA - Avisos de terceiros</span></div></div>
+    <div class="caixa" style="background:#2C3E50;display:flex;gap:8px;color:#fff;text-shadow:0 1px 2px #000"><div class="atalho">${img(48)}<span>ALEXANDRIA</span></div></div>
+    <div class="caixa" style="background:#8FA3B0;display:flex;gap:8px;color:#fff;text-shadow:0 1px 2px #000"><div class="atalho">${img(48)}<span>ALEXANDRIA</span></div></div>
+    <div class="caixa claro" style="padding:6px 0;width:330px"><div class="detalhe">${img(16)}<span>Alexandria-1.0.0-Setup.exe</span></div><div class="detalhe" style="background:#CCE8FF">${img(16)}<span>Alexandria.exe</span></div></div>
+    <div class="caixa claro" style="width:330px"><div class="lista" style="padding:0">${img(32)}<span><b style="font-weight:600">ALEXANDRIA</b><br><span style="font-size:11px;opacity:.7">ALEXANDRIA · 1.0.0</span></span></div></div>
+    <div class="caixa escuro" style="padding:6px 0;width:330px"><div class="detalhe">${img(16)}<span>Alexandria-1.0.0-Setup.exe</span></div><div class="detalhe" style="background:#555">${img(16)}<span>Alexandria.exe</span></div></div>
+  </div>
+  <div class="rot">Janela de partida do app (hoje: esfera de 16 + ALEXANDRIA)</div>
+  <div class="partida"><div class="tb">${img(16)}<span>ALEXANDRIA</span><em>✕</em></div><div class="corpo">O ALEXANDRIA já está aberto</div></div>`;
+}
+
+if(v==='instalador'){
+  document.getElementById('sub').textContent='Assistente do Inno Setup 6, WizardStyle=modern, 100%. À esquerda, boas-vindas com a imagem grande (164×314, opcional). À direita, página interna com a imagem pequena (55×55). O ícone da barra de título e da barra de tarefas é o do Setup.exe (16 e 24).';
+  corpo.innerHTML=`<div class="ctx" style="gap:24px">
+   <div class="inno"><div class="tb">${img(16)}<span>Instalar - ALEXANDRIA</span><em>—</em><em>✕</em></div>
+     <div class="boas"><div class="img wimg"><img src="../propostas/${arq}-simbolo.svg" width="128" height="128" alt=""></div>
+     <div class="txt"><h2>Bem-vindo ao Assistente de Instalação do ALEXANDRIA</h2><p>Isto vai instalar o ALEXANDRIA 1.0.0 no seu computador.</p><br><p>Clique em Avançar para continuar, ou em Cancelar para sair.</p></div></div>
+     <div class="pe"><i class="p">Avançar &gt;</i><i>Cancelar</i></div></div>
+   <div class="inno"><div class="tb">${img(16)}<span>Instalar - ALEXANDRIA</span><em>—</em><em>✕</em></div>
+     <div class="topo"><div><b>Selecionar tarefas adicionais</b><span>Quais tarefas adicionais devem ser executadas?</span></div><div class="wsmall"><img src="${src(256)}" width="48" height="48" alt=""></div></div>
+     <div class="meio"><p>Atalhos adicionais:</p><p style="margin-top:8px">☐ Criar um atalho na Área de Trabalho</p></div>
+     <div class="pe"><i>&lt; Voltar</i><i class="p">Avançar &gt;</i><i>Cancelar</i></div></div>
+  </div>
+  <div class="rot">Setup.exe na barra de tarefas enquanto o assistente está aberto (24)</div>
+  <div class="faixa" style="width:497px"><div class="painel escuro" style="padding:0;display:block"><div class="barra"><div class="ini"><i><b></b><b></b><b></b><b></b></i></div>${neutro('#7A7A7A')}<div class="app ativo">${img(24)}</div></div></div></div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+{
+  "formato": 1,
+  "livro": "memorias-do-subsolo.pdf",
+  "totalPaginas": 152,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "memorias-do-subsolo-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "ingênuo",
+      "paginas": [
+        121,
+        122
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "ingenuo",
+      "paginas": [
+        121,
+        122
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "INGÊNUO",
+      "paginas": [
+        121,
+        122
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "condição",
+      "paginas": [
+        3,
+        7,
+        116
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "condicao",
+      "paginas": [
+        3,
+        7,
+        116
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "CONDIÇÃO",
+      "paginas": [
+        3,
+        7,
+        116
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "baixinho",
+      "paginas": [
+        64
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "baixinho",
+      "paginas": [
+        64
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "BAIXINHO",
+      "paginas": [
+        64
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "prendendo",
+      "paginas": [
+        119
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "prendendo",
+      "paginas": [
+        119
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "PRENDENDO",
+      "paginas": [
+        119
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Ferfítchkin",
+      "paginas": [
+        78,
+        79,
+        80,
+        85,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        95,
+        98,
+        99
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "ferfitchkin",
+      "paginas": [
+        78,
+        79,
+        80,
+        85,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        95,
+        98,
+        99
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "FERFÍTCHKIN",
+      "paginas": [
+        78,
+        79,
+        80,
+        85,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        95,
+        98,
+        99
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Apolon",
+      "paginas": [
+        82,
+        84,
+        86,
+        124,
+        125,
+        127,
+        129,
+        132,
+        133,
+        134,
+        135,
+        138
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "apolon",
+      "paginas": [
+        82,
+        84,
+        86,
+        124,
+        125,
+        127,
+        129,
+        132,
+        133,
+        134,
+        135,
+        138
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "APOLON",
+      "paginas": [
+        82,
+        84,
+        86,
+        124,
+        125,
+        127,
+        129,
+        132,
+        133,
+        134,
+        135,
+        138
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"angústia pode levar a\"",
+      "paginas": [
+        64
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"angustia pode levar a\"",
+      "paginas": [
+        64
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"ANGÚSTIA PODE LEVAR A\"",
+      "paginas": [
+        64
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"atraía Ela aproximou a\"",
+      "paginas": [
+        109
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"atraia ela aproximou a\"",
+      "paginas": [
+        109
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "memorias-do-subsolo-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"ATRAÍA ELA APROXIMOU A\"",
+      "paginas": [
+        109
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

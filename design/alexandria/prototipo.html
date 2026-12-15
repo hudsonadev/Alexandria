@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — protótipo do fluxo Estante → Leitor</title>
+<!--
+  Protótipo estático da identidade aprovada (Rota A). Sem CDN; fontes do Windows (Bahnschrift, Segoe UI).
+  Parâmetros:
+    ?s=<estado>   (lista em ESTADOS, abaixo; padrão "estante")
+    &d=0|1|2      dose de acabamento: 0 sem · 1 leve (padrão) · 2 média
+    &b=1          Plano B de fonte (Bahnschrift largura normal)
+  Responsivo: o layout se recalcula pela largura/altura da janela.
+  Dados de exemplo; texto da página é paráfrase própria de obra em domínio público.
+-->
+<link rel="stylesheet" href="alexandria.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-busca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></symbol>
+    <symbol id="i-imp" viewBox="0 0 18 18"><path d="M9 2v9M5.5 7.5L9 11l3.5-3.5M2 12v4h14v-4"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 18 18"><path d="M3.5 9h1M8.5 9h1M13.5 9h1"/></symbol>
+    <symbol id="i-ord" viewBox="0 0 18 18"><path d="M3 5h12M5 9h8M7 13h4"/></symbol>
+    <symbol id="i-volta" viewBox="0 0 18 18"><path d="M15 9H3M7.5 4.5L3 9l4.5 4.5"/></symbol>
+    <symbol id="i-marc" viewBox="0 0 18 18"><path d="M4.5 2.5h9v13L9 12l-4.5 3.5z"/></symbol>
+    <symbol id="i-painel" viewBox="0 0 18 18"><path d="M2.5 3.5h13v11h-13zM11 3.5v11"/></symbol>
+    <symbol id="i-cima" viewBox="0 0 18 18"><path d="M5 11l4-4 4 4"/></symbol>
+    <symbol id="i-baixo" viewBox="0 0 18 18"><path d="M5 7l4 4 4-4"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 18 18"><path d="M5 9h8"/></symbol>
+    <symbol id="i-mais2" viewBox="0 0 18 18"><path d="M5 9h8M9 5v8"/></symbol>
+    <symbol id="i-sembusca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16M3 3l9 9"/></symbol>
+    <symbol id="i-lixeira" viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5M7.75 7.5v5M10.25 7.5v5"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6"/></symbol>
+    <symbol id="i-x"viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8"/></symbol>
+    <symbol id="i-dest" viewBox="0 0 18 18"><path d="M3 15h12M5 12l7-7 2 2-7 7H5z"/></symbol>
+    <symbol id="i-nota" viewBox="0 0 18 18"><path d="M3.5 2.5h11v9l-4 4h-7zM10.5 15.5v-4h4M6 6h6M6 9h4"/></symbol>
+    <symbol id="i-esfera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(-60 12 12)"/><path d="M12 1.5v21"/></symbol>
+    <!-- Marca do ALEXANDRIA (2026-12-14, substitui a esfera): o farol, uma luz so. Desenho da grade de pixels, sem placa; cores por variavel (inativa: --farol-1/2 tinta3, --farol-luz pedra). Fonte: icone/final/svg/alexandria-marca-*.svg -->
+    <symbol id="i-farol" viewBox="0 0 24 24"><rect x="5" y="20" width="14" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><path d="M7 20L8 14H16L17 20Z" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="7" y="12" width="10" height="2" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="9" y="9" width="6" height="3" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="9" y="5" width="6" height="4" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="10" y="6" width="4" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><path d="M9 5L12 2.5L15 5Z" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+    <symbol id="i-farol-16" viewBox="0 0 16 16"><rect x="3" y="13" width="10" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="5" y="9" width="6" height="4" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="4" y="8" width="8" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="6" y="6" width="4" height="2" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="6" y="3" width="4" height="3" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="7" y="4" width="2" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><rect x="7" y="2" width="2" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+  </defs>
+</svg>
+<div class="app" id="app"></div>
+<script>
+const P=new URLSearchParams(location.search);
+const S=P.get("s")||"estante";
+document.body.classList.add("d"+(P.get("d")??"2")); // dose aprovada: Média (2)
+if(P.get("b")==="1")document.body.classList.add("planoB");
+const ic=(id,extra="")=>`<svg class="i" ${extra}><use href="#i-${id}"/></svg>`;
+
+// Dados de exemplo (iguais aos das rotas)
+const LIVROS=[
+ ["Meditações","Marco Aurélio","#3d4a3a","#e8e1cc",33],
+ ["A República","Platão","#7a2e22","#f0e2c8",38],
+ ["O Livro do Chá","Kakuzo Okakura","#c9b98f","#2c2a24",100],
+ ["Elementos","Euclides","#1f3d5c","#e9e4d4",12],
+ ["Odisseia","Homero","#d8cfb8","#3a2d1c",0],
+ ["Cartas a Lucílio","Sêneca","#4b3a5a","#eee5d3",64],
+ ["A Arte da Guerra","Sun Tzu","#111111","#d8c28a",0],
+ ["Hagakure","Yamamoto Tsunetomo","#e9e5dc","#8c2b20",21],
+ ["Estatística — apostila","digitalizada","scan","",0,"scan"],
+ ["Do Contrato Social","Jean-Jacques Rousseau","#2e4b3f","#efe7d2",5],
+ ["Ética a Nicômaco","Aristóteles","#5c4630","#f1e6cf",0],
+ ["O Livro dos Cinco Anéis","Miyamoto Musashi","#9b2f24","#f5ecd8",47]
+];
+const W=innerWidth,H=innerHeight;
+
+function capa(l,w,h,extra=""){
+  const [t,a,bg,fg,p,st]=l;
+  const cls="capa"+(st==="scan"?" scan":"")+(st==="imp"||st==="fila"?" esmaecida":"")+extra;
+  const style=st==="scan"?"":`background:${bg};color:${fg};`;
+  return `<div class="${cls}" style="${style}width:${w}px;height:${h}px" role="img" aria-label="Capa de ${t}"><div class="ct">${t}</div><div class="ca">${st==="scan"?"":a}</div>${p>0?`<div class="pg" style="width:${p}%"></div>`:""}</div>`;
+}
+function leg(l){
+  const [t,a,,,p,st]=l;
+  let s=`<small>${a}</small>`;
+  if(st==="scan") s=`<small class="aviso">${ic("sembusca")}Digitalizado · sem busca</small>`;
+  if(st==="imp") s=`<small>Importando · 62%</small>`;
+  if(st==="fila") s=`<small>Na fila</small>`;
+  return `<div class="leg"><b>${t}</b>${s}</div>`;
+}
+function grade(lista,focoIdx=-1){
+  const cols=Math.max(3,Math.floor((W-64+52)/172));
+  const gc=`grid-template-columns:repeat(${cols},120px)`;
+  let h="";
+  for(let i=0;i<lista.length;i+=cols){
+    const r=lista.slice(i,i+cols);
+    h+=`<div class="prat" style="${gc}">${r.map((l,j)=>`<div>${capa(l,120,168,(i+j)===focoIdx?" foco":"")}</div>`).join("")}</div>`;
+    h+=`<div class="legs" style="${gc}">${r.map(leg).join("")}</div>`;
+  }
+  return h;
+}
+
+/* ---------------- ESTANTE ---------------- */
+function barraEstante(o={}){
+  const busca=o.busca!=null
+    ?`<div class="busca ativa">${ic("busca")}<span class="q">${o.busca}</span><button class="btn ico" title="Limpar busca (Esc)">${ic("x")}</button></div>`
+    :`<div class="busca">${ic("busca")}<span>Buscar por título ou autor</span>${W<1200?"":`<span class="num" style="margin-left:auto;font-size:12px;flex:none">Ctrl+F</span>`}</div>`;
+  const [pa,pt]=o.prog||[2,5];
+  const imp=o.vazia?"":(o.importando
+    ?`<div class="prog-bar" role="status" aria-label="Importando ${pa} de ${pt}">Importando ${pa} de ${pt}<div class="mini"><i style="width:${Math.round(pa/pt*100)}%"></i></div><button class="btn fant peq" title="Os arquivos que faltam não entram; os que já entraram ficam">Parar importação</button></div>`
+    :`<button class="btn sec">${ic("imp")}Importar PDF</button>`);
+  return `<div class="bar">
+    <div class="marca"><svg viewBox="0 0 24 24"><use href="#i-farol"/></svg>Alexandria</div>
+    ${o.vazia?"":busca}
+    <div class="esp"></div>
+    ${o.vazia?"":`<button class="btn fant" aria-haspopup="listbox">${ic("ord")}${W<1200?"Ordenar":"Ordenar: Lidos recentemente"}${ic("baixo","style='width:14px;height:14px'")}</button>`}
+    ${imp}
+    <button class="btn ico${o.menuGeral?" on":""}" title="Backup, restauração e pasta da biblioteca" aria-label="Mais opções">${ic("mais")}</button>
+  </div>`;
+}
+function continuar(quando="Lido ontem, 22:40"){
+  return `<div class="cont">
+    ${capa(LIVROS[0],100,144)}
+    <div>
+      <div class="rot">Continuar</div>
+      <h2>Meditações</h2>
+      <div class="aut">Marco Aurélio</div>
+      <div class="prog"><div class="trilho"><i style="width:33%"></i></div>p. 112 de 340</div>
+      <div class="quando">${quando}</div>
+    </div>
+  </div>`;
+}
+function estante(o={}){
+  if(o.vazia){
+    return barraEstante({vazia:true})+`<div class="vazio-grande"><div class="alvo">
+      <svg><use href="#i-esfera"/></svg><b>Nenhum livro ainda</b>
+      <p>Arraste PDFs para esta janela ou escolha na sua pasta.</p>
+      <button class="btn prim">${ic("imp")}Importar PDF</button></div></div>`;
+  }
+  let lista=o.lista||LIVROS;
+  let topo=continuar(o.quando), topH=56+184;
+  let cab=`<span class="rot">${lista.length} livros</span>`;
+  let corpo;
+  if(o.busca!=null){
+    topo=""; topH=56;
+    const n=o.res.length;
+    cab=n?`<span class="rot">${n} livro${n>1?"s":""} com “${o.busca}” no título ou autor</span>`:"";
+    corpo=n?grade(o.res):`<div class="vazio-busca" style="display:block"><div style="color:var(--marmore)">Nenhum livro com “${o.busca}” no título ou autor.</div><div style="margin-top:4px">Para buscar dentro de um livro, abra-o e use Ctrl+F.</div></div>`;
+  } else corpo=grade(lista,o.foco??-1);
+  return barraEstante(o)+topo+`<div class="est" style="top:${topH}px"><div class="cab">${cab}</div>${corpo}</div>`;
+}
+
+/* ---------------- LEITOR ---------------- */
+const PAGINA=`
+  <div class="ch">Meditações · Livro V</div>
+  <div class="nota-pin" style="top:93px">${ic("nota")}</div>
+  <p>1. Ao amanhecer, quando custar levantar-te, tem à mão este pensamento: <mark class="hl">levanto-me para fazer o trabalho de um ser humano.</mark> Por que me queixar, se vou fazer aquilo para que nasci e para que fui trazido ao mundo? Ou fui feito para ficar deitado entre as cobertas, aquecido?</p>
+  <p>— Mas isto é mais agradável. — Nasceste então para o agradável, e não para a ação? Não vês as plantas, os pássaros, as formigas e as abelhas cumprindo cada uma a sua parte na ordem do mundo? A {H1}virtude{/H} não pede plateia: basta-lhe o próprio ato.</p>
+  <p>2. {SEL}Como é fácil afastar e apagar toda impressão incômoda ou estranha{/SEL} e logo ficar em plena calma.</p>
+  <p>3. Julga-te digno de toda palavra e ação conforme à natureza; não te desvie a censura nem o falatório de alguns. Se algo é bom de fazer ou dizer, não te julgues indigno dele. Os outros têm o seu próprio guia e seguem o seu próprio impulso; não te distraias com eles, mas segue reto o teu caminho.</p>
+  <p>4. Não admiram a tua agudeza? Que seja. Mas há muitas outras coisas das quais não podes dizer que não nasceste para elas. Mostra então aquelas que dependem inteiramente de ti: a sinceridade, a gravidade, o amor ao trabalho, a {H2}virtude{/H} sem alarde.</p>
+  <div class="np">112</div>`;
+const PAGINA_SCAN=`<p>CAPÍTULO 3 — MEDIDAS DE DISPERSÃO</p><p>3.1 Amplitude. É a diferença entre o maior e o menor valor observado. Embora simples, é sensível a valores extremos e não usa a informação dos demais dados.</p><p>3.2 Variância. Média dos quadrados dos desvios em relação à média aritmética. Para a amostra, divide-se por n − 1.</p><p>3.3 Desvio-padrão. Raiz quadrada da variância; volta à unidade original dos dados.</p><p>Exercícios: 1) Calcule a amplitude, a variância e o desvio-padrão dos conjuntos abaixo.</p><div class="np">47</div>`;
+
+function leitor(o={}){
+  const scan=!!o.scan;
+  const painelAberto=o.painel!=="fechado";
+  const estreito=W<1180;
+  const gaveta=painelAberto&&estreito;
+  const right=(painelAberto&&!estreito)?340:0;
+  const titulo=scan?`Estatística — apostila`:`Meditações<small>Marco Aurélio</small>`;
+  const pag=scan?`<span class="in">47</span> de 96`:`<span class="in">112</span> de 340`;
+  let busca;
+  if(scan) busca=`<div class="lbusca off" title="PDF digitalizado: as páginas são imagens, não há texto para buscar">${ic("sembusca")}<span class="q" style="color:var(--tinta3)">Sem busca: PDF digitalizado</span></div>`;
+  else if(o.busca) busca=`<div class="lbusca ativa">${ic("busca","style='color:var(--tinta3)'")}<span class="q">virtude</span><span class="n">3 de 7${W>=1200?" neste livro":""}</span><button class="btn ico" aria-label="Anterior (Shift+Enter)">${ic("cima")}</button><button class="btn ico" aria-label="Próxima (Enter)">${ic("baixo")}</button></div>`;
+  else busca=`<div class="lbusca">${ic("busca")}<span class="q" style="color:var(--tinta3)">Buscar neste livro</span><span class="n" style="color:var(--tinta3)">Ctrl+F</span></div>`;
+  const marcBtn=`<button class="btn ico${o.marcada?" marcado":""}" title="${o.marcada?"Desmarcar":"Marcar"} página (Ctrl+D)" aria-pressed="${!!o.marcada}">${ic("marc")}</button>`;
+  // página
+  const areaW=W-right, areaH=H-52-28;
+  const k=Math.min((areaH-32)/680,(areaW-80)/520,1.25);
+  let html=PAGINA
+    .replace("{H1}",o.busca?'<mark class="hit">':"").replace("{H2}",o.busca?'<mark class="hit cur">':"").replaceAll("{/H}",o.busca?"</mark>":"")
+    .replace("{SEL}",o.selecao?'<span class="sel">':o.editando?'<mark class="hl">':"").replace("{/SEL}",o.selecao?"</span>":o.editando?"</mark>":"");
+  if(o.editando) html=html.replace('<div class="ch">','<div class="nota-pin" style="top:262px">'+ic("nota")+'</div><div class="ch">');
+  if(o.selecao) html+=`<div class="selbar" style="left:120px;top:262px" role="toolbar" aria-label="Seleção"><span>${ic("dest")}Destacar <kbd>Ctrl+H</kbd></span><span>${ic("nota")}Anotar <kbd>Ctrl+J</kbd></span></div>`;
+  let folha;
+  if(o.abrindo) folha=`<div class="folha esq">${'<div class="lin"></div>'.repeat(0)}</div>`;
+  else if(scan) folha=`<div class="folha scan">${PAGINA_SCAN}</div>`;
+  else folha=`<div class="folha">${html}</div>`;
+  const corpo=`<div class="corpo" style="right:${right}px"><div class="folha-wrap" style="transform:translateX(-50%) scale(${k})">${folha}</div>${o.abrindo?`<div class="abrindo" style="top:${16+680*k/2}px">Abrindo na p. 112</div>`:""}</div>`;
+  // régua
+  const regua=scan?`<div class="regua" style="right:${right}px"><div class="tr"><div class="lido" style="width:49%"></div><div class="mk" style="left:30%"></div><div class="pos" style="left:49%"></div></div></div>`
+   :`<div class="regua" style="right:${right}px" aria-label="Posição no livro: página 112 de 340"><div class="tr">
+    <div class="lido" style="width:33%"></div>
+    <div class="mk" style="left:28.5%" title="p. 97 · Marcador"></div>${o.marcada?'<div class="mk" style="left:33%" title="p. 112 · Marcador"></div>':""}
+    <div class="dt" style="left:30.3%" title="p. 103 · Destaque"></div><div class="dt" style="left:32.8%" title="p. 112 · Destaque com nota"></div><div class="dt" style="left:58%" title="p. 197 · Destaque com nota"></div>
+    ${o.busca?'<div class="ht" style="left:8%"></div><div class="ht" style="left:21%"></div><div class="ht" style="left:32.9%"></div><div class="ht" style="left:41%"></div><div class="ht" style="left:47%"></div><div class="ht" style="left:66%"></div><div class="ht" style="left:79%"></div>':""}
+    <div class="pos" style="left:33%" title="Você está na p. 112 de 340"></div>
+    ${o.dica?'<div class="dica" style="left:30.3%">p. 103 · Destaque <span>· clique para ir</span></div>':""}</div></div>`;
+  // painel
+  let painel="";
+  if(painelAberto){
+    const nota112=`<div><q>levanto-me para fazer o trabalho de um ser humano.</q><p>Reler antes do treino de segunda. Liga com Sêneca, carta 41.</p></div>`;
+    const novo112=o.editando?`<div class="it"><div class="ic">${ic("dest")}</div><div><q>Como é fácil afastar e apagar toda impressão incômoda ou estranha</q><div class="ed"><div class="in">Treinar isso antes de responder e-mail difícil.<span style="border-left:1.5px solid var(--marmore);margin-left:1px"></span></div>${o.excluir?`<div class="ac" role="alertdialog" aria-label="Confirmar exclusão"><span style="color:var(--marmore)">Excluir esta nota?</span><span class="esp"></span><button class="btn perigo-c peq">Excluir</button><button class="btn sec peq foco">Manter</button></div>`:`<div class="ac"><button class="btn fant peq" style="color:var(--terracota);padding-left:0" title="Pede confirmação">Excluir nota</button><span class="esp"></span><span style="display:flex;align-items:center;gap:4px">${ic("ok","style='width:14px;height:14px'")}Salvo</span><button class="btn sec peq">Pronto</button></div>`}</div></div></div>`:"";
+    const resultados=`<div class="filtros"><span class="on">Resultados 7</span><span>Marcas e notas</span></div>
+        <div class="res">
+          <div class="r1"><span class="p">P. 27</span><span>…a <b>virtude</b> de um cavalo está em correr…</span></div>
+          <div class="r1"><span class="p">P. 71</span><span>…nem a <b>virtude</b> nem o vício estão nas coisas…</span></div>
+          <div class="r1 on"><span class="p">P. 112</span><span>…A <b>virtude</b> não pede plateia: basta-lhe…</span></div>
+          <div class="r1"><span class="p">P. 112</span><span>…o amor ao trabalho, a <b>virtude</b> sem alarde.</span></div>
+          <div class="r1"><span class="p">P. 139</span><span>…próprio da <b>virtude</b> é agir segundo a natureza…</span></div>
+          <div class="r1"><span class="p">P. 160</span><span>…a <b>virtude</b> que convém ao homem…</span></div>
+          <div class="r1"><span class="p">P. 224</span><span>…não há <b>virtude</b> que se oponha à justiça…</span></div>
+        </div>`;
+    const conteudo=o.busca?resultados:scan
+      ?`<div class="filtros"><span class="on">Tudo</span><span>Marcadores 1</span><span>Notas</span></div>
+        <div class="grp"><div class="gp">p. 29</div><div class="it"><div class="ic">${ic("marc")}</div><div style="color:var(--tinta2)">Marcador</div></div></div>
+        <div class="aviso-pdf">Este PDF é digitalizado (as páginas são imagens): não dá para destacar trechos. Marcadores e notas de página funcionam.</div>
+        <button class="btn fant novanota">${ic("mais2")}Nota nesta página</button>`
+      :`<div class="filtros"><span class="on">Tudo</span><span>Marcadores ${o.marcada?2:1}</span><span>Destaques ${o.editando?4:3}</span><span>Notas ${o.editando?3:2}</span></div>
+        <div class="grp"><div class="gp">p. 97</div><div class="it"><div class="ic">${ic("marc")}</div><div style="color:var(--tinta2)">Marcador</div></div></div>
+        <div class="grp"><div class="gp">p. 103</div><div class="it"><div class="ic">${ic("dest")}</div><div><q>O que não é útil ao enxame não é útil à abelha.</q></div></div></div>
+        <div class="grp"><div class="gp">p. 112 <em>esta página</em></div>
+          ${o.marcada?`<div class="it"><div class="ic">${ic("marc")}</div><div style="color:var(--tinta2)">Marcador</div></div>`:""}
+          <div class="it"><div class="ic">${ic("dest")}</div>${nota112}</div>${novo112}</div>
+        <div class="grp"><div class="gp">p. 197</div><div class="it"><div class="ic">${ic("dest")}</div><div><q>Tudo é efêmero: quem lembra e o que é lembrado.</q><p>Usar na redação sobre memória.</p></div></div></div>
+        ${o.editando?"":`<button class="btn fant novanota">${ic("mais2")}Nota nesta página</button>`}`;
+    painel=`<aside class="painel${gaveta?" gaveta":""}" aria-label="Nesta leitura"><div style="display:flex;align-items:center"><span class="rot">Nesta leitura</span><span class="esp"></span>${gaveta?`<button class="btn ico" aria-label="Fechar painel (F9)">${ic("x")}</button>`:""}</div>${conteudo}</aside>`;
+  }
+  const zoom=W>=1100?`<div class="zoom"><button class="btn ico" aria-label="Diminuir zoom">${ic("menos")}</button>100%<button class="btn ico" aria-label="Aumentar zoom">${ic("mais2")}</button></div>`:"";
+  return `<div class="lbar">
+    <button class="btn fant">${ic("volta")}Biblioteca</button><div class="sep"></div>
+    <div class="ltit">${titulo}</div><div class="esp"></div>
+    <div class="pagina">${pag}</div>${zoom}<div class="esp"></div>
+    ${busca}${marcBtn}<button class="btn ico${painelAberto?" on":""}" title="Painel (F9)" aria-pressed="${painelAberto}">${ic("painel")}</button>
+  </div>${corpo}${regua}${painel}`;
+}
+
+/* ---------------- DIÁLOGOS ---------------- */
+const dlg=(h)=>`<div class="veu"><div class="dlg" role="dialog" aria-modal="true">${h}</div></div>`;
+const D={
+ /* Duplicata (DEC-023): o fluxo só descobre a repetição ao copiar cada arquivo, então a caixa não conta nem nomeia os próximos.
+    faltam = arquivos da importação ainda não copiados depois deste.
+    faltam >= 1: "Os outros arquivos esperam sua resposta."  ·  faltam >= 2: caixa "Fazer o mesmo com os próximos repetidos desta importação". */
+ duplicata:(titulo="Meditações",arq="meditacoes-2ed.pdf",faltam=3)=>dlg(`<h4>“${titulo}” já está na biblioteca</h4>
+   <p><span class="caminho">${arq}</span> tem o mesmo conteúdo de um livro importado em 3 nov.${faltam>=1?" Os outros arquivos esperam sua resposta.":""}</p>
+   ${faltam>=2?`<div class="check"><i></i><span>Fazer o mesmo com os próximos repetidos desta importação</span></div>`:""}
+   <div class="acoes"><button class="btn sec esq" title="Fica com dois livros iguais, cada um com suas marcas">Importar outra cópia</button><button class="btn prim">Pular</button></div>`),
+ problema:dlg(`<h4>Não deu para importar “relatorio-2019.pdf”</h4>
+   <p>O arquivo está danificado. Ele não entrou na biblioteca. Baixe ou copie o arquivo de novo e importe outra vez.</p>
+   <div class="acoes"><button class="btn fant esq">Mostrar na pasta</button><button class="btn prim">OK</button></div>`),
+ protegido:dlg(`<h4>Não deu para importar “contrato-locacao.pdf”</h4>
+   <p>O PDF tem senha, e esta versão não importa PDFs protegidos. Ele não entrou na biblioteca. Remova a senha no programa que criou o arquivo e importe outra vez.</p>
+   <div class="acoes"><button class="btn fant esq">Mostrar na pasta</button><button class="btn prim">OK</button></div>`),
+ remover:(apagar)=>dlg(`<h4>Remover “Odisseia”?</h4>
+   <p style="color:var(--marmore)">Nas duas opções, os 3 destaques e 1 nota deste livro são apagados de vez.</p>
+   <div class="opc rad${apagar?"":" on"}" role="radio" aria-checked="${!apagar}"><div class="r"></div><div><b>Só da biblioteca</b><span>O PDF continua na pasta da biblioteca</span></div></div>
+   <div class="opc rad${apagar?" on":""}" role="radio" aria-checked="${!!apagar}"><div class="r"></div><div><b>Também apagar o PDF</b><span>O arquivo vai para a Lixeira do Windows</span></div></div>
+   <div class="acoes"><button class="btn fant">Cancelar</button><button class="btn ${apagar?"perigo":"perigo-c"}">${apagar?"Remover e apagar o PDF":"Remover"}</button></div>`),
+ editar:dlg(`<h4>Editar informações</h4>
+   <div class="campo"><label>Título</label><div class="in foco">Odisseia</div></div>
+   <div class="campo"><label>Autor</label><div class="in">Homero</div></div>
+   <div class="duas"><div class="campo"><label>Editora</label><div class="in"></div><small>O PDF não trazia editora</small></div><div class="campo"><label>Ano</label><div class="in num"></div></div></div>
+   <div class="campo"><label>Descrição</label><div class="in area"></div></div>
+   <div class="acoes"><button class="btn fant">Cancelar</button><button class="btn prim">Salvar</button></div>`),
+ backup:dlg(`<h4>Fazendo backup</h4>
+   <p>Para <span class="caminho">D:\\Backups\\alexandria-2026-12-12.zip</span></p>
+   <div class="barra-prog"><i style="width:36%"></i></div>
+   <div class="num" style="font-size:12px;color:var(--tinta3)">430 MB de 1,2 GB · 12 livros · cerca de 1 min</div>
+   <div class="acoes"><button class="btn fant" title="Para o backup e apaga o arquivo incompleto">Cancelar</button></div>`),
+ restaurar:dlg(`<h4>Restaurar o backup de 5 dez, 09:30?</h4>
+   <p><span class="caminho">D:\\Backups\\alexandria-2026-12-05.zip</span></p>
+   <p>A biblioteca atual (12 livros, 9 notas) será substituída pela do backup (11 livros, 7 notas). O que não estiver no backup será apagado.</p>
+   <p style="color:var(--marmore)">Isso não pode ser desfeito.</p>
+   <div class="acoes"><button class="btn sec esq" title="Faz um backup agora e volta a esta pergunta">Fazer backup antes</button><button class="btn sec foco">Cancelar</button><button class="btn perigo-c">Restaurar</button></div>`)
+};
+const T={
+ semtexto:`<div class="toast">${ic("sembusca","style='color:var(--tinta2)'")}<div>“Estatística — apostila” entrou como PDF digitalizado<br><span>Dá para ler, marcar e anotar a página; só não dá para buscar nem destacar trechos.</span></div><button class="btn ico" aria-label="Fechar">${ic("x")}</button></div>`,
+ removido:`<div class="toast">${ic("lixeira","style='color:var(--tinta2)'")}<div>“Odisseia” saiu da biblioteca<br><span>3 destaques e 1 nota apagados. O PDF continua na pasta da biblioteca.</span></div></div>`,
+ removidoArq:`<div class="toast">${ic("lixeira","style='color:var(--tinta2)'")}<div>“Odisseia” saiu da biblioteca<br><span>3 destaques e 1 nota apagados. O PDF foi para a Lixeira do Windows.</span></div></div>`,
+ resumo:`<div class="toast">${ic("imp","style='color:var(--ouro)'")}<div>Importação concluída: 2 entraram, 3 pulados<br><span>Já estavam na biblioteca: <span class="caminho">meditacoes-2ed.pdf</span>, <span class="caminho">republica.pdf</span>, <span class="caminho">odisseia-trad.pdf</span></span></div><button class="btn ico" aria-label="Fechar">${ic("x")}</button></div>`,
+ backupok:`<div class="toast">${ic("imp","style='color:var(--ouro)'")}<div>Backup salvo<br><span class="caminho" style="color:var(--tinta3)">D:\\Backups\\alexandria-2026-12-12.zip</span><br><span class="num">12 livros · 1,2 GB · hoje, 14:02</span></div><button class="btn fant peq">Mostrar na pasta</button></div>`
+};
+const MENU_LIVRO=`<div class="menu" style="left:{x}px;top:{y}px" role="menu"><div class="on">Abrir<kbd>Enter</kbd></div><div>Editar informações<kbd>F2</kbd></div><hr><div class="perigo">Remover…<kbd>Del</kbd></div></div>`;
+const MENU_GERAL=`<div class="menu" style="right:24px;top:52px;width:280px" role="menu"><div>Fazer backup…</div><div>Restaurar backup…</div><div>Abrir pasta da biblioteca</div><hr><div class="meta" style="display:block">Último backup: 5 dez, 09:30<br><span class="caminho">D:\\Backups</span></div></div>`;
+/* ---------------- ESTADOS ---------------- */
+const SEM_APOST=LIVROS.filter(l=>l[5]!=="scan"), APOST=LIVROS.find(l=>l[5]==="scan");
+const LIVROS13=[...SEM_APOST,["Política","Aristóteles","#6b5a3a","#f1e6cf",0],APOST];
+const semOdisseia=LIVROS.filter(l=>l[0]!=="Odisseia");
+const importLista=[...SEM_APOST,["Política","Aristóteles","#6b5a3a","#f1e6cf",0,"imp"],[...APOST.slice(0,5),"fila"]];
+const ESTADOS={
+ "estante-vazia":()=>estante({vazia:true}),
+ "estante-importando":()=>estante({lista:importLista,importando:true}),
+ "estante-duplicata":()=>estante({lista:importLista,importando:true})+D.duplicata(),
+ "estante-duplicata-ultimo":()=>estante({lista:LIVROS13,importando:true,prog:[5,5]})+D.duplicata("Odisseia","odisseia-trad.pdf",0),
+ "estante-sem-texto":()=>estante({lista:LIVROS13,foco:12})+T.semtexto,
+ "estante-importado":()=>estante({lista:LIVROS13})+T.resumo,
+ "estante-retorno":()=>estante({quando:"Lido hoje, 15:12"}),
+ "estante-problema":()=>estante()+D.problema,
+ "estante-protegido":()=>estante()+D.protegido,
+ "estante":()=>estante(),
+ "estante-foco":()=>estante({foco:3}),
+ "estante-busca":()=>estante({busca:"sêneca",res:[LIVROS[5]]}),
+ "estante-busca-vazia":()=>estante({busca:"kant",res:[]}),
+ "estante-menu":()=>{const cols=Math.max(3,Math.floor((W-64+52)/172));const i=4,c=i%cols;return estante()+MENU_LIVRO.replace("{x}",32+c*172+60).replace("{y}",56+184+48+90);},
+ "estante-editar":()=>estante()+D.editar,
+ "estante-remover":()=>estante()+D.remover(false),
+ "estante-remover-arquivo":()=>estante()+D.remover(true),
+ "estante-removido":()=>estante({lista:semOdisseia})+T.removido,
+ "estante-removido-arquivo":()=>estante({lista:semOdisseia})+T.removidoArq,
+ "estante-menu-geral":()=>estante({menuGeral:true})+MENU_GERAL,
+ "estante-backup":()=>estante()+D.backup,
+ "estante-backup-ok":()=>estante()+T.backupok,
+ "estante-restaurar":()=>estante()+D.restaurar,
+ "leitor-abrindo":()=>leitor({abrindo:true}),
+ "leitor":()=>leitor({}),
+ "leitor-marcado":()=>leitor({marcada:true}),
+ "leitor-regua-dica":()=>leitor({marcada:true,dica:true}),
+ "leitor-selecao":()=>leitor({selecao:true,marcada:true}),
+ "leitor-nota":()=>leitor({editando:true,marcada:true}),
+ "leitor-nota-excluir":()=>leitor({editando:true,marcada:true,excluir:true}),
+ "leitor-busca":()=>leitor({busca:true}),
+ "leitor-painel-fechado":()=>leitor({painel:"fechado",busca:true}),
+ "leitor-sem-texto":()=>leitor({scan:true})
+};
+document.getElementById("app").innerHTML=(ESTADOS[S]||ESTADOS.estante)();
+document.title="ALEXANDRIA — "+S;
+if(S==="estante-sem-texto"||S==="estante-importado"){const e=document.querySelector(".est");e.style.paddingBottom="104px";e.scrollTop=e.scrollHeight;}
+</script>
+</body>
+</html>

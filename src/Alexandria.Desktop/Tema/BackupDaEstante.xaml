@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- Estilos de backup na Estante (E6-5): item de menu com subtitulo e motivo escrito, e a linha de motivo do menu do livro. -->
+
+    <!-- Item do menu "...": rotulo + subtitulo opcional (Tag, 12 tinta3). Desligado = tinta3 (o motivo vai na linha meta), sem opacidade. -->
+    <Style x:Key="ItemDeMenuDeBackup" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Fundo" Background="Transparent" Padding="14,7">
+                        <StackPanel>
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="False" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                            <TextBlock x:Name="Subtitulo" Text="{TemplateBinding Tag}" FontSize="12" Foreground="{StaticResource Tinta3}" Margin="0,1,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="{x:Null}">
+                            <Setter TargetName="Subtitulo" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="{StaticResource Linha}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Linha de texto do menu (meta e motivo): nao e um item de acao. -->
+    <Style x:Key="LinhaDeMotivoDoMenu" TargetType="MenuItem">
+        <Setter Property="IsEnabled" Value="False"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border Padding="14,6,14,8">
+                        <ContentPresenter ContentSource="Header" RecognizesAccessKey="False" TextElement.Foreground="{StaticResource Tinta3}" TextElement.FontSize="12"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

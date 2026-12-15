@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- CSP do ARCHITECTURE 3.3. No Worker do PDF.js a meta nao vale: quem barra a rede la e o filtro do host. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' https://livros.alexandria.local; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ALEXANDRIA</title>
+<link rel="stylesheet" href="pdfjs/web/pdf_viewer.css">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="leitor" tabindex="0" role="document" aria-label="Páginas do livro"><div id="paginas"></div></div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

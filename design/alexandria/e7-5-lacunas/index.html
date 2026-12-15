@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — lacunas do E7-5 (arquivo alterado, excluir destaque, nota não salva) · APROVADO</title>
+<!--
+  APROVADO pelo gestor (2026-12-14; DEC-049: respostas 1a, 2a, 3a, 4a). Alternativas recusadas (tela antes de abrir, wireframe) ficam só registradas no E7-5-LACUNAS.md. Rota A "Alexandria à noite", dose Média.
+  Fonte da verdade da identidade: design/identidade/receitas.md. Reaproveita ../alexandria.css e os recortes de ../estante-madeira/assets/.
+  Uso: index.html                → índice dos estados
+       index.html?s=<estado>     → o estado (prints em 1280x800 e 1024x700, fonte/prints.sh)
+       &w=&h=                    → fixa o tamanho; &limpo=1 → sem a faixa de navegação
+  Especificação e textos: E7-5-LACUNAS.md (mesma pasta). Texto da página = paráfrase própria do protótipo (como no G3).
+  Só tokens da régua. Peças novas (listadas na seção 9 da especificação): faixa de aviso com ações (2 linhas), ícone "alterado",
+  janela de fechar com nota não salva. 
+-->
+<link rel="stylesheet" href="../alexandria.css">
+<style>
+body{overflow:hidden}
+.foco{outline:2px solid var(--ouro);outline-offset:2px}
+.tb{height:32px;display:flex;justify-content:flex-end;background:var(--noite)}
+.tb span{width:46px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--tinta2)}
+.tb svg{width:10px;height:10px;stroke:currentColor;stroke-width:1;fill:none}
+.btn.perigo-c{border-color:var(--terracota);color:var(--terracota)}
+.btn.terra{color:var(--terracota);font-weight:400}
+.btn.peq{height:28px;padding:0 12px}
+.btn.ico.peq{width:28px;padding:0}
+.marcado{color:var(--ouro)!important}.marcado svg{fill:var(--ouro)}
+/* barra do Leitor (igual a leitor-erros) */
+.lbar{position:relative}
+.pagina .in{width:44px;height:28px;line-height:26px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;color:var(--marmore);text-align:center}
+.zoom .pct{height:28px;min-width:48px;justify-content:center;padding:0 6px;font-weight:400;color:var(--tinta2)}
+.lbusca2{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 12px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;font-size:13px;color:var(--tinta3);flex:none}
+.lbusca2 .q{flex:1;white-space:nowrap;overflow:hidden}
+/* corpo e página */
+.corpo{bottom:auto!important}
+.pg2{position:absolute;background:#fff;color:#1b1b1b;font:13.5px/1.62 Georgia,serif;box-shadow:10px 14px 36px -14px rgba(0,0,0,.95);transform-origin:top left}
+.pg2 .in{width:520px;height:680px;padding:48px 56px;position:relative}
+.pg2 .ch{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:24px}
+.pg2 p{margin:0 0 12px;text-align:justify;hyphens:auto}
+.pg2 .np{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:11px;color:#666}
+.pg2 .hl{background:rgba(217,164,65,.40)}
+.pg2 .pin{position:absolute;left:22px;width:22px;height:22px;background:var(--ouro);color:var(--ouro-tinta);display:flex;align-items:center;justify-content:center}
+.pg2 .pin svg{width:14px;height:14px;stroke-width:1.6}
+/* régua */
+.regua{bottom:auto!important}
+.regua .mk{margin-left:-1px}
+.regua .dt{margin-left:-4px}
+/* faixa de aviso do Leitor (32, existente) e faixa com ações (2 linhas, NOVA variante) */
+.faixa{position:absolute;left:0;background:var(--pedra);border-top:1px solid var(--linha);display:flex;align-items:center;padding:0 8px 0 16px;font-size:12px;gap:12px;z-index:3}
+.faixa i.f{width:2px;height:14px;background:var(--terracota);flex:none}
+.faixa .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--marmore)}
+.faixa .t span{color:var(--tinta2)}
+.faixa .lx{color:var(--tinta3)}
+.faixa.alta{align-items:flex-start;padding:10px 8px 10px 16px;flex-wrap:wrap;row-gap:6px}
+.faixa.alta i.f{height:34px;margin-top:1px}
+.faixa.alta .t{white-space:normal;line-height:17px;min-width:260px}
+.faixa.alta .t span{display:block}
+.faixa.alta .acs{display:flex;gap:4px;align-items:center;margin-top:3px}
+.faixa.alta .acs.linha2{flex-basis:100%;padding-left:14px;margin-top:0}
+/* painel (classes próprias para não colidir com alexandria.css) */
+.pn{position:absolute;right:0;width:340px;bottom:0;background:var(--noite);border-left:1px solid var(--linha);padding:16px 20px;overflow:hidden;z-index:2}
+.d2 .pn{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .84 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pn.gaveta{background-color:var(--pedra)}
+.pn .ph{display:flex;align-items:center;justify-content:space-between;min-height:18px}
+.pn.gaveta .ph{height:32px;margin-top:-6px}
+.abas{display:flex;gap:16px;margin:12px 0 4px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.abas span{padding:6px 0;font-size:13px;color:var(--tinta3);font-variant-numeric:tabular-nums}
+.abas span.on{color:var(--marmore);box-shadow:inset 0 -2px var(--ouro)}
+.info{display:flex;gap:10px;margin-top:12px;align-items:flex-start}
+.info i{width:2px;align-self:stretch;background:var(--ouro);flex:none}
+.info .tx{flex:1;font-size:12px;color:var(--marmore);padding:2px 0}
+.info .lx{color:var(--tinta3);margin-top:-4px}
+.pn .grp{margin-top:16px}
+.di{display:flex;align-items:flex-start;gap:4px;margin-top:4px}
+.di .ir{display:flex;gap:10px;flex:1;font-size:13px;color:var(--tinta2);padding:2px 0}
+.di .ir svg{width:16px;height:16px;margin-top:2px;flex:none}
+.di .ir q{quotes:none;display:block;border-left:2px solid var(--ouro);padding-left:10px;max-height:57px;overflow:hidden}
+.di .lx{color:var(--tinta3)}
+.sub{display:flex;align-items:center;gap:6px;margin:4px 0 0 26px;font-size:12px;color:var(--tinta3)}
+.sub svg{width:14px;height:14px}
+.sub .btn{margin-left:-6px}
+.conf{margin-top:8px;font-size:12px}
+.conf .q1{color:var(--marmore)}
+.conf .q2{color:var(--tinta2);margin-top:4px}
+.conf .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.desfeito{display:flex;align-items:center;justify-content:space-between;margin-top:4px;height:32px;font-size:13px;color:var(--tinta3)}
+/* nota */
+.ni{display:flex;gap:10px;margin-top:4px;font-size:13px}
+.ni>svg{width:16px;height:16px;margin-top:3px;flex:none;color:var(--tinta2)}
+.ni .w{flex:1;min-width:0}
+.ni q{quotes:none;display:block;color:var(--tinta2);border-left:2px solid var(--ouro);padding-left:10px;margin-bottom:8px}
+.ni .resumo{color:var(--marmore)}
+.ni .tag{font-size:12px;color:var(--tinta3);margin-left:8px;letter-spacing:0;text-transform:none;font-family:var(--f-texto)}
+.campo2{background:var(--poco);border:1px solid var(--linha);padding:8px 10px;min-height:96px;color:var(--marmore);line-height:1.5}
+.campo2.focado{border-color:var(--ouro)}
+.campo2 .cur{display:inline-block;width:1px;height:16px;background:var(--marmore);vertical-align:-3px}
+.rod{display:flex;align-items:center;margin-top:8px}
+.rod .est{margin-left:auto;margin-right:12px;font-size:12px;color:var(--tinta3);display:flex;align-items:center;gap:4px}
+.rod .est svg{width:14px;height:14px}
+.rod .est.erro{color:var(--terracota);margin-right:0}
+.apoio{margin-top:8px;font-size:12px;color:var(--tinta2)}
+.apoio .acs{display:flex;gap:4px;margin:4px 0 0 -12px}
+.apoio .acs .btn svg{width:14px;height:14px}
+.apoio .err{color:var(--terracota)}
+/* janela de fechar (janela própria, como a de partida) */
+.jan{position:absolute;width:480px;background:var(--pedra);border:1px solid var(--linha);box-shadow:var(--sombra-2);z-index:20}
+.jan .jt{height:32px;display:flex;align-items:center;gap:8px;padding-left:12px;font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3)}
+.jan .jt svg{width:16px;height:16px;stroke:var(--ouro);fill:none;stroke-width:1}
+.jan .jt .x{margin-left:auto;width:46px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--tinta2)}
+.jan .jt .x svg{width:10px;height:10px;stroke:currentColor}
+.jan .cp{padding:12px 24px 24px}
+.jan h4{margin:0 0 12px;font:400 20px/1.25 var(--f-display);color:var(--marmore)}
+.jan p{margin:0 0 12px;color:var(--tinta2);font-size:13px}
+.jan p.firme{color:var(--marmore)}
+.jan .acoes{display:flex;gap:8px;margin-top:20px}
+.jan .acoes .esq{margin-right:auto}
+/* bloco de erro (igual a leitor-erros) */
+.erro-area{position:absolute;display:flex;align-items:center;justify-content:center;padding-bottom:56px}
+.erro{width:440px;border-left:2px solid var(--terracota);padding-left:24px}
+.erro h1{margin:0 0 12px;font:400 26px/1.2 var(--f-display);color:var(--marmore)}
+.erro p{margin:0 0 12px;color:var(--tinta2);font-size:14px}
+.erro p.firme{color:var(--marmore)}
+.erro p:last-of-type{margin-bottom:0}
+.erro .acoes{display:flex;gap:8px;margin-top:24px;align-items:center;flex-wrap:wrap}
+.erro .acoes .dir{margin-left:auto}
+/* lupa de especificação (só no protótipo) */
+.lupa{position:absolute;background:var(--noite);border:1px dashed #5a6a8a;padding:12px 16px;z-index:12;font-size:12px;color:#8fa3c7;max-width:420px;line-height:1.5}
+/* estante (cópia de backup-restauracao) */
+.jan-app{position:absolute;left:0;right:0;top:32px;bottom:0;overflow:hidden}
+.est{overflow:hidden;padding:0}
+.mov{position:relative}.mov>*{position:absolute}
+.cab2{left:0;height:32px;display:flex;align-items:center}
+.tabua{height:20px;background:url(../estante-madeira/assets/tabua-meio.png) repeat-x 0 0/300px 20px}
+.cornija{height:20px;background:url(../estante-madeira/assets/tabua-meio.png) repeat-x -97px 0/300px 20px}
+.ponta{width:56px;height:20px;background:url(../estante-madeira/assets/tabua-ponta.png) no-repeat 0 0/56px 20px}.ponta.esq{transform:scaleX(-1)}
+.base{height:30px;background:url(../estante-madeira/assets/base-meio.png) repeat-x 0 0/339px 30px}
+.bponta{width:16px;height:30px;background:url(../estante-madeira/assets/base-ponta.png) no-repeat 0 0/16px 30px}.bponta.dir{transform:scaleX(-1)}
+.lira{width:80px;height:188px;background:url(../estante-madeira/assets/lira.png) no-repeat 0 0/80px 188px}.lira.dir{transform:scaleX(-1)}
+.poste{width:13px;background:url(../estante-madeira/assets/poste.png) repeat-y 0 0/13px 41px}.poste.dir{transform:scaleX(-1)}
+.sombra-parede{height:14px;background:linear-gradient(rgba(3,6,12,.55),rgba(3,6,12,0))}
+.contato{width:152px;height:40px;background:url(../estante-madeira/assets/sombra-capa.png) no-repeat 0 0/152px 40px}
+.hera{overflow:hidden}.hera i{position:absolute;display:block}
+.hera.alto i{width:200px;height:186px;background:url(../estante-madeira/assets/hera-alto.png) no-repeat 0 0/200px 186px}
+.hera.baixo i{width:168px;height:123px;background:url(../estante-madeira/assets/hera-baixo.png) no-repeat 0 0/168px 123px}
+.livro{width:120px}.livro .capa{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)!important}
+.livro.foco{outline:none}.livro.foco .capa{outline:2px solid var(--ouro);outline-offset:2px}
+.leg2{width:120px}
+.leg2 b{font:600 13px/17px var(--f-texto);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--marmore)}
+.leg2 small{display:block;font-size:12px;line-height:16px;color:var(--tinta3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg2 small.aviso{color:var(--tinta2);white-space:normal;display:flex;gap:6px;align-items:flex-start}
+.leg2 small.aviso svg{width:14px;height:14px;margin-top:1px;flex:none}
+/* índice */
+.idx{max-width:1040px;margin:0 auto;padding:32px;height:100vh;overflow:auto}
+.idx h1{font:400 32px var(--f-display);margin:0 0 4px}
+.idx .prop{display:inline-block;border:1px solid var(--terracota);color:var(--terracota);font:500 12px var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;margin:8px 0 16px}
+.idx p{color:var(--tinta2)}
+.idx h2{font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);margin:24px 0 4px}
+.idx table{border-collapse:collapse;width:100%;font-size:13px}
+.idx td{padding:6px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+.idx td:first-child{width:260px}
+.idx a{color:var(--ouro)}
+.nav-p{position:fixed;left:8px;bottom:8px;z-index:50;font-size:12px;background:var(--pedra);border:1px solid var(--linha);padding:4px 8px}
+.nav-p a{color:var(--ouro)}
+</style>
+</head>
+<body class="d2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-busca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></symbol>
+<symbol id="i-imp" viewBox="0 0 18 18"><path d="M9 2v9M5.5 7.5L9 11l3.5-3.5M2 12v4h14v-4"/></symbol>
+<symbol id="i-mais" viewBox="0 0 18 18"><path d="M3.5 9h1M8.5 9h1M13.5 9h1"/></symbol>
+<symbol id="i-ord" viewBox="0 0 18 18"><path d="M3 5h12M5 9h8M7 13h4"/></symbol>
+<symbol id="i-volta" viewBox="0 0 18 18"><path d="M15 9H3M7.5 4.5L3 9l4.5 4.5"/></symbol>
+<symbol id="i-marc" viewBox="0 0 18 18"><path d="M4.5 2.5h9v13L9 12l-4.5 3.5z"/></symbol>
+<symbol id="i-painel" viewBox="0 0 18 18"><path d="M2.5 3.5h13v11h-13zM11 3.5v11"/></symbol>
+<symbol id="i-menos" viewBox="0 0 18 18"><path d="M5 9h8"/></symbol>
+<symbol id="i-mais2" viewBox="0 0 18 18"><path d="M5 9h8M9 5v8"/></symbol>
+<symbol id="i-baixo" viewBox="0 0 18 18"><path d="M5 7l4 4 4-4"/></symbol>
+<symbol id="i-lixeira" viewBox="0 0 18 18"><path d="M3.5 5h11M7 5V3.5h4V5M5 5l.8 9.5h6.4L13 5M7.75 7.5v5M10.25 7.5v5"/></symbol>
+<symbol id="i-x" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8"/></symbol>
+<symbol id="i-ok" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6"/></symbol>
+<symbol id="i-dest" viewBox="0 0 18 18"><path d="M3 15h12M5 12l7-7 2 2-7 7H5z"/></symbol>
+<symbol id="i-nota" viewBox="0 0 18 18"><path d="M3.5 2.5h11v9l-4 4h-7zM10.5 15.5v-4h4M6 6h6M6 9h4"/></symbol>
+<symbol id="i-sembusca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16M3 3l9 9"/></symbol>
+<symbol id="i-sempdf" viewBox="0 0 18 18"><path d="M4.5 2.5h6l3 3v10h-9zM10.5 2.5v3h3M3 3l12 12"/></symbol>
+<!-- NOVO (proposto): PDF alterado = a página do sempdf, sem o corte, com uma linha ondulada (mudou por dentro) -->
+<symbol id="i-alterado" viewBox="0 0 18 18"><path d="M4.5 2.5h6l3 3v10h-9zM10.5 2.5v3h3M6.5 11.5l1.5-1.5 1.5 1.5 1.5-1.5"/></symbol>
+<symbol id="i-esfera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(-60 12 12)"/><path d="M12 1.5v21"/></symbol>
+<!-- Marca do ALEXANDRIA (2026-12-14, substitui a esfera): o farol, uma luz so. Desenho da grade de pixels, sem placa; cores por variavel (inativa: --farol-1/2 tinta3, --farol-luz pedra). Fonte: icone/final/svg/alexandria-marca-*.svg -->
+<symbol id="i-farol" viewBox="0 0 24 24"><rect x="5" y="20" width="14" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><path d="M7 20L8 14H16L17 20Z" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="7" y="12" width="10" height="2" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="9" y="9" width="6" height="3" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="9" y="5" width="6" height="4" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="10" y="6" width="4" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><path d="M9 5L12 2.5L15 5Z" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+<symbol id="i-farol-16" viewBox="0 0 16 16"><rect x="3" y="13" width="10" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="5" y="9" width="6" height="4" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="4" y="8" width="8" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="6" y="6" width="4" height="2" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="6" y="3" width="4" height="3" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="7" y="4" width="2" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><rect x="7" y="2" width="2" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+</defs></svg>
+<div id="raiz"></div>
+<script>
+const P=new URLSearchParams(location.search), S=P.get("s"), LIMPO=P.get("limpo")==="1";
+const W=+(P.get("w")||innerWidth), H=+(P.get("h")||innerHeight);
+const ic=(n,a="")=>`<svg class="i" ${a}><use href="#i-${n}"/></svg>`;
+const ic14=n=>ic(n,"style='width:14px;height:14px'");
+const TB=32, BAR=52, REG=28, PAINEL=340;
+
+/* ================= TEXTOS FINAIS (iguais ao E7-5-LACUNAS.md) ================= */
+const T={
+  // Q-10 a · arquivo alterado
+  alt1:"Este PDF mudou desde que entrou na biblioteca.",
+  alt2:"Os marcadores, destaques e notas continuam salvos, mas podem não cair mais no lugar certo da página.",
+  altRestaurar:"Restaurar de um backup…",
+  altPasta:"Abrir a pasta do livro",
+  selo:"PDF alterado",
+  // A-05 · destaques
+  desfeito:"Destaque excluído",
+  desfazer:"Desfazer",
+  confComNota:"Este destaque tem uma nota. Se você excluir o destaque, a nota continua como nota da página 112.",
+  infoComNota:"Destaque excluído. A nota continua, agora como nota da página 112.",
+  falhaDesfazer:["Não deu para desfazer.","O destaque da p. 112 continua excluído."],
+  // A-06 · nota
+  salvando:"Salvando…", salvo:"Salvo", naoSalvo:"Não salvo",
+  apoioTentando:"O texto continua aqui. O ALEXANDRIA tenta salvar de novo a cada 5 segundos.",
+  apoioParou:"O ALEXANDRIA parou de tentar sozinho. O texto continua aqui: tente de novo ou copie-o.",
+  apoioCopiado:"O texto foi copiado. Cole-o em outro lugar antes de copiar outra coisa.",
+  copiarFalhou:"Não deu para copiar. Tente de novo.",
+  descartarBtn:"Descartar…",
+  descQ:"Descartar o texto que não foi salvo?",
+  descE:"Perde-se o que foi escrito desde a última vez que a nota foi salva. O resto da nota fica.",
+  sairBloq:["A nota da p. 112 não foi salva.","Para sair, copie o texto ou descarte-o."],
+  sairCopiado:["A nota da p. 112 não foi salva.","O texto foi copiado; agora dá para sair."],
+  fecharT:"A nota da p. 112 não foi salva",
+  fecharC:"O texto dela, em “Meditações”, ainda não está gravado na biblioteca.",
+  fecharF:"Se fechar agora, esse texto se perde.",
+};
+const TEXTO_NOTA="Reler antes do treino de segunda. Ligar o “trabalho de um ser humano” à carta 23 de Sêneca: a alegria séria";
+
+/* ================= peças comuns ================= */
+const tb=()=>`<div class="tb"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></span></div>`;
+
+function barra(o){
+  const tit=`<div class="ltit">Meditações<small>Marco Aurélio</small></div>`;
+  const volta=`<button class="btn fant${o.focoVolta?" foco":""}">${ic("volta")}Biblioteca</button><div class="sep"></div>${tit}`;
+  if(o.erro) return `<div class="lbar">${volta}</div>`;
+  const zoom=W>=1100?`<div class="zoom"><button class="btn ico">${ic("menos")}</button><button class="btn fant pct">125%</button><button class="btn ico">${ic("mais2")}</button></div>`:"";
+  const bw=W>=1200?280:240;
+  return `<div class="lbar"><div style="display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 auto">${volta}</div><div class="esp"></div><div class="pagina"><span class="in">112</span>de 340</div>${zoom}<div class="esp"></div>
+    <div class="lbusca2" style="width:${bw}px">${ic("busca")}<span class="q">Buscar neste livro</span>${W>=1200?'<span style="font-size:12px">Ctrl+F</span>':""}</div>
+    <button class="btn ico marcado" aria-label="Desmarcar página">${ic("marc")}</button><button class="btn ico" style="${o.painel?"color:var(--ouro)":""}" aria-label="Painel Nesta leitura">${ic("painel")}</button></div>`;
+}
+
+/* página 112 de Meditações. d1 = destaque com nota (pino); d2 = destaque sem nota */
+function pagina(x,y,h,o){
+  const k=Math.min(h/680,1.25), w=520*k;
+  const d1=o.d1!==false, d2=o.d2!==false;
+  const hl=(t,on)=>on?`<span class="hl">${t}</span>`:t;
+  return {html:`<div class="pg2" style="left:${x-w/2}px;top:${y}px;transform:scale(${k})"><div class="in">
+    ${d1?`<div class="pin" style="top:96px">${ic("nota")}</div>`:""}
+    <div class="ch">Meditações · Livro V</div>
+    <p>1. Ao amanhecer, quando custar levantar-te, tem à mão este pensamento: ${hl("levanto-me para fazer o trabalho de um ser humano.",d1)} Por que me queixar, se vou fazer aquilo para que nasci e para que fui trazido ao mundo? Ou fui feito para ficar deitado entre as cobertas, aquecido?</p>
+    <p>— Mas isto é mais agradável. — Nasceste então para o agradável, e não para a ação? Não vês as plantas, os pássaros, as formigas e as abelhas cumprindo cada uma a sua parte na ordem do mundo?</p>
+    <p>2. ${hl("Como é fácil afastar e apagar toda impressão incômoda ou estranha",d2)} e logo ficar em plena calma.</p>
+    <p>3. Julga-te digno de toda palavra e ação conforme à natureza; não te desvie a censura nem o falatório de alguns. Se algo é bom de fazer ou dizer, não te julgues indigno dele. Os outros têm o seu próprio guia e seguem o seu próprio impulso; não te distraias com eles, mas segue reto o teu caminho.</p>
+    <p>4. Não admiram a tua agudeza? Que seja. Mas há muitas outras coisas das quais não podes dizer que não nasceste para elas. Mostra então aquelas que dependem inteiramente de ti: a sinceridade, a gravidade, o amor ao trabalho, a virtude sem alarde.</p>
+    <div class="np">112</div></div></div>`,w:w,h:680*k};
+}
+
+/* faixas: simples (32, existente) e alta (com ações; nova variante) */
+function faixaSimples(l1,l2){return {h:32,html:(top,w)=>`<div class="faixa" style="top:${top}px;width:${w}px;height:32px" role="status"><i class="f"></i><div class="t">${l1} <span style="display:inline">${l2}</span></div><button class="btn ico peq lx" aria-label="Dispensar o aviso">${ic("x")}</button></div>`};}
+function faixaAlterado(o={}){
+  return {h:null,html:(top,w)=>{
+    const estreita=w<760;
+    const acs=`<button class="btn fant peq${o.foco==="rest"?" foco":""}" title="Troca a biblioteca inteira pela de um backup. Antes de trocar, mostra o que muda.">${T.altRestaurar}</button><button class="btn fant peq">${T.altPasta}</button>`;
+    return `<div class="faixa alta" id="fx" style="top:${top}px;width:${w}px" role="status" aria-label="${T.alt1} ${T.alt2}"><i class="f"></i><div class="t">${T.alt1}<span>${T.alt2}</span></div>
+      ${estreita?"":`<div class="acs">${acs}</div>`}<button class="btn ico peq lx${o.foco==="x"?" foco":""}" aria-label="Dispensar o aviso" title="Dispensar o aviso (ele volta se o PDF mudar de novo)">${ic("x")}</button>
+      ${estreita?`<div class="acs linha2">${acs}</div>`:""}</div>`;}};
+}
+const altFaixaAltura=w=>w<760?96:58;
+
+/* ================= Leitor ================= */
+function leitor(o){
+  const top=TB+BAR;
+  const estreito=W<1180;
+  const temPainel=!!o.painel;
+  const colW=W-(temPainel?PAINEL:0);
+  const fx=o.faixa||null;
+  const fxH=fx?(fx.h||altFaixaAltura(colW)):0;
+  const regH=o.erro?0:REG;
+  const areaH=H-top-regH-fxH;
+  let h=tb()+barra(o);
+  let area=`<div class="corpo" style="top:${top}px;width:${colW}px;height:${areaH}px">`;
+  if(o.erro){
+    area+=`<div class="erro-area" style="left:0;top:0;width:${colW}px;height:${areaH}px">${o.erro}</div>`;
+  } else {
+    const f=pagina(colW/2,16,areaH-32,o); area+=f.html;
+  }
+  area+=`</div>`;
+  h+=area;
+  if(fx) h+=fx.html(top+areaH,colW);
+  if(!o.erro){
+    const pos=111/339*100, x=p=>(p-1)/339*100;
+    const losangos=(o.losangos||[97,112,130,140]).map(p=>`<div class="dt" style="left:${x(p)}%"></div>`).join("");
+    h+=`<div class="regua" style="top:${H-REG}px;width:${colW}px"><div class="tr"><div class="lido" style="width:${pos}%"></div><div class="mk" style="left:${x(97)}%"></div>${losangos}<div class="pos" style="left:${pos}%;background:var(--ouro)"></div></div></div>`;
+  }
+  if(temPainel) h+=`<div class="pn${estreito?" gaveta":""}" style="top:${top}px"><div class="ph"><span class="rot">Nesta leitura</span>${estreito?`<button class="btn ico peq" aria-label="Fechar painel">${ic("x")}</button>`:""}</div>${o.painel}</div>`;
+  if(o.sobre) h+=o.sobre(colW,top,areaH);
+  return `<div class="app" style="width:${W}px;height:${H}px">${h}</div>`;
+}
+
+/* ---------- painel: abas ---------- */
+const abas=(aba,nd=4,nn=2)=>`<div class="abas" role="tablist"><span${aba==="m"?' class="on"':""}>Marcadores 1</span><span${aba==="d"?' class="on"':""}>Destaques ${nd}</span><span${aba==="n"?' class="on"':""}>Notas ${nn}</span></div>`;
+const gp=(p,atual)=>`<div class="gp">P. ${p}${atual?"<em>Esta página</em>":""}</div>`;
+function destaque(p,cit,{nota,foco,atual,conf,lixoFoco}={}){
+  const sub=nota?`<div class="sub">${ic("nota")}Com nota<button class="btn fant peq">Ver nota</button></div>`:`<div class="sub"><button class="btn fant peq" style="margin-left:-12px">Adicionar nota</button></div>`;
+  const cf=conf?`<div class="conf" role="group" aria-label="Confirmar exclusão"><div class="q1">${T.confComNota}</div><div class="bt"><button class="btn perigo-c peq">Excluir</button><button class="btn sec peq foco">Manter</button></div></div>`:"";
+  return `<div class="grp">${gp(p,atual)}<div class="di"><span class="ir${foco?" foco":""}">${ic("dest")}<q>${cit}</q></span><button class="btn ico peq lx${lixoFoco?" foco":""}" aria-label="Excluir destaque da página ${p}">${ic("lixeira")}</button></div>${sub}${cf}</div>`;
+}
+const desfeito=(p,{foco=true,atual}={})=>`<div class="grp">${gp(p,atual)}<div class="desfeito" role="status"><span>${T.desfeito}</span><button class="btn fant peq${foco?" foco":""}" aria-label="Desfazer a exclusão do destaque da página ${p}">${T.desfazer}</button></div></div>`;
+const C1="levanto-me para fazer o trabalho de um ser humano.";
+const C2="Como é fácil afastar e apagar toda impressão incômoda ou estranha";
+function listaDestaques(o={}){
+  const info=o.info?`<div class="info" role="status"><i></i><div class="tx">${T.infoComNota}</div><button class="btn ico peq lx" aria-label="Dispensar o aviso">${ic("x")}</button></div>`:"";
+  let l=destaque(97,"a virtude não pede plateia: basta-lhe o próprio ato.");
+  // p. 112: d1 (com nota) e d2 (sem nota)
+  let g112=`<div class="grp">${gp(112,1)}`;
+  const it=(cit,opt)=>destaque(112,cit,opt).replace(/^<div class="grp"><div class="gp">.*?<\/div>/,"").replace(/<\/div>$/,"");
+  if(o.d1!=="fora") g112+=it(C1,{nota:1,conf:o.conf,lixoFoco:o.lixo1});
+  if(o.d2==="desfeito") g112+=`<div class="desfeito" role="status"><span>${T.desfeito}</span><button class="btn fant peq${o.focoDesf===false?"":" foco"}" aria-label="Desfazer a exclusão do destaque da página 112">${T.desfazer}</button></div>`;
+  else if(o.d2!=="fora") g112+=`<div style="margin-top:12px"></div>`+it(C2,{lixoFoco:o.lixo2,foco:o.focoIr2});
+  g112+=`</div>`;
+  l+=g112+destaque(140,"Os outros têm o seu próprio guia e seguem o seu próprio impulso");
+  const nd=4-(o.d2==="desfeito"||o.d2==="fora"?1:0)-(o.d1==="fora"?1:0);
+  return abas("d",nd)+info+l;
+}
+
+/* ---------- painel: nota em edição ---------- */
+function notaEmEdicao(o){
+  const est={salvando:`<span class="est">${T.salvando}</span>`,salvo:`<span class="est">${ic("ok")}${T.salvo}</span>`,nao:`<span class="est erro">${T.naoSalvo}</span>`}[o.estado];
+  const naoSalvo=o.estado==="nao";
+  let rod;
+  if(o.descartar) rod=`<div class="conf" role="group" aria-label="Confirmar descarte"><div class="q1">${T.descQ}</div><div class="q2">${T.descE}</div><div class="bt"><button class="btn perigo-c peq">Descartar</button><button class="btn sec peq foco">Manter</button></div></div>`;
+  else rod=`<div class="rod">${naoSalvo?`<button class="btn terra peq" style="margin-left:-12px">${T.descartarBtn}</button>`:`<button class="btn terra peq" style="margin-left:-12px">Excluir nota</button>`}${est}${naoSalvo?"":`<button class="btn sec peq">Pronto</button>`}</div>`;
+  let apoio="";
+  if(naoSalvo && !o.descartar){
+    const linha={tentando:T.apoioTentando,parou:T.apoioParou,copiado:T.apoioCopiado,falhou:T.apoioParou}[o.fase];
+    const copiar=o.fase==="copiadoAgora"?`${ic14("ok")}Copiado`:"Copiar o texto";
+    apoio=`<div class="apoio" role="status">${o.fase==="copiadoAgora"?T.apoioCopiado:linha}${o.fase==="falhou"?`<div class="err">${T.copiarFalhou}</div>`:""}
+      <div class="acs"><button class="btn fant peq${o.focoTentar?" foco":""}">Tentar de novo</button><button class="btn fant peq${o.focoCopiar?" foco":""}">${copiar}</button></div></div>`;
+  }
+  return `<div class="grp">${gp(112,1)}<div class="ni">${ic("nota")}<div class="w"><q>${C1}</q>
+    <div class="campo2${o.focoCampo?" focado":""}" role="textbox" aria-label="Texto da nota">${TEXTO_NOTA}${o.focoCampo?'<span class="cur"></span>':""}</div>${rod}${apoio}</div></div></div>`;
+}
+function listaNotas(o){
+  return abas("n")+notaEmEdicao(o)+`<div class="grp">${gp(130)}<div class="ni">${ic("nota")}<div class="w"><div class="resumo">Comparar com Sêneca, carta 23.</div><div style="font-size:12px;color:var(--tinta3);margin-top:2px">Nota de página</div></div></div></div>`;
+}
+
+/* ---------- janela de fechar ---------- */
+function janelaFechar(o={}){
+  return (cw,top,ah)=>`<div class="jan" role="alertdialog" aria-label="${T.fecharT}" style="left:${W/2-240}px;top:${Math.max(80,H/2-150)}px">
+    <div class="jt"><svg viewBox="0 0 16 16"><use href="#i-farol-16"/></svg>Alexandria<span class="x">${'<svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg>'}</span></div>
+    <div class="cp"><h4>${T.fecharT}</h4><p>${T.fecharC}</p><p class="firme">${T.fecharF}</p>${o.falhou?`<p style="color:var(--terracota);font-size:12px">${T.copiarFalhou}</p>`:""}
+    <div class="acoes"><button class="btn perigo-c esq">Fechar sem a nota</button><button class="btn sec">Copiar e fechar</button><button class="btn prim foco">Voltar à nota</button></div></div></div>`;
+}
+
+/* ---------- erro A-02 (cópia literal do aprovado em leitor-erros: pdf-invalido) ---------- */
+const ERRO_INVALIDO=`<div class="erro" role="alert"><h1>Este PDF não abre no leitor</h1><p>Ele entrou na biblioteca, mas a parte do ALEXANDRIA que mostra as páginas não consegue lê-lo. O arquivo pode estar danificado ou usar um recurso que o leitor ainda não conhece.</p><p class="firme">O livro continua na biblioteca, com seus marcadores, destaques e notas.</p><p>Se tiver outra cópia do PDF, baixada ou exportada de novo, importe-a: ela entra como um livro novo.</p><div class="acoes"><button class="btn sec foco">Voltar à biblioteca</button><button class="btn fant dir">Detalhes${ic14("baixo")}</button></div></div>`;
+
+/* ================= Estante (cópia de backup-restauracao, com o selo) ================= */
+const PAL=[["#3d4a3a","#e8e1cc"],["#7a2e22","#f0e2c8"],["#c9b98f","#2c2a24"],["#1f3d5c","#e9e4d4"],["#d8cfb8","#3a2d1c"],["#4b3a5a","#eee5d3"],["#111111","#d8c28a"],["#e9e5dc","#8c2b20"],["#2e4b3f","#efe7d2"],["#5c4630","#f1e6cf"],["#9b2f24","#f5ecd8"],["#6b5a3a","#f1e6cf"]];
+const L0=[["Meditações","Marco Aurélio",33,"alterado"],["A República","Platão",38],["O Livro do Chá","Kakuzo Okakura",100],["Elementos","Euclides",12],["Odisseia","Homero",0],["Cartas a Lucílio","Sêneca",64],["A Arte da Guerra","Sun Tzu",0],["Hagakure","Yamamoto Tsunetomo",21],["Estatística — apostila","",0,"scan"],["Do Contrato Social","Jean-Jacques Rousseau",5],["Ética a Nicômaco","Aristóteles",0],["O Livro dos Cinco Anéis","Miyamoto Musashi",47]];
+const LIVROS=L0.map((l,i)=>({t:l[0],a:l[1],p:l[2],st:l[3]||"",bg:PAL[i][0],fg:PAL[i][1]}));
+function barraEst(){
+  const busca=`<div class="busca">${ic("busca")}<span>Buscar por título ou autor</span>${W<1200?"":`<span class="num" style="margin-left:auto;font-size:12px;flex:none">Ctrl+F</span>`}</div>`;
+  return `<div class="bar"><div class="marca"><svg viewBox="0 0 24 24"><use href="#i-farol"/></svg>Alexandria</div>${busca}<div class="esp"></div>
+    <button class="btn fant">${ic("ord")}${W<1200?"Ordenar":"Ordenar: Lidos recentemente"}${ic14("baixo")}</button>
+    <button class="btn sec">${ic("imp")}Importar PDF</button><button class="btn ico" aria-label="Mais opções">${ic("mais")}</button></div>`;
+}
+function capaHtml(l,w,h){
+  const cls="capa"+(l.st==="scan"?" scan":"");
+  const style=l.st==="scan"?"":`background:${l.bg};color:${l.fg};`;
+  return `<div class="${cls}" style="${style}width:${w}px;height:${h}px"><div class="ct">${l.t}</div><div class="ca">${l.st==="scan"?"":l.a}</div>${l.p>0?`<div class="pg" style="width:${l.p}%"></div>`:""}</div>`;
+}
+const continuar=()=>`<div class="cont">${capaHtml(LIVROS[0],100,144)}<div><div class="rot">Continuar</div><h2>Meditações</h2><div class="aut">Marco Aurélio</div>
+  <div class="prog"><div class="trilho"><i style="width:33%"></i></div>p. 112 de 340</div><div class="quando">Lido ontem, 22:40</div></div></div>`;
+function legenda(l){
+  let s=l.a?`<small>${l.a}</small>`:"";
+  if(l.st==="scan") s=`<small class="aviso">${ic("sembusca")}Digitalizado · sem busca</small>`;
+  if(l.st==="alterado") s=`<small class="aviso">${ic("alterado")}${T.selo}</small>`;
+  return `<b>${l.t}</b>${s}`;
+}
+const G={capaW:120,capaH:168,vao:52,ar:16,tabuaH:20,sobre:4,legGap:12,legH:72,liraW:80,liraH:188,liraX:12,folgaLira:8,posteX:68,baseH:30,baseGap:32,cornH:20,heraAltoSobe:32,cab:32};
+G.passo=G.ar+G.capaH-G.sobre+G.tabuaH+G.legGap+G.legH;
+const comLira=W>=1200;
+function estanteMadeira(lista,larg,o={}){
+  const n=Math.max(1,Math.floor(((comLira?larg-2*(G.liraX+G.liraW+G.folgaLira):larg-64)+G.vao)/(G.capaW+G.vao)));
+  const fileiras=Math.ceil(lista.length/n), usadas=Math.min(n,lista.length);
+  const x0=comLira?G.liraX+G.liraW+G.folgaLira:32, fimCapas=x0+usadas*(G.capaW+G.vao)-G.vao, xLiraDir=fimCapas+G.folgaLira;
+  const esq=comLira?G.liraX-8:24, dir=comLira?xLiraDir+G.liraW+8:fimCapas+8;
+  const topo0=G.cab+8+(comLira?(G.heraAltoSobe+G.cornH):0);
+  const h=[`<div class="cab2 rot" style="top:0;left:${x0}px">${lista.length} livros</div>`];
+  const tabua=(y,cls="tabua")=>{h.push(`<div class="sombra-parede" style="left:${esq+4}px;top:${y+20}px;width:${dir-esq-8}px"></div><div class="${cls}" style="left:${esq+30}px;top:${y}px;width:${dir-esq-60}px"></div><div class="ponta esq" style="left:${esq}px;top:${y}px"></div><div class="ponta" style="left:${dir-56}px;top:${y}px"></div>`)};
+  if(comLira) tabua(topo0-G.cornH,"cornija");
+  for(let f=0;f<fileiras;f++){
+    const top=topo0+f*G.passo, yTab=top+G.ar+G.capaH-G.sobre;
+    if(comLira){
+      h.push(`<div class="lira" style="left:${G.liraX}px;top:${top-4}px;z-index:1"></div><div class="lira dir" style="left:${xLiraDir}px;top:${top-4}px;z-index:1"></div>`);
+      const yP=yTab+G.tabuaH, hP=(f<fileiras-1?G.passo-G.ar-G.capaH+G.sobre-G.tabuaH:G.legGap+G.legH+G.baseGap)+4;
+      h.push(`<div class="poste" style="left:${G.liraX+G.posteX}px;top:${yP-2}px;height:${hP}px"></div><div class="poste dir" style="left:${xLiraDir}px;top:${yP-2}px;height:${hP}px"></div>`);
+    }
+    tabua(yTab);
+    lista.slice(f*n,f*n+n).forEach((l,j)=>{const x=x0+j*(G.capaW+G.vao), yC=top+G.ar, i=f*n+j;
+      h.push(`<div class="contato" style="left:${x-16}px;top:${yC+G.capaH-20}px;z-index:2"></div><div class="livro${o.foco===i?" foco":""}" style="left:${x}px;top:${yC}px;z-index:3" aria-label="${l.t}, ${l.a}, ${l.p}% lido${l.st==="alterado"?", PDF alterado":""}">${capaHtml(l,G.capaW,G.capaH)}</div><div class="leg2" style="left:${x}px;top:${yTab+G.tabuaH+G.legGap}px">${legenda(l)}</div>`);
+    });
+  }
+  const yBase=topo0+fileiras*G.passo+G.baseGap;
+  h.push(`<div class="sombra-parede" style="left:${esq+4}px;top:${yBase+G.baseH}px;width:${dir-esq-8}px;height:18px"></div><div class="base" style="left:${esq+16}px;top:${yBase}px;width:${dir-esq-32}px"></div><div class="bponta" style="left:${esq}px;top:${yBase}px"></div><div class="bponta dir" style="left:${dir-16}px;top:${yBase}px"></div>`);
+  if(comLira){
+    const yC=topo0-G.cornH;
+    h.push(`<div class="hera alto" style="left:${G.liraX+G.posteX-71}px;top:${yC-32}px;width:200px;height:186px;z-index:2"><i style="left:0;top:0"></i></div>`);
+    h.push(`<div class="hera baixo" style="left:${xLiraDir-80}px;top:${yBase-99}px;width:168px;height:123px;z-index:2"><i style="left:0;top:0"></i></div>`);
+  }
+  return `<div class="mov" style="height:${yBase+G.baseH+40}px;width:${larg}px">${h.join("")}</div>`;
+}
+function estante(o={}){
+  const corpo=barraEst()+continuar()+`<div class="est" style="top:240px"><div style="padding-top:16px">${estanteMadeira(LIVROS,W-8,o)}</div></div>`;
+  return `<div class="app" style="width:${W}px;height:${H}px">${tb()}<div class="jan-app">${corpo}</div></div>`;
+}
+
+
+/* ================= estados ================= */
+const notaLupa=(t)=>(cw,top,ah)=>`<div class="lupa" style="left:24px;top:${top+24}px">${t}</div>`;
+const ESTADOS={
+  /* Q-10 a · arquivo alterado */
+  "alterado-estante":["Q-10 a · Estante: selo “PDF alterado” na legenda (Meditações, na grade)",()=>estante({foco:0})],
+  "alterado-conferindo":["Q-10 a · Conferindo o arquivo em segundo plano (nada aparece; nota do protótipo)",()=>leitor({painel:null,sobre:notaLupa("Protótipo, não é tela: tamanho ou data do PDF diferentes do registrado. O livro abre como sempre e a conferência (hash) corre em segundo plano. Nada aparece enquanto ela corre. Se o conteúdo for o mesmo, nada aparece nunca.")})],
+  "alterado-faixa":["Q-10 a · PDF mudou: faixa de aviso com ações (painel fechado)",()=>leitor({faixa:faixaAlterado()})],
+  "alterado-faixa-painel":["Q-10 a · PDF mudou: faixa com o painel aberto (1280 fixo; 1024 gaveta, ações na 2ª linha)",()=>leitor({faixa:faixaAlterado(),painel:listaDestaques()})],
+  "alterado-faixa-foco":["Q-10 a · PDF mudou: foco de teclado em “Restaurar de um backup…” (F6 chega à faixa)",()=>leitor({faixa:faixaAlterado({foco:"rest"})})],
+  "alterado-dispensado":["Q-10 a · Reaberto depois de dispensar: sem faixa (o selo da Estante continua)",()=>leitor({})],
+  "alterado-ilegivel":["Q-10 a · PDF mudou e não abre: cai no A-02 aprovado (cópia literal de pdf-invalido)",()=>leitor({erro:ERRO_INVALIDO})],
+  /* A-05 · excluir destaque */
+  "destaque-lista":["A-05 · Aba Destaques; foco na lixeira do destaque sem nota (p. 112)",()=>leitor({painel:listaDestaques({lixo2:1})})],
+  "destaque-desfazer":["A-05 · Sem nota: “Destaque excluído · Desfazer” por 5 s; o trecho sai da página na hora",()=>leitor({painel:listaDestaques({d2:"desfeito"}),d2:false})],
+  "destaque-de-volta":["A-05 · Depois de Desfazer: o destaque volta à página e ao mesmo lugar da lista",()=>leitor({painel:listaDestaques({focoIr2:1})})],
+  "destaque-desfazer-falhou":["A-05 · Desfazer falhou: aviso na faixa; a linha de desfazer continua",()=>leitor({painel:listaDestaques({d2:"desfeito"}),d2:false,faixa:faixaSimples(T.falhaDesfazer[0],T.falhaDesfazer[1])})],
+  "destaque-com-nota":["A-05 · Com nota: confirmação existente na linha (validada); foco em Manter",()=>leitor({painel:listaDestaques({conf:1})})],
+  "destaque-com-nota-excluido":["A-05 · Com nota, depois de Excluir: aviso informativo; a nota vira nota de página",()=>leitor({painel:listaDestaques({d1:"fora",info:1}),d1:false})],
+  /* A-06 · nota não salva */
+  "nota-salvando":["A-06 · Rodapé: Salvando…",()=>leitor({painel:listaNotas({estado:"salvando",focoCampo:1})})],
+  "nota-salvo":["A-06 · Rodapé: ✓ Salvo",()=>leitor({painel:listaNotas({estado:"salvo",focoCampo:1})})],
+  "nota-nao-salvo":["A-06 · Não salvo, tentando sozinho (até 6 vezes, a cada 5 s)",()=>leitor({painel:listaNotas({estado:"nao",fase:"tentando",focoCampo:1})})],
+  "nota-nao-salvo-parou":["A-06 · Não salvo, depois das 6 tentativas (~30 s): parou de tentar sozinho",()=>leitor({painel:listaNotas({estado:"nao",fase:"parou",focoCampo:1})})],
+  "nota-voltar-bloqueado":["A-06 · Voltar com a nota não salva: não sai; faixa explica; foco em Copiar o texto",()=>leitor({painel:listaNotas({estado:"nao",fase:"parou",focoCopiar:1}),faixa:faixaSimples(T.sairBloq[0],T.sairBloq[1])})],
+  "nota-copiado":["A-06 · Copiar o texto: “✓ Copiado” por 2 s; agora Voltar sai",()=>leitor({painel:listaNotas({estado:"nao",fase:"copiadoAgora",focoCopiar:1}),faixa:faixaSimples(T.sairCopiado[0],T.sairCopiado[1])})],
+  "nota-copiar-falhou":["A-06 · Copiar falhou (área de transferência ocupada)",()=>leitor({painel:listaNotas({estado:"nao",fase:"falhou",focoCopiar:1})})],
+  "nota-descartar":["A-06 · Descartar…: confirmação na linha; foco em Manter",()=>leitor({painel:listaNotas({estado:"nao",descartar:1})})],
+  "nota-fechar":["A-06 · Fechar o app com a nota não salva: janela própria; foco em Voltar à nota",()=>leitor({painel:listaNotas({estado:"nao",fase:"parou"}),sobre:janelaFechar()})],
+};
+
+const raiz=document.getElementById("raiz");
+if(!S){
+  const grupos=[["Arquivo alterado (Q-10 a)","alterado-"],["Excluir destaque (A-05)","destaque-"],["Nota que não salva (A-06)","nota-"]];
+  raiz.innerHTML=`<div class="idx"><h1>Lacunas do E7-5</h1><div class="prop" style="border-color:var(--ouro);color:var(--ouro)">Aprovado pelo gestor · 2026-12-14</div>
+   <p>Arquivo alterado, excluir destaque com desfazer e nota que não salva. Especificação e textos: <code>E7-5-LACUNAS.md</code>. Prints em <code>prints/</code> (1280×800 e 1024×700).</p>
+   ${grupos.map(([g,p])=>`<h2>${g}</h2><table>${Object.keys(ESTADOS).filter(k=>k.startsWith(p)).map(k=>`<tr><td><a href="?s=${k}">${k}</a></td><td>${ESTADOS[k][0]}</td></tr>`).join("")}</table>`).join("")}</div>`;
+  document.body.style.overflow="auto";
+} else if(ESTADOS[S]) {
+  raiz.innerHTML=ESTADOS[S][1]()+(LIMPO?"":`<div class="nav-p"><a href="?">índice</a> · ${S} · ${W}×${H}</div>`);
+}
+</script>
+</body>
+</html>

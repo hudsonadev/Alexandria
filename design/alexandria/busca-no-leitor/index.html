@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — busca no Leitor (E5-4) · APROVADO</title>
+<!--
+  Protótipo autocontido (sem rede, sem pacotes). Rota A "Alexandria à noite", dose Média. APROVADO pelo gestor (2026-12-12).
+  Uso: index.html                → índice dos estados
+       index.html?s=<estado>     → o estado no tamanho da janela (prints em 1280x800 e 1024x700)
+       &w=<px>&h=<px>            → fixa o tamanho
+       &limpo=1                  → sem a faixa de navegação do protótipo (para os prints)
+  Especificação: BUSCA-NO-LEITOR.md (mesma pasta). Texto das páginas = paráfrase própria do protótipo (como no G3).
+  Números de ocorrências e páginas são DADOS DE EXEMPLO do protótipo, não medições.
+-->
+<style>
+:root{
+  --noite:#0E1726;--pedra:#16213A;--poco:#0A111D;--linha:#26324D;
+  --marmore:#EDE6D6;--tinta2:#B7AE9C;--tinta3:#9A9484;
+  --ouro:#D9A441;--ouro-tinta:#1A1406;--terracota:#D9785B;
+  --sombra-1:0 8px 20px -6px rgba(3,6,12,.85);
+  --sombra-2:0 16px 40px -12px rgba(0,0,0,.9);
+  --f-display:"Bahnschrift SemiCondensed","Bahnschrift",sans-serif;
+  --f-texto:"Segoe UI",sans-serif;
+  --grao:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .84 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--noite);color:var(--marmore);font:14px/1.45 var(--f-texto)}
+body.idxb{overflow:auto}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.app{position:relative;overflow:hidden;background:var(--noite)}
+.foco{outline:2px solid var(--ouro);outline-offset:2px}
+.tb{height:32px;display:flex;justify-content:flex-end;background:var(--noite)}
+.tb span{width:46px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--tinta2)}
+.tb svg{width:10px;height:10px;stroke:currentColor;stroke-width:1;fill:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:2px;font:600 13px var(--f-texto);border:1px solid transparent;color:var(--marmore);background:none;white-space:nowrap}
+.btn.prim{background:var(--ouro);color:var(--ouro-tinta)}
+.btn.sec{border-color:var(--ouro);color:var(--ouro)}
+.btn.fant{color:var(--tinta2);font-weight:400}
+.btn.ico{width:32px;padding:0;justify-content:center;color:var(--tinta2)}
+.btn.peq{height:28px;padding:0 12px}
+.btn.ico.peq{width:28px;padding:0}
+.btn.off{color:var(--tinta3)}
+/* barra do Leitor */
+.lbar{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--linha);position:relative}
+.sep{width:1px;height:20px;background:var(--linha);flex:none}
+.ltit{font:400 17px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ltit small{font:13px var(--f-texto);color:var(--tinta3);margin-left:8px}
+.esp{flex:1}
+.pagina{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tinta2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pagina .in{width:44px;height:28px;line-height:26px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;color:var(--marmore);text-align:center}
+.zoom{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--tinta2);margin-left:12px}
+.zoom .pct{height:28px;min-width:48px;justify-content:center;padding:0 6px}
+/* campo de busca (WPF, na barra) */
+.lbusca{display:flex;align-items:center;gap:8px;height:32px;padding:0 2px 0 12px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;font-size:13px;color:var(--tinta3);flex:none;position:relative}
+.lbusca.focado{border-color:var(--ouro)}
+.lbusca .q{flex:1;white-space:nowrap;overflow:hidden;color:var(--marmore);min-width:0}
+.lbusca .q.ph{color:var(--tinta3)}
+.lbusca .cursor{display:inline-block;width:1px;height:16px;background:var(--marmore);vertical-align:-3px;margin:0 1px}
+.lbusca .n{font-size:12px;color:var(--tinta2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lbusca .n.t3{color:var(--tinta3)}
+.lbusca .n.erro{color:var(--terracota)}
+.lbusca .atalho{font-size:12px;color:var(--tinta3);padding-right:8px}
+.lbusca.off{color:var(--tinta3)}
+.lbusca.off .q{color:var(--tinta3)}
+/* dica (Popup WPF: janela própria, pode ficar sobre o WebView2) */
+.dica{position:absolute;z-index:20;background:var(--pedra);border:1px solid var(--linha);box-shadow:var(--sombra-1);padding:10px 12px;font-size:12px;color:var(--tinta2);width:320px;line-height:1.5}
+.dica b{font-weight:600;color:var(--marmore)}
+.dica p{margin:0 0 6px}.dica p:last-child{margin:0}
+.dica .anot{color:#8fa3c7;border-top:1px dashed #5a6a8a;padding-top:6px;margin-top:8px}
+/* corpo e página */
+.corpo{position:absolute;left:0;background:var(--poco);overflow:hidden}
+.folha{position:absolute;background:#fff;color:#1b1b1b;font:13.5px/1.62 Georgia,serif;box-shadow:10px 14px 36px -14px rgba(0,0,0,.95);transform-origin:top left}
+.folha .in{width:520px;height:680px;padding:48px 56px;position:relative}
+.folha .ch{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:24px}
+.folha p{margin:0 0 12px;text-align:justify;hyphens:manual}
+.folha .np{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:11px;color:#666}
+.folha mark{background:none;color:inherit;outline:1.5px solid #0E1726;outline-offset:0}
+.folha mark.cur{background:rgba(14,23,38,.16)}
+.folha .dest{background:rgba(217,164,65,.40)}
+.pino{position:absolute;width:22px;height:22px;background:var(--ouro);border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--ouro-tinta)}
+.pino svg{width:14px;height:14px}
+.anel-alvo{position:absolute;border:1px dashed var(--terracota);pointer-events:none}
+/* régua */
+.regua{position:absolute;left:0;height:28px;background:var(--noite);border-top:1px solid var(--linha)}
+.regua .tr{position:absolute;left:24px;right:24px;top:13px;height:2px;background:var(--linha)}
+.regua .lido{position:absolute;left:0;top:0;height:2px;background:var(--tinta3)}
+.regua .mk{position:absolute;top:-5px;width:3px;height:12px;background:var(--ouro);margin-left:-1px}
+.regua .lo{position:absolute;top:-4px;width:7px;height:7px;border:1.5px solid var(--ouro);transform:rotate(45deg);margin-left:-3px}
+.regua .ht{position:absolute;top:2px;width:1px;height:5px;background:var(--tinta2)}
+.regua .pos{position:absolute;top:-6px;width:14px;height:14px;border:2px solid var(--marmore);background:var(--noite);margin-left:-7px}
+/* faixa de aviso dentro do Leitor (receitas) */
+.aviso{position:absolute;left:0;height:32px;background:var(--pedra);border-top:1px solid var(--linha);display:flex;align-items:center;padding:0 8px 0 16px;font-size:12px;gap:12px}
+.aviso i{width:2px;height:14px;background:var(--terracota);flex:none}
+.aviso i.neutro{background:var(--tinta3)}
+.aviso .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aviso .t span{color:var(--tinta2)}
+/* painel */
+.painel{position:absolute;right:0;width:340px;bottom:0;background:var(--noite) var(--grao);border-left:1px solid var(--linha);padding:16px 20px;overflow:hidden}
+.painel.gaveta{background-color:var(--pedra)}
+.rot{font:600 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3)}
+.ph{display:flex;align-items:center;justify-content:space-between;min-height:18px}
+.abas{display:flex;gap:16px;margin-top:16px;border-bottom:1px solid var(--linha);font-size:13px;color:var(--tinta3)}
+.abas span{padding:6px 0;margin-bottom:-1px;white-space:nowrap}
+.abas span.on{color:var(--marmore);border-bottom:2px solid var(--ouro)}
+.abas .num{font-variant-numeric:tabular-nums}
+.meta{margin-top:12px;font-size:12px;color:var(--tinta3);line-height:1.5}
+.meta.firme{color:var(--tinta2)}
+.res{display:flex;gap:12px;padding:10px 0 10px 0;border-bottom:1px solid var(--linha);font-size:13px;color:var(--tinta2);position:relative}
+.res .pp{flex:none;width:44px;font:600 12px var(--f-display);letter-spacing:.14em;color:var(--tinta3);padding-top:1px;font-variant-numeric:tabular-nums}
+.res .tr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.res b{font-weight:600;color:var(--marmore)}
+.res b.out{color:var(--tinta2)}
+.res.cur{margin-left:-20px;padding-left:18px;border-left:2px solid var(--marmore)}
+.res.cur .pp{color:var(--marmore)}
+.res.foco{outline-offset:-1px}
+.res .sub{display:block;margin-top:4px;font-size:12px;color:var(--tinta3)}
+.vaz1{margin-top:20px;font-size:13px;color:var(--marmore)}
+.vaz2{margin-top:8px;font-size:12px;color:var(--tinta3);line-height:1.5}
+.grp{margin-top:16px}
+.gp{display:flex;gap:8px}
+.it{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:13px;color:var(--tinta2)}
+.it svg{width:16px;height:16px}
+.cit{margin-top:8px;font-size:13px;color:var(--tinta2);border-left:2px solid var(--ouro);padding-left:10px}
+.nota{margin-top:6px;font-size:13px}
+.filtros{display:flex;gap:16px;margin-top:16px;border-bottom:1px solid var(--linha);font-size:13px;color:var(--tinta3)}
+.filtros span{padding:6px 0;margin-bottom:-1px}.filtros span.on{color:var(--marmore);border-bottom:2px solid var(--ouro)}
+/* lupa de especificação (não é UI) */
+.lupa{position:absolute;background:#0b0f17;border:1px dashed #5a6a8a;padding:12px 16px;z-index:30;font-size:12px;color:#c9d2e3;line-height:1.5}
+.lupa h5{margin:0 0 6px;font:600 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:#8fa3c7}
+.lupa ol,.lupa ul{margin:0;padding-left:18px}
+.lupa code{color:#e9d9b4}
+.futuro{border:1px dashed var(--tinta3);color:var(--tinta3);background:none}
+/* erro de tela cheia (aprovado, LEITOR-ERROS) */
+.erro-area{position:absolute;display:flex;align-items:center;justify-content:center;padding-bottom:56px}
+.erro{width:440px;border-left:2px solid var(--terracota);padding-left:24px}
+.erro h1{margin:0 0 12px;font:400 26px/1.2 var(--f-display)}
+.erro .acoes{display:flex;gap:8px;margin-top:24px}
+/* wireframe */
+.wf{position:absolute;left:0;top:0;background:#2a2a2a;color:#ddd;font:13px/1.4 Arial,sans-serif}
+.wf .col{position:absolute;top:0;bottom:0;border-right:1px solid #555;overflow:hidden}
+.wf .tit{position:absolute;top:10px;left:16px;right:16px;font-weight:bold}
+.wf .cap{position:absolute;left:16px;right:16px;bottom:12px;font-size:12px;color:#bbb}
+.wf .b{position:absolute;background:#4a4a4a}
+.wf .c{position:absolute;background:#6a6a6a}
+.wf .p{position:absolute;background:#d8d8d8}
+/* índice */
+.idx{max-width:1040px;margin:0 auto;padding:32px}
+.idx h1{font:400 32px var(--f-display);margin:0 0 4px}
+.idx h2{font:600 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);margin:28px 0 4px}
+.idx p{color:var(--tinta2)}
+.idx table{border-collapse:collapse;width:100%;font-size:13px}
+.idx td{padding:7px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+.idx td:first-child{white-space:nowrap;width:230px}
+.idx a{color:var(--ouro)}
+.idx .st{display:inline-block;border:1px solid var(--tinta2);color:var(--tinta2);padding:2px 8px;font-size:12px}
+.nav{position:fixed;left:8px;bottom:8px;z-index:50;font-size:12px;background:var(--pedra);border:1px solid var(--linha);padding:4px 8px}
+.nav a{color:var(--ouro)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-busca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></symbol>
+  <symbol id="i-sembusca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16M3 3l9 9"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 18 18"><path d="M15 9H3M7.5 4.5L3 9l4.5 4.5"/></symbol>
+  <symbol id="i-marc" viewBox="0 0 18 18"><path d="M4.5 2.5h9v13L9 12l-4.5 3.5z"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 18 18"><path d="M2.5 3.5h13v11h-13zM11 3.5v11"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 18 18"><path d="M5 9h8"/></symbol>
+  <symbol id="i-mais2" viewBox="0 0 18 18"><path d="M5 9h8M9 5v8"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 18 18"><path d="M5 7l4 4 4-4"/></symbol>
+  <symbol id="i-cima" viewBox="0 0 18 18"><path d="M5 11l4-4 4 4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 18 18"><path d="M4 3h10v12H4zM6.5 6.5h5M6.5 9h5M6.5 11.5h3"/></symbol>
+  <symbol id="i-dest" viewBox="0 0 18 18"><path d="M9 3l6 6-6 6-6-6z"/></symbol>
+</defs></svg>
+<div id="raiz"></div>
+<script>
+const P=new URLSearchParams(location.search), S=P.get("s"), LIMPO=P.get("limpo")==="1";
+const E55=P.get("e55")==="1";
+const W=+(P.get("w")||innerWidth), H=+(P.get("h")||innerHeight);
+const ic=(n,a="")=>`<svg class="i" ${a}><use href="#i-${n}"/></svg>`;
+const TB=32, BAR=52, REG=28, AV=32, PAINEL=340, GAVETA_ATE=1180;
+const fmt=n=>n.toLocaleString("pt-BR");
+
+/* ================= textos (iguais a BUSCA-NO-LEITOR.md, seção 5) ================= */
+const T={
+  placeholder:"Buscar neste livro",
+  neste:" neste livro",
+  nenhuma:"Nenhuma ocorrência",
+  buscando:"Buscando…",
+  semResultado:t=>`Nenhuma ocorrência de “${t}” neste livro.`,
+  dicaUmTermoA:"A busca ignora acentos e maiúsculas e aceita o começo da palavra, mas não o fim: tente uma parte menor, como “virtu”.",
+  dicaUmTermoC:"A busca ignora acentos e maiúsculas, mas procura a palavra inteira: “virtudes” não acha “virtude”.",
+  dicaVarios:"Todas as palavras precisam estar na mesma página. Tente com menos palavras.",
+  dicaFrase:"Entre aspas, as palavras precisam estar juntas e nessa ordem. Tente sem as aspas.",
+  consultaVazia:"Sinais e pontuação não entram na busca. Digite uma palavra.",
+  consultaTruncada:"O texto era longo: a busca usou só o começo dele (até 12 palavras ou 200 letras).",
+  truncadoTopo:(n,p,l)=>`Mostrando as primeiras ${fmt(l)} de ${fmt(n)} ocorrências (em ${fmt(p)} páginas).`,
+  truncadoFim:(l,p)=>`Fim da lista: as primeiras ${fmt(l)} ocorrências, até a p. ${p}. As setas andam só por elas; daqui, Enter volta à primeira.`,
+  truncadoComo:"Para chegar às outras, acrescente uma palavra que esteja na mesma página ou busque uma expressão entre aspas.",
+  parcial:(s,t)=>`${s} das ${t} páginas deste livro não têm texto; nelas a busca não encontra nada.`,
+  naoContornada:"Ela está nesta página, mas não deu para mostrar onde (a palavra pode estar partida no fim de uma linha).",
+  naoContornadaFaixa:(n,p)=>`Ocorrência ${n} na p. ${p}. <span>Ela está nesta página, mas não deu para mostrar onde (a palavra pode estar partida no fim de uma linha).</span>`,
+  // A-07
+  campoNaoIndexado:"Busca ainda não preparada",
+  campoFalhou:"Sem busca: não deu para preparar",
+  campoScan:"Sem busca: PDF digitalizado",
+  bancoTit:"Não deu para buscar agora",
+  bancoTxt:"A biblioteca não respondeu. Às vezes outro programa, como um antivírus ou uma ferramenta de backup, está usando o arquivo dela. Se não voltar, feche e abra o ALEXANDRIA.",
+  bancoFaixa:"Não deu para buscar agora. <span>A biblioteca não respondeu; tecle Enter no campo para tentar de novo. Se não voltar, feche e abra o ALEXANDRIA.</span>",
+};
+const CAUSA={ExtratorCaiu:"A leitura do texto parou no meio, mais de uma vez.",PaginasComErro:"Nenhuma página deixou o texto ser lido.",
+  PdfComSenha:"O PDF passou a pedir senha.",PdfDanificado:"Uma parte do arquivo está danificada: as páginas abrem, mas o texto delas não pôde ser lido.",NaoEPdf:"O arquivo não é mais um PDF.",
+  PdfVazio:"O arquivo do PDF está vazio.",Inesperada:"Um erro inesperado parou a leitura do texto."};
+
+/* ================= dados de exemplo ================= */
+const VIRTUDE=[ // Pagina, Ordem, ComecaNoMeio, antes, termo, depois, TerminaNoMeio
+  [27,1,1,"e a ","virtude"," de um cavalo está em correr bem, a de um cão em farejar",1],
+  [71,2,1,"pois nem a ","virtude"," nem o vício estão nas coisas que nos acontecem",1],
+  [112,3,1,"as abelhas cumprindo a sua parte? A ","virtude"," não pede plateia: basta-lhe o próprio ato.",0],
+  [112,4,1,"a sinceridade, a gravidade, o amor ao trabalho, a ","virtude"," sem alarde.",0],
+  [139,5,1,"o próprio da ","virtude"," é agir segundo a natureza, sem esperar",1],
+  [160,6,1,"e a ","virtude"," que convém ao homem é a justiça, mais do que a",1],
+  [224,7,0,"Não há ","virtude"," que se oponha à justiça; há, porém, a que se opõe ao",1],
+];
+const CORA=[
+  [14,1,1,"guarda o teu ","coração"," limpo de toda inveja",1],
+  [22,2,1,"pedir ","coragem"," aos deuses é pedir o que já",1],
+  [31,3,1,"com o ","coração"," tranquilo, sem pressa nem",1],
+  [58,4,1,"o ","coração"," que se perturba com a opinião",1],
+  [58,5,1,"e chama de ","coragem"," o que é só teimosia",1],
+  [77,6,1,"não te faças ","corar"," pelo que dizem os outros",1],
+  [90,7,1,"um ","coração"," firme diante da dor",1],
+];
+const QUE=[
+  [1,1,0,"Do meu avô, aprendi o ","que"," é ser bom e manso",1],
+  [1,2,1,"e o pouco ","que"," se deve dar à ira",1],
+  [1,3,1,"aprendi ainda ","que"," a fama de quem me gerou",1],
+  [2,4,1,"de minha mãe, ","que"," se deve ser piedoso",1],
+  [2,5,1,"e a simplicidade, longe do ","que"," fazem os ricos",1],
+  [3,6,1,"do preceptor, ","que"," não tomasse partido nas corridas",1],
+  [3,7,1,"a suportar o trabalho e ","que"," precisasse de pouco",1],
+  [4,8,1,"de Diogneto, ","que"," não me ocupasse de coisas vãs",1],
+];
+const QUE_FIM=[
+  [16,195,1,"e o ","que"," vem de fora não te alcança",1],
+  [16,196,1,"lembra-te de ","que"," tudo passa depressa",1],
+  [17,197,1,"aquilo ","que"," é próprio de cada um",1],
+  [17,198,1,"o mesmo ","que"," te ofende hoje",1],
+  [17,199,1,"tudo ","que"," acontece, acontece com justiça",1],
+  [17,200,1,"pensa no ","que"," fazes agora",1],
+];
+const PAG_VIRTUDE=[27,71,112,139,160,224], PAG_CORA=[14,22,31,58,77,90,103,118,131,140,152,167,181,190,214,239,266,289,301];
+
+/* ================= páginas (paráfrase própria) ================= */
+const TXT={
+17:{ch:"Meditações · Livro II",np:17,ps:[
+ "14. Ainda que vivesses três mil anos, ou trinta mil, lembra-te de que ninguém perde outra vida senão esta que vive agora. O mais longo e o mais breve dão no mesmo.",
+ "15. Aquilo que é próprio de cada um não lhe pode ser tirado. O mesmo que te ofende hoje será esquecido amanhã; tudo que acontece, acontece com justiça. Pensa no que fazes agora."]},
+47:{ch:"Capítulo 3 — Medidas de dispersão",np:47,ps:[
+ "3.1 Amplitude. É a diferença entre o maior e o menor valor observado. Embora simples, é sensível a valores extremos e não usa a informação dos demais dados.",
+ "3.2 Variância. Média dos quadrados dos desvios em relação à média aritmética. Para a amostra, divide-se por n − 1.",
+ "3.3 Desvio-padrão. Raiz quadrada da variância; volta à unidade original dos dados."]},
+112:{ch:"Meditações · Livro V",np:112,ps:[
+ "1. Ao amanhecer, quando custar levantar-te, tem à mão este pensamento: <span class='dest'>levanto-me para fazer o trabalho de um ser humano.</span> Por que me queixar, se vou fazer aquilo para que nasci e para que fui trazido ao mundo? Ou fui feito para ficar deitado entre as cobertas, aquecido?",
+ "— Mas isto é mais agradável. — Nasceste então para o agradável, e não para a ação? Não vês as plantas, os pássaros, as formigas e as abelhas cumprindo cada uma a sua parte na ordem do mundo? A virtude não pede plateia: basta-lhe o próprio ato.",
+ "2. Como é fácil afastar e apagar toda impressão incômoda ou estranha e logo ficar em plena calma.",
+ "3. Julga-te digno de toda palavra e ação conforme à natureza; não te desvie a censura nem o falatório de alguns. Se algo é bom de fazer ou dizer, não te julgues indigno dele. Os outros têm o seu próprio guia e seguem o seu próprio impulso; não te distraias com eles, mas segue reto o teu caminho.",
+ "4. Não admiram a tua agudeza? Que seja. Mas há muitas outras coisas das quais não podes dizer que não nasceste para elas. Mostra então aquelas que dependem inteiramente de ti: a sinceridade, a gravidade, o amor ao trabalho, a virtude sem alarde."]},
+139:{ch:"Meditações · Livro VI",np:139,ps:[
+ "17. Para cima, para baixo, em roda: assim se movem os elementos. O movimento da alma não é nenhum desses; ela anda por um caminho difícil de ver e chega bem.",
+ "18. Que coisa estranha: os homens não querem elogiar os que vivem no seu tempo, com quem convivem, e dão grande valor a ser elogiados pelos que virão depois, que nunca viram nem verão.",
+ "<span class='quebra'>19. Se algo te parece difícil, não penses que é impossível ao homem; e se é possível e próprio do homem, pensa que também te é alcançável, por mais longe que pareça. O próprio da vir-</span>tude é agir segundo a natureza, sem esperar recompensa nem testemunha.",
+ "20. Nos exercícios do ginásio, alguém nos arranha com as unhas ou nos dá uma cabeçada, e não reclamamos nem desconfiamos dele depois. Façamos o mesmo no resto da vida."]},
+58:{ch:"Meditações · Livro III",np:58,ps:[
+ "5. Não faças nada de má vontade, nem contra o bem comum, nem sem exame, nem arrastado por paixões. Não enfeites o pensamento com palavras; não fales demais nem te ocupes de muitas coisas.",
+ "6. Se encontras na vida algo melhor que a justiça, a verdade e a temperança, volta-te para ele com todo o coração. Mas se nada vale mais que isso, não dês lugar a outra coisa: o coração que se perturba com a opinião alheia perde o rumo.",
+ "7. Não tenhas por útil o que um dia te obrigará a quebrar a palavra, a perder o pudor, a odiar alguém. E chama de coragem o que é firmeza, não o que é só teimosia."]},
+1:{ch:"Meditações · Livro I",np:1,ps:[
+ "1. Do meu avô, aprendi o que é ser bom e manso, e o pouco que se deve dar à ira. Da memória que ficou de meu pai, aprendi que a fama de quem me gerou pede modéstia e firmeza.",
+ "2. De minha mãe, que se deve ser piedoso e generoso, e não só evitar o mal, mas também o pensamento dele; e a simplicidade no viver, longe do que fazem os ricos.",
+ "3. Do bisavô, que não frequentasse as escolas públicas e tivesse bons mestres em casa, e que soubesse que nisso se deve gastar sem pena."]},
+};
+function folha(x,y,h,pg,opt={}){
+  const k=Math.min(h/680,1.25), w=520*k, t=TXT[pg]||{...TXT[1],np:pg};
+  let n=0;
+  const re=opt.re?new RegExp(opt.re,"gi"):null;
+  const marca=s=>re?s.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,w=>{n++;return `<mark class="${n===opt.cur?"cur":""}">${w}</mark>`})):s;
+  const ps=t.ps.map(p=>p.includes("class='quebra'")?`<p style="margin:0;text-align:justify;text-align-last:justify">${p.split("</span>")[0].replace("<span class='quebra'>","")}</p><p>${p.split("</span>")[1]}</p>`:`<p>${marca(p)}</p>`).join("");
+  const pino=pg===112?`<div class="pino" style="left:${x-w/2-34}px;top:${y+102*k}px">${ic("nota")}</div>`:"";
+  return {html:`${pino}<div class="folha" style="left:${x-w/2}px;top:${y}px;transform:scale(${k})"><div class="in"><div class="ch">${t.ch}</div>${ps}<div class="np">${t.np}</div></div></div>`,w,h:680*k,k,left:x-w/2};
+}
+
+/* ================= peças ================= */
+const tb=()=>`<div class="tb"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></span></div>`;
+const larguraCampo=()=>W>=1200?280:240;
+function campo(b){
+  const bw=larguraCampo();
+  if(!b||b.tipo==="idle") return `<div class="lbusca" style="width:${bw}px">${ic("busca")}<span class="q ph">${T.placeholder}</span>${W>=1200?'<span class="atalho">Ctrl+F</span>':""}</div>`;
+  if(b.tipo==="off") return `<div class="lbusca off${b.anel?" foco":""}" style="width:${bw}px" aria-disabled="true">${ic("sembusca")}<span class="q">${b.texto}</span></div>`;
+  const cur=b.foco?'<span class="cursor"></span>':"";
+  const q=b.termo?`<span class="q">${b.termo}${cur}</span>`:`<span class="q ph">${cur}${T.placeholder}</span>`;
+  const n=b.cont!=null?`<span class="n${b.contCls?" "+b.contCls:""}">${b.cont}</span>`:"";
+  const setas=(b.semSetas||!b.setas)?'<span style="width:8px"></span>':`<button class="btn ico peq${b.setas?"":" off"}" aria-label="Anterior (Shift+Enter)">${ic("cima")}</button><button class="btn ico peq${b.setas?"":" off"}" aria-label="Próxima (Enter)">${ic("baixo")}</button>`;
+  return `<div class="lbusca${b.foco?" focado":""}" style="width:${bw}px">${ic("busca","style='color:var(--tinta3)'")}${q}${n}${setas}</div>`;
+}
+function barra(o){
+  if(o.erro) return `<div class="lbar"><button class="btn fant" style="padding:0 8px">${ic("volta")}Biblioteca</button></div>`;
+  const zoom=W>=1100?`<div class="zoom"><button class="btn ico">${ic("menos")}</button><button class="btn fant pct">100%</button><button class="btn ico">${ic("mais2")}</button></div>`:"";
+  return `<div class="lbar"><button class="btn fant" style="padding:0 8px">${ic("volta")}Biblioteca</button><div class="sep"></div><div class="ltit">${o.titulo||"Meditações"}<small>${o.autor||"Marco Aurélio"}</small></div>
+    <div class="esp"></div><div class="pagina"><span class="in">${o.pg||112}</span>de ${o.total||340}</div>${zoom}<div class="esp"></div>
+    ${campo(o.busca)}<button class="btn ico">${ic("marc")}</button><button class="btn ico" style="${o.painelAberto?"color:var(--ouro)":""}" aria-pressed="${!!o.painelAberto}" aria-label="Painel (F9)">${ic("painel")}</button></div>`;
+}
+const contador=(n,N)=>n?`${n} de ${fmt(N)}${W>=1200&&N<1000?T.neste:""}`:`${fmt(N)}${W>=1200&&N<1000?T.neste:""}`;
+function trecho(r,{atual,foco,sub}={}){
+  const [p,ord,ini,a,t,d,fim]=r;
+  const tr=`<span class="tr">${ini?"…":""}${a}<b>${t}</b>${d}${fim?"…":""}</span>`;
+  return `<div class="res${atual?" cur":""}${foco?" foco":""}" aria-label="Página ${p}, ocorrência ${ord}"><span class="pp">P. ${p}</span>${sub?`<span>${tr}<span class="sub">${sub}</span></span>`:tr}</div>`;
+}
+function marcasENotas(){
+  return `<div class="filtros"><span class="on">Tudo</span><span>Marcadores 1</span><span>Destaques 3</span><span>Notas 2</span></div>
+   <div class="grp"><span class="rot" style="letter-spacing:.14em">P. 97</span><div class="it">${ic("marc")}Marcador</div></div>
+   <div class="grp"><div class="gp"><span class="rot" style="letter-spacing:.14em">P. 112</span><span class="rot" style="color:var(--ouro);letter-spacing:.14em">Esta página</span></div>
+   <div class="cit">levanto-me para fazer o trabalho de um ser humano.</div><div class="nota">Reler antes do treino de segunda.</div></div>
+   <div class="grp"><span class="rot" style="letter-spacing:.14em">P. 198</span><div class="cit">o que não é útil à colmeia não é útil à abelha.</div></div>`;
+}
+function painel(o,gaveta,top){
+  let corpo;
+  if(o.res){
+    const r=o.res;
+    corpo=`<div class="abas"><span class="on">Resultados <span class="num">${r.n}</span></span><span>Marcas e notas</span></div>`+(r.html||"");
+  } else if(o.scan) corpo=`<div class="filtros"><span class="on">Tudo</span><span>Marcadores 1</span><span>Notas</span></div><div class="grp"><span class="rot" style="letter-spacing:.14em">P. 29</span><div class="it">${ic("marc")}Marcador</div></div>`;
+  else corpo=marcasENotas();
+  return `<div class="painel${gaveta?" gaveta":""}" style="top:${top}px"><div class="ph"><span class="rot">Nesta leitura</span>${gaveta?`<button class="btn ico peq" aria-label="Fechar o painel (F9 ou Esc)">${ic("x")}</button>`:""}</div>${corpo}</div>`;
+}
+function leitor(o){
+  const top=TB+BAR, estreito=W<GAVETA_ATE;
+  const painelAberto=o.painel!=="fechado" && (!estreito || o.gaveta);
+  const colW=W-(painelAberto?PAINEL:0);
+  const avH=o.faixa?AV:0, regH=o.erro?0:REG;
+  const areaH=H-top-regH-avH;
+  let h=tb()+barra({...o,painelAberto});
+  let area=`<div class="corpo" style="top:${top}px;width:${colW}px;height:${areaH}px">`;
+  let f=null;
+  if(o.erro){ area+=`<div class="erro-area" style="left:0;top:0;width:${colW}px;height:${areaH}px">${o.erro}</div>`; }
+  else { f=folha(colW/2,16,areaH-32,o.pg||112,o.hits||{}); area+=f.html; if(o.alvo) area+=o.alvo(f); }
+  area+=`</div>`; h+=area;
+  if(o.faixa) h+=`<div class="aviso" style="top:${top+areaH}px;width:${colW}px"><i class="${o.faixa.neutro?"neutro":""}"></i><div class="t" role="status">${o.faixa.html}</div><button class="btn ico peq" style="color:var(--tinta3)" aria-label="Dispensar o aviso">${ic("x")}</button></div>`;
+  if(!o.erro){
+    const pg=o.pg||112, tot=o.total||340, pos=(pg-1)/(tot-1)*100;
+    const tk=(o.ticks||[]).map(p=>`<div class="ht" style="left:${(p-1)/(tot-1)*100}%"></div>`).join("");
+    h+=`<div class="regua" style="top:${H-REG}px;width:${colW}px"><div class="tr"><div class="lido" style="width:${pos}%"></div>${tk}
+      ${o.scan?`<div class="mk" style="left:${28/(tot-1)*100}%"></div>`:`<div class="mk" style="left:${96/(tot-1)*100}%"></div><div class="lo" style="left:${102/(tot-1)*100}%"></div><div class="lo" style="left:${197/(tot-1)*100}%"></div>`}
+      <div class="pos" style="left:${pos}%"></div></div></div>`;
+  }
+  if(painelAberto && !o.erro) h+=painel(o,estreito,top);
+  if(o.dica){ const right=16+32+12+32+12; h+=`<div class="dica" role="tooltip" style="right:${right}px;top:${top-4}px">${o.dica}</div>`; }
+  if(o.lupa) h+=o.lupa({colW,top,areaH,f});
+  return `<div class="app" style="width:${W}px;height:${H}px">${h}</div>`;
+}
+const lupa=(html,css)=>`<div class="lupa" style="${css}">${html}</div>`;
+
+/* ================= estados ================= */
+const listaVirtude=(atual,foco)=>VIRTUDE.map(r=>trecho(r,{atual:r[1]===atual,foco:r[1]===foco})).join("");
+const RES_VIRTUDE=(atual=3,foco)=>({n:"7",html:listaVirtude(atual,foco)});
+const B_ATIVO=(n=3,extra={})=>({tipo:"ativo",termo:"virtude",cont:contador(n,7),setas:true,...extra});
+
+function wireframe(){
+  const half=Math.floor(W/2);
+  const col=(x,titulo,cap,aberta)=>{
+    const cw=half, bar=`<div class="b" style="left:0;right:0;top:40px;height:30px"></div><div class="c" style="right:56px;top:46px;width:${cw*0.3}px;height:18px"></div>`;
+    const pagW=aberta?cw-150:cw, ph=Math.min(H-170,(pagW-40)*680/520), pw=ph*520/680;
+    const pag=`<div class="p" style="left:${pagW/2-pw/2}px;top:84px;width:${pw}px;height:${ph}px"></div>`;
+    const gav=aberta?`<div class="b" style="right:0;top:70px;width:150px;bottom:40px;background:#3a3a3a"></div>`+[0,1,2,3,4].map(i=>`<div class="c" style="right:12px;top:${100+i*34}px;width:126px;height:22px"></div>`).join(""):"";
+    return `<div class="col" style="left:${x}px;width:${cw}px"><div class="tit">${titulo}</div>${bar}${pag}${gav}<div class="cap">${cap}</div></div>`;
+  };
+  return `<div class="wf" style="width:${W}px;height:${H}px">${col(0,"A (recomendada) · abaixo de 1180: a gaveta não abre sozinha","Contagem e setas na barra; a página fica onde estava. O botão do painel abre a gaveta já na aba Resultados.",false)}${col(half,"B · a gaveta abre sozinha no 1º resultado","A lista aparece sem pedir, mas a página encolhe e refaz o layout (80 a 130 ms) a cada busca nova.",true)}</div>`;
+}
+
+const ESTADOS={
+ "vazio-foco":{g:"Campo",d:"Ctrl+F: campo vazio com foco (borda ouro = foco de campo). Nada muda na página nem no painel",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,semSetas:1},painel:"aberto"})},
+ "digitando":{g:"Digitando",d:"Digitou “cora” e parou 250 ms (Q-03 opção A, escolhida pelo gestor). Prefixo no último termo: acha coração, coragem, corar. A lista e a contagem já aparecem; a página NÃO salta até o Enter",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,termo:"cora",cont:contador(0,23),setas:true},res:{n:"23",html:`<div class="meta">23 ocorrências em 19 páginas. Enter leva à primeira a partir desta página.</div>`+CORA.map(r=>trecho(r)).join("")},ticks:PAG_CORA})},
+ "buscando":{g:"Buscando",d:"Só quando a busca passa de 300 ms (nas medidas, nunca: p95 105–111 ms no pior caso). A lista anterior fica parada, sem esmaecer; “Buscando…” no lugar da contagem, sem girar",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,termo:"virtude justiça",cont:T.buscando,contCls:"t3",setas:false},res:RES_VIRTUDE(3),hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE})},
+ "resultados":{g:"Resultados",d:"3 de 7 neste livro (a 1ª ocorrência a partir da página atual). Atual com véu, as outras contornadas; tiques na régua; trecho com reticências; p. 112 com 2 linhas",
+   f:()=>leitor({busca:B_ATIVO(3,{foco:1}),res:RES_VIRTUDE(3),hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE})},
+ "resultados-proxima":{g:"Resultados",d:"Enter: 4 de 7, a 2ª ocorrência da mesma p. 112. A página não rola; só o véu troca de lugar",
+   f:()=>leitor({busca:B_ATIVO(4,{foco:1}),res:RES_VIRTUDE(4),hits:{re:"virtude",cur:2},ticks:PAG_VIRTUDE})},
+ "resultados-lista-foco":{g:"Resultados",d:"Teclado na lista (F6 ou Tab): setas andam, Enter leva à ocorrência e ela vira a atual; o foco fica na lista",
+   f:()=>leitor({busca:B_ATIVO(3),res:RES_VIRTUDE(3,6),hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE})},
+ "resultados-painel-fechado":{g:"Resultados",d:"F9 (G3 aprovado): página na largura toda; a busca continua pela barra (Enter, Shift+Enter, setas)",
+   f:()=>leitor({busca:B_ATIVO(4),painel:"fechado",hits:{re:"virtude",cur:2},ticks:PAG_VIRTUDE})},
+ "resultados-gaveta":{g:"Resultados",d:"Abaixo de 1180 px, com a gaveta aberta pelo botão do painel (abre direto em Resultados) e empurrando a página (DEC-026)",
+   f:()=>W>=GAVETA_ATE?leitor({busca:B_ATIVO(3),res:RES_VIRTUDE(3),hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE,lupa:()=>lupa("Este estado vale abaixo de 1180 px (ver o print 1024×700). Em 1280 o painel é coluna fixa, como em “resultados”.","left:24px;top:110px;width:360px")})
+     :leitor({busca:B_ATIVO(3),res:RES_VIRTUDE(3),gaveta:1,hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE})},
+ "sem-resultado":{g:"Sem resultado",d:"Nenhuma ocorrência, um termo (texto da opção A). Sem contornos, sem tiques; setas desabilitadas (tinta3)",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,termo:"virtudes",cont:T.nenhuma,contCls:"t3",setas:false},res:{n:"0",html:`<div class="vaz1">${T.semResultado("virtudes")}</div><div class="vaz2">${T.dicaUmTermoA}</div>`}})},
+ "sem-resultado-varias":{g:"Sem resultado",d:"Nenhuma ocorrência com várias palavras (todas na mesma página: E do FTS5 por página)",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,termo:"virtude cavalo justiça",cont:T.nenhuma,contCls:"t3",setas:false},res:{n:"0",html:`<div class="vaz1">${T.semResultado("virtude cavalo justiça")}</div><div class="vaz2">${T.dicaVarios}</div>`}})},
+ "consulta-vazia":{g:"Consulta sem palavras",d:"Digitou só sinais (“?!”): nada é buscado e o banco não é consultado. Contagem vazia, setas desabilitadas, uma linha no painel",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,termo:"?!",cont:"",setas:false},res:{n:"0",html:`<div class="vaz2" style="margin-top:20px;color:var(--tinta2);font-size:13px">${T.consultaVazia}</div>`}})},
+ "consulta-truncada":{g:"Consulta longa",d:"Colou um trecho: a busca usou só as 12 primeiras palavras (ou 200 letras). Na página, palavras de 1–2 letras não são contornadas quando há palavra maior na busca",
+   f:()=>leitor({busca:{tipo:"ativo",foco:1,termo:"Se encontras na vida algo melhor que a justiça, a verdade e a temperança, volta-te para ele",cont:contador(1,1),setas:true},res:{n:"1",html:`<div class="meta">${T.consultaTruncada}</div><div class="res cur"><span class="pp">P. 58</span><span class="tr">6. <b>Se</b> <b>encontras</b> <b>na</b> <b>vida</b> <b>algo</b> <b>melhor</b> <b>que</b> <b>a</b> <b>justiça</b>, <b>a</b> <b>verdade</b> <b>e</b>…</span></div>`},pg:58,hits:{re:"\\b(encontras|vida|algo|melhor|que|justiça|verdade)\\b",cur:1},ticks:[58]})},
+ "lista-truncada":{g:"Palavra muito frequente",d:"“que”: 14.922 ocorrências em 338 páginas, lista cortada em 200 (limite que a UI passa ao contrato). Contagem alta na barra sem “neste livro” (não cabe); régua cheia de tiques",
+   f:()=>leitor({pg:1,busca:{tipo:"ativo",foco:1,termo:"que",cont:contador(1,14922),setas:true},res:{n:fmt(14922),html:`<div class="meta">${T.truncadoTopo(14922,338,200)}</div>`+QUE.map(r=>trecho(r,{atual:r[1]===1})).join("")},hits:{re:"\\bque\\b",cur:1},ticks:Array.from({length:338},(_, i)=>i+1)})},
+ "lista-truncada-fim":{g:"Palavra muito frequente",d:"No fim da lista (200 de 14.922): o que fazer para chegar às outras. Enter aqui volta à 1ª da lista",
+   f:()=>leitor({pg:17,busca:{tipo:"ativo",termo:"que",cont:contador(200,14922),setas:true},res:{n:fmt(14922),html:QUE_FIM.map(r=>trecho(r,{atual:r[1]===200})).join("")+`<div class="vaz1" style="font-size:12px;color:var(--tinta2)">${T.truncadoFim(200,17)}</div><div class="vaz2">${T.truncadoComo}</div>`},hits:{re:"\\bque\\b",cur:7},ticks:Array.from({length:338},(_, i)=>i+1)})},
+ "parcial":{g:"Livro com páginas sem texto",d:"Texto parcial (SituacaoTexto.Parcial): a busca funciona; uma linha no fim da lista diz quantas páginas ela não vê. Pede dado fora do contrato (risco R-B3)",
+   f:()=>leitor({busca:B_ATIVO(3),res:{n:"7",html:listaVirtude(3)+`<div class="vaz2" style="margin-top:12px">${T.parcial(18,340)}</div>`},hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE})},
+ "marcacao-nao-achada":{g:"Painel é a autoridade (R-11)",d:"5 de 7 na p. 139: o índice conta, mas o viewer não achou a palavra na página (hifenizada). O item atual diz isso; a contagem não muda",
+   f:()=>leitor({pg:139,busca:B_ATIVO(5),res:{n:"7",html:VIRTUDE.map(r=>trecho(r,{atual:r[1]===5,sub:r[1]===5?T.naoContornada:null})).join("")},hits:{},ticks:PAG_VIRTUDE})},
+ "marcacao-nao-achada-fechado":{g:"Painel é a autoridade (R-11)",d:"O mesmo com o painel fechado: faixa neutra de 32 (filete tinta3, não é erro) acima da régua; some ao ir para outra ocorrência",
+   f:()=>leitor({pg:139,painel:"fechado",busca:B_ATIVO(5),faixa:{neutro:1,html:T.naoContornadaFaixa(5,139)},hits:{},ticks:PAG_VIRTUDE})},
+ "sem-busca-preparando":{g:"A-07 · livro sem busca",d:"NaoIndexado: campo desabilitado com o motivo; Ctrl+F leva o foco a ele e a dica explica (Popup WPF, pode cobrir a página)",
+   f:()=>leitor({busca:{tipo:"off",texto:T.campoNaoIndexado,anel:1},dica:`<p><b>A busca deste livro ainda não foi preparada.</b></p><p>Dá para ler, marcar, destacar e anotar.</p>${E55?`<p class="anot">Só com o E5-5: A leitura do texto acontece sozinha, em segundo plano; a busca aparece aqui quando ela terminar.</p>`:""}`})},
+ "sem-busca-falhou":{g:"A-07 · livro sem busca",d:"ExtracaoFalhou (exemplo: PdfDanificado). Causa por classe (4.5) sem jargão. Sem botão: a nova tentativa manual não existe",
+   f:()=>leitor({busca:{tipo:"off",texto:T.campoFalhou,anel:1},dica:`<p><b>Não deu para preparar a busca deste livro.</b> ${CAUSA.PdfDanificado}</p><p>Dá para ler, marcar e anotar.</p><p>Se tiver outra cópia do PDF, importe-a: ela entra como um livro novo.</p>${E55?`<p class="anot">Só com o E5-5: O ALEXANDRIA tenta de novo uma vez, na próxima vez que abrir.</p>`:""}`})},
+ "sem-busca-falhou-futuro":{g:"A-07 · livro sem busca",d:"FUTURO, não funcional: onde entraria “Tentar de novo” se o E5-5 trouxer a nova leitura manual. Só para referência; não implementar no E5-4",
+   f:()=>leitor({busca:{tipo:"off",texto:T.campoFalhou,anel:1},dica:`<p><b>Não deu para preparar a busca deste livro.</b> ${CAUSA.ExtratorCaiu}</p><p>Dá para ler, marcar e anotar.</p><p><span class="btn peq futuro">Tentar de novo · FUTURO (E5-5)</span></p>`,
+     lupa:()=>lupa("<h5>Futuro · não implementar no E5-4</h5>A ação só entra quando o E5-5 tiver a nova leitura manual. Até lá, a dica não tem botão (estado “sem-busca-falhou”). A dica com botão vira um Popup focável (Tab entra nela).","left:24px;top:110px;width:340px")})},
+ "sem-busca-digitalizado":{g:"A-07 · livro sem busca",d:"SemCamadaDeTexto (G3 aprovado): “Sem busca: PDF digitalizado”; Ctrl+F leva a ele e a dica explica",
+   f:()=>leitor({titulo:"Estatística — apostila",autor:"",pg:47,total:96,scan:1,busca:{tipo:"off",texto:T.campoScan,anel:1},dica:`<p><b>PDF digitalizado: as páginas são imagens, não há texto para buscar.</b></p><p>Dá para ler, marcar e anotar a página.</p>`})},
+ "banco-indisponivel":{g:"Erros",d:"BancoIndisponivel: o painel diz o que houve e oferece Tentar de novo. Nada de terracota na barra; contagem vazia",
+   f:()=>leitor({busca:{tipo:"ativo",termo:"virtude",cont:"Falhou",contCls:"erro",setas:false},res:{n:"",html:`<div class="vaz1">${T.bancoTit}</div><div class="vaz2">${T.bancoTxt}</div><div style="margin-top:16px"><button class="btn sec peq foco">Tentar de novo</button></div>`}})},
+ "banco-indisponivel-fechado":{g:"Erros",d:"O mesmo com o painel fechado: faixa terracota acima da régua (padrão aprovado de aviso do Leitor). Enter no campo tenta de novo",
+   f:()=>leitor({painel:"fechado",busca:{tipo:"ativo",foco:1,termo:"virtude",cont:"Falhou",contCls:"erro",setas:false},faixa:{html:T.bancoFaixa}})},
+ "livro-nao-encontrado":{g:"Erros",d:"LivroNaoEncontrado: o livro saiu do banco com o Leitor aberto. Vai para o erro aprovado livro_nao_encontrado (LEITOR-ERROS)",
+   f:()=>leitor({erro:`<div class="erro" role="alert"><h1>Este livro não está mais na biblioteca</h1><div class="acoes"><button class="btn sec foco">Voltar à biblioteca</button></div></div>`,busca:{tipo:"idle"}})},
+ "a11y":{g:"Acessibilidade",d:"O que o leitor de tela anuncia (lupa de especificação sobre o estado “resultados”)",
+   f:()=>leitor({busca:B_ATIVO(3),res:RES_VIRTUDE(3),hits:{re:"virtude",cur:1},ticks:PAG_VIRTUDE,lupa:()=>lupa(`<h5>Leitor de tela (Polite, sem repetir)</h5><ol>
+     <li>Campo: “Buscar neste livro, caixa de edição” · Ajuda: “Enter: próxima. Shift+Enter: anterior. Esc: limpar”.</li>
+     <li>Ao parar de digitar (700 ms) e a busca terminar: “7 ocorrências em 6 páginas”. Nada por tecla.</li>
+     <li>Enter: “3 de 7, página 112”. O anúncio de troca de página do Leitor fica calado nessa hora.</li>
+     <li>Volta ao começo: “7 de 7… 1 de 7, página 27, voltou ao início do livro”.</li>
+     <li>Item da lista: “Página 112, ocorrência 3 de 7: A virtude não pede plateia…”.</li>
+     <li>Sem resultado: “Nenhuma ocorrência de virtudes neste livro”.</li>
+     <li>Campo desabilitado: “Buscar neste livro, indisponível” · Ajuda: o texto da dica.</li></ol>`,"left:24px;top:100px;width:420px")})},
+};
+
+const raiz=document.getElementById("raiz");
+if(!S){
+  document.body.classList.add("idxb");
+  let grupos={}; for(const [k,v] of Object.entries(ESTADOS)) (grupos[v.g]=grupos[v.g]||[]).push([k,v.d]);
+  raiz.innerHTML=`<div class="idx"><h1>Busca no Leitor</h1><p><span class="st">APROVADO pelo gestor (2026-12-12)</span> · E5-4 · Especificação: <code>BUSCA-NO-LEITOR.md</code>. Prints em <code>prints/&lt;estado&gt;-1280x800.png</code> e <code>-1024x700.png</code>. Números de ocorrências são dados de exemplo.</p>
+   ${Object.entries(grupos).map(([g,l])=>`<h2>${g}</h2><table>${l.map(([k,d])=>`<tr><td><a href="?s=${k}">${k}</a></td><td>${d}</td></tr>`).join("")}</table>`).join("")}</div>`;
+} else {
+  const e=ESTADOS[S];
+  raiz.innerHTML=(e?e.f():`Estado desconhecido: ${S}`)+(LIMPO?"":`<div class="nav"><a href="?">índice</a> · ${S} · ${W}×${H}</div>`);
+}
+</script>
+</body>
+</html>

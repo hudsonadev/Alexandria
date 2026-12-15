@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Comparação de rotas — Biblioteca Digital Pessoal (G3)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#ecebe7;color:#1f1f1f;font:14px/1.55 "Segoe UI",sans-serif}
+  main{max-width:1360px;margin:0 auto;padding:32px}
+  h1{font:600 22px "Segoe UI";margin:0 0 4px}
+  .sub{color:#555;margin:0 0 24px;max-width:900px}
+  .tabs{display:flex;gap:4px;margin:0 0 16px}
+  .tabs label{padding:6px 14px;border:1px solid #c8c6bf;background:#fff;cursor:pointer;font-size:13px}
+  input[name=v]{position:absolute;opacity:0}
+  #v1:checked~.tabs label[for=v1],#v2:checked~.tabs label[for=v2],#v3:checked~.tabs label[for=v3]{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+  #v1:focus-visible~.tabs label[for=v1],#v2:focus-visible~.tabs label[for=v2],#v3:focus-visible~.tabs label[for=v3]{outline:2px solid #1f3a6b;outline-offset:2px}
+  .lado{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .col h2{font:600 16px "Segoe UI";margin:0 0 2px}
+  .col .o{color:#555;font-size:13px;margin:0 0 10px}
+  .col img{width:100%;display:none;border:1px solid #c8c6bf;background:#fff}
+  #v1:checked~.lado img.estante,#v2:checked~.lado img.leitor,#v3:checked~.lado img.sistema{display:block}
+  .col a{font-size:13px;color:#1f3a6b}
+  table{width:100%;border-collapse:collapse;margin-top:32px;background:#fff}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #dddbd4;font-size:13px}
+  th{background:#f6f5f2;font-weight:600;width:16%}
+  td{width:42%}
+  .sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.15)}
+  h3{font:600 16px "Segoe UI";margin:32px 0 8px}
+  .rec{background:#fff;border-left:3px solid #1f1f1f;padding:16px 20px;max-width:980px}
+  .rec p{margin:0 0 8px}
+  ul{margin:4px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Rota A × Rota B — mesma tela-chave, mesmos dados</h1>
+<p class="sub">Tela-chave: Estante (lista de livros com capa, busca, ordenação e "Continuar") e Leitor como segunda visão (busca no livro, destaque com nota, trecho selecionado, painel "Nesta leitura"). Capas, títulos e texto da página são dados de exemplo idênticos nas duas rotas: só a identidade muda. Prints gerados em 1280×800 por Chromium headless a partir dos HTMLs de cada rota.</p>
+
+<input type="radio" name="v" id="v1" checked><input type="radio" name="v" id="v2"><input type="radio" name="v" id="v3">
+<div class="tabs"><label for="v1">Estante</label><label for="v2">Leitor</label><label for="v3">Sistema (paleta, tipos, componentes)</label></div>
+
+<div class="lado">
+  <div class="col">
+    <h2>Rota A · Alexandria à noite</h2>
+    <p class="o">Referência: <code>referencias/ref-a</code>. Escura. Uma luz só (ouro de lâmpada) sobre noite e pedra.</p>
+    <img class="estante" src="rota-a/print-estante.png" alt="Rota A, estante">
+    <img class="leitor" src="rota-a/print-leitor.png" alt="Rota A, leitor">
+    <img class="sistema" src="rota-a/print-sistema.png" alt="Rota A, sistema">
+    <p><a href="rota-a/index.html">Abrir HTML da rota A</a> · <a href="rota-a/receitas-rascunho.md">receitas (rascunho)</a></p>
+  </div>
+  <div class="col">
+    <h2>Rota B · Washi e sumi</h2>
+    <p class="o">Referência: <code>referencias/ref-b</code>. Clara. Papel e tinta; índigo é o sistema, vermelhão é o que você marcou.</p>
+    <img class="estante" src="rota-b/print-estante.png" alt="Rota B, estante">
+    <img class="leitor" src="rota-b/print-leitor.png" alt="Rota B, leitor">
+    <img class="sistema" src="rota-b/print-sistema.png" alt="Rota B, sistema">
+    <p><a href="rota-b/index.html">Abrir HTML da rota B</a> · <a href="rota-b/receitas-rascunho.md">receitas (rascunho)</a></p>
+  </div>
+</div>
+
+<table>
+  <tr><th></th><td><b>Rota A · Alexandria à noite</b></td><td><b>Rota B · Washi e sumi</b></td></tr>
+  <tr><th>Paleta</th>
+    <td><span class="sw" style="background:#0E1726"></span>noite <span class="sw" style="background:#16213A"></span>pedra <span class="sw" style="background:#EDE6D6"></span>mármore <span class="sw" style="background:#D9A441"></span>ouro <span class="sw" style="background:#D9785B"></span>terracota</td>
+    <td><span class="sw" style="background:#F4F0E6"></span>washi <span class="sw" style="background:#1E1C19"></span>sumi <span class="sw" style="background:#1F3A6B"></span>ai (índigo) <span class="sw" style="background:#B8322A"></span>shu (vermelhão)</td></tr>
+  <tr><th>Tipografia</th>
+    <td>Bahnschrift SemiCondensed (títulos, rótulos em caixa-alta espaçada) + Segoe UI (texto). Ambas do Windows.</td>
+    <td>Yu Gothic UI do Light ao Semibold, sem caixa-alta; hierarquia por tamanho e espaço. Selo 読 em Bold. Do Windows.</td></tr>
+  <tr><th>Forma e textura</th>
+    <td>Cantos 2 px, prateleira sob cada fileira, faixa "Continuar" com feixe de luz (único degradê). Denso: 7 capas por fileira.</td>
+    <td>Cantos 2–6 px, capas soltas no papel, muito espaço (ma), progresso em "areia rastelada". Mais aberto: 6 capas por fileira.</td></tr>
+  <tr><th>Destaque × busca no PDF</th>
+    <td>Destaque = véu ouro. Busca = contorno cor da noite.</td>
+    <td>Destaque = traço vermelhão sob o trecho (shubiki) + véu leve. Busca = contorno índigo.</td></tr>
+  <tr><th>Prós</th>
+    <td><ul><li>Menos brilho em leitura noturna; a página do PDF é a única área clara.</li><li>Ideia forte e simples: o ouro só aparece no que importa (ação, progresso, marca).</li><li>Mais livros por tela.</li></ul></td>
+    <td><ul><li>Papel claro combina com a página do PDF: sem salto de brilho entre moldura e livro.</li><li>Divisão de cor com significado: índigo = o app; vermelhão = você. Destaque e busca nunca se confundem.</li><li>Mais calma, menos cara de "tema".</li></ul></td></tr>
+  <tr><th>Contras</th>
+    <td><ul><li>Preto + dourado é um visual comum em templates "premium"; precisa de disciplina para não virar enfeite.</li><li>Só escuro: de dia, em sala clara, cansa mais que o claro.</li><li>Página branca sobre fundo escuro dá contraste forte nas bordas.</li></ul></td>
+    <td><ul><li>Só claro: à noite a moldura clara brilha.</li><li>Menos densidade (6 por fileira).</li><li>Latim da Yu Gothic é um pouco menos refinado que Segoe UI em tamanhos pequenos.</li></ul></td></tr>
+  <tr><th>Riscos</th>
+    <td><ul><li><b>WPF e Bahnschrift SemiCondensed:</b> Bahnschrift é fonte variável; confirmar no G4 se o WPF expõe a largura SemiCondensed. Plano B: Bahnschrift normal.</li><li>Acessibilidade: tudo AA (o texto mais fraco, tinta 3, tem 5,3:1 sobre a pedra).</li></ul></td>
+    <td><ul><li><b>Yu Gothic troca "\" por "¥".</b> Caminhos (D:\Backups) precisam de Segoe UI. Já aplicado no protótipo; regra obrigatória no WPF.</li><li>Vermelhão em "Remover…" é exceção à regra "shu = sua marca".</li><li>Acessibilidade: tudo AA (shu 5,2:1).</li></ul></td></tr>
+  <tr><th>Custo no WPF</th>
+    <td>Baixo. Degradê único = LinearGradientBrush. Ícones SVG → Path.</td>
+    <td>Baixo. Linhas da areia = DrawingBrush em ladrilho. Sublinhado do destaque = camada extra no PDF.js (mesmo custo do véu).</td></tr>
+  <tr><th>Fidelidade à referência</th>
+    <td>Alta com noite-na-grecia, biblioteca, planetário (azul-noite + luz dourada). Média com papiro e Zeus (só no tom do destaque e no "mármore" do texto). Farol, templo de Ártemis e memento mori entram só como tom (o último, na caixa-alta condensada).</td>
+    <td>Alta com leitura (読), shodo, mesa de escritório, ikigai, jardins de pedra, lanternas (vermelho como selo). Céu azul e a onda do ikigai viraram o índigo. Castelo e pergaminho com dragão dourado ficaram de fora: o dourado misturaria com a rota A.</td></tr>
+</table>
+
+<h3>Recomendação da Orochi</h3>
+<div class="rec">
+  <p><b>Rota B</b>, por um motivo de uso: num leitor de PDF, a moldura clara não briga com a página branca, e a regra "índigo = app, vermelhão = você" resolve a confusão entre destaque e busca, que a rota A só resolve tirando o ouro da busca.</p>
+  <p>A rota A é a melhor escolha se a leitura for principalmente <b>à noite</b>. Nesse caso, ela passa à frente.</p>
+  <p>Nenhuma das duas tem modo claro/escuro alternável. Isso não foi desenhado e não faz parte do MVP; se quiser, entra como pedido separado, sem misturar as rotas.</p>
+</div>
+</main>
+</body>
+</html>

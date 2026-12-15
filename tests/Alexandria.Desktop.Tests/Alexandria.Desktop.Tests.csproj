@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Alexandria.Desktop.Tests</AssemblyName>
+    <RootNamespace>Alexandria.Desktop.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <!-- So para o verificador independente da selecao (E4-1): geometria dos caracteres do PDF por um leitor que nao e o PDF.js. Ja listado em 7(d) item 6. -->
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Alexandria.Desktop\Alexandria.Desktop.csproj" />
+    <!-- So para a ORDEM de build: o teste de dois processos (E3-2) inicia Alexandria.Sonda.exe como processo separado. -->
+    <ProjectReference Include="..\Alexandria.Sonda\Alexandria.Sonda.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="System.IO" />
+    <Using Include="System.Threading" />
+  </ItemGroup>
+</Project>

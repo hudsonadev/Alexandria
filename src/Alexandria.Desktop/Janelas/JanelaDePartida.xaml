@@ -1,0 +1,70 @@
+<jan:JanelaAlexandria x:Class="Alexandria.Desktop.Janelas.JanelaDePartida"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:jan="clr-namespace:Alexandria.Desktop.Janelas"
+        xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles"
+        Title="ALEXANDRIA" Style="{DynamicResource EstiloDeJanelaPequena}"
+        SizeToContent="Height" WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
+        AutomationProperties.Name="{Binding Titulo}" AutomationProperties.HelpText="{Binding DescricaoAcessivel}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Janela.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Texto comum (tinta2, 13), frase que tranquiliza (marmore) e linha do log (tinta3, 12). Espaco de 12 entre paragrafos. -->
+            <DataTemplate DataType="{x:Type jan:ParagrafoDePartida}">
+                <TextBlock Text="{Binding Texto}" FontFamily="{StaticResource FonteTexto}" FontSize="13" LineHeight="19" TextWrapping="Wrap"
+                           Margin="0,0,0,12">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource Tinta2}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Papel}" Value="Firme">
+                                    <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Papel}" Value="Log">
+                                    <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+                                    <Setter Property="FontSize" Value="12"/>
+                                    <Setter Property="LineHeight" Value="16"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </DataTemplate>
+            <!-- Endereco: campo selecionavel (poco, linha, raio 2). Nada abre o navegador. -->
+            <DataTemplate DataType="{x:Type jan:EnderecoDePartida}">
+                <TextBox Text="{Binding Url, Mode=OneWay}" IsReadOnly="True" Style="{StaticResource CampoDeTexto}" Margin="0,0,0,12"
+                         AutomationProperties.Name="Endereço do site do WebView2"/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <StackPanel Margin="24,8,24,24" AutomationProperties.LiveSetting="Assertive">
+        <TextBlock Text="{Binding Titulo}" FontFamily="{StaticResource FonteDisplay}" FontSize="20" FontWeight="Normal"
+                   Foreground="{StaticResource Marmore}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <ItemsControl ItemsSource="{Binding Modelo.Blocos}" Focusable="False" IsTabStop="False"/>
+
+        <Grid Margin="0,12,0,0">
+            <Button x:Name="BotaoLogs" Style="{StaticResource BotaoFantasma}" HorizontalAlignment="Left" Content="Abrir pasta de logs"
+                    Command="{Binding AbrirPastaDeLogsCommand}"
+                    Visibility="{Binding PodeAbrirLogs, Converter={StaticResource BoolParaVisibilidade}}"/>
+            <Button x:Name="BotaoPastaDoAplicativo" Style="{StaticResource BotaoFantasma}" HorizontalAlignment="Left" Content="Abrir a pasta do ALEXANDRIA"
+                    Command="{Binding AbrirPastaDoAplicativoCommand}"
+                    Visibility="{Binding PodeAbrirPastaDoAplicativo, Converter={StaticResource BoolParaVisibilidade}}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BotaoSaida" Style="{StaticResource BotaoSecundario}" Content="{Binding Modelo.RotuloDaSaida}" IsCancel="True"
+                        Click="AoClicarEmSaida" ctl:FocoInicial.Ativo="{Binding Modelo.TemEndereco, Converter={StaticResource InverterBool}}"/>
+                <Button x:Name="BotaoCopiar" Style="{StaticResource BotaoPrimario}" Margin="8,0,0,0" Content="{Binding RotuloDoCopiar}" IsDefault="True"
+                        Command="{Binding CopiarEnderecoCommand}" AutomationProperties.LiveSetting="Polite"
+                        ctl:FocoInicial.Ativo="{Binding Modelo.TemEndereco}"
+                        Visibility="{Binding Modelo.TemEndereco, Converter={StaticResource BoolParaVisibilidade}}"/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</jan:JanelaAlexandria>

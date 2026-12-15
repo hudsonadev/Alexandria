@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ARCHITECTURE 4.3: um processo por livro; hospeda o PDFium fora do processo do app. So x64 (DEC-017: sem ARM64 no MVP). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>Alexandria.Extractor</AssemblyName>
+    <RootNamespace>Alexandria.Extractor</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Um unico wrapper por executavel (ARCHITECTURE 7a nota 2). Versoes exatas em Directory.Packages.props. -->
+    <PackageReference Include="PDFiumCore" />
+    <PackageReference Include="bblanchon.PDFium.Win32" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Alexandria.Application\Alexandria.Application.csproj" />
+    <ProjectReference Include="..\Alexandria.Domain\Alexandria.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Alexandria.Infrastructure.Tests" />
+  </ItemGroup>
+</Project>

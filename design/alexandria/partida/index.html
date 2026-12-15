@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA · partida, falhas e barra de título (aprovado)</title>
+<!--
+  APROVADO pelo gestor em 2026-12-08 (G5, extensão do G3). Rota A "Alexandria à noite", dose Média.
+  Fonte da verdade da identidade: design/identidade/receitas.md. Reaproveita ../alexandria.css e ../prototipo.html.
+  Parâmetros: ?s=<estado> (lista em ESTADOS). Sem ?s mostra o índice.
+  Textos e decisões: PARTIDA.md (mesma pasta).
+-->
+<link rel="stylesheet" href="../alexandria.css">
+<style>
+/* ---------- Barra de título (WindowChrome) ---------- */
+.tbar{height:32px;display:flex;align-items:stretch;background:var(--noite);user-select:none;flex:none}
+.tbar .arrasto{flex:1}
+.tbar .nome{display:flex;align-items:center;gap:8px;padding-left:12px;font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3)}
+.tbar .nome svg{width:16px;height:16px;stroke:var(--ouro);stroke-width:1.2;fill:none}
+.cap{width:46px;display:flex;align-items:center;justify-content:center;color:var(--tinta2);background:transparent}
+.cap svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1;shape-rendering:crispEdges}
+.cap.hover{background:var(--linha);color:var(--marmore)}
+.cap.press{background:var(--pedra);color:var(--marmore)}
+.cap.x.hover{background:var(--terracota);color:var(--ouro-tinta)}
+.cap.x.press{background:#BF6A50;color:var(--ouro-tinta)}
+.inativa .cap{color:var(--tinta3)}
+.inativa .tbar .nome svg{--farol-1:#9A9484;--farol-2:#9A9484;--farol-luz:#16213A}
+/* janela principal */
+.win{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--noite);border:1px solid var(--linha)}
+.win iframe{flex:1;border:0;width:100%;display:block}
+/* ---------- Janelas pequenas (partida) ---------- */
+.desk{position:absolute;inset:0;background:#1F2328;display:flex;align-items:center;justify-content:center}
+.desk .marca-desk{position:absolute;left:16px;bottom:12px;font:11px var(--f-texto);color:#6b7078}
+.jan{background:var(--pedra);border:1px solid var(--linha);box-shadow:0 16px 40px -12px rgba(0,0,0,.9);display:flex;flex-direction:column}
+.jan .tbar{background:var(--pedra)}
+.jan .cap{color:var(--tinta2)}
+.jan .corpo-j{padding:8px 24px 24px}
+.jan h4{margin:0 0 12px;font:400 20px/1.25 var(--f-display);color:var(--marmore)}
+.jan p{margin:0 0 12px;color:var(--tinta2);font-size:13px;line-height:1.5}
+.jan p.firme{color:var(--marmore)}
+.jan .log{font-size:12px;color:var(--tinta3);margin:16px 0 0}
+.jan .log .caminho{color:var(--tinta3)}
+.jan .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.jan .acoes .esq{margin-right:auto}
+.url{display:flex;align-items:center;height:32px;background:var(--poco);border:1px solid var(--linha);border-radius:2px;padding:0 10px;font:13px var(--f-texto);color:var(--marmore);margin:4px 0 8px;user-select:all;white-space:nowrap;overflow:hidden}
+.rotulo{font-size:12px;color:var(--tinta2);margin:16px 0 0}
+.dica-web{font-size:12px;color:var(--tinta3);margin:0}
+.btn.ok-feito{background:var(--ouro);color:var(--ouro-tinta)}
+/* diálogo dentro da janela principal (falha geral) */
+.sobre{position:absolute;inset:32px 0 0 0}
+.sobre .veu{position:absolute;inset:0}
+.dlg .log{font-size:12px;color:var(--tinta3);margin:4px 0 0}
+.dlg p.firme{color:var(--marmore)}
+/* ---------- Índice e ficha dos botões ---------- */
+.idx{padding:32px 40px;overflow:auto;height:100vh}
+.idx h1{font:400 32px var(--f-display);margin:0 0 4px}
+.idx .aviso-prop{display:inline-block;border:1px solid var(--terracota);color:var(--terracota);font:500 12px var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;margin-bottom:24px}
+.idx h2{font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);margin:24px 0 8px}
+.idx a{display:block;color:var(--marmore);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--linha);font-size:13px;max-width:640px}
+.idx a span{color:var(--tinta3);margin-left:8px}
+.idx a:hover{color:var(--ouro)}
+.ficha{padding:32px 40px;height:100vh;overflow:auto}
+.ficha h1{font:400 26px var(--f-display);margin:0 0 4px}
+.ficha .sub{color:var(--tinta2);font-size:13px;margin:0 0 24px}
+.lin{display:grid;grid-template-columns:220px 280px 1fr;align-items:center;gap:24px;padding:12px 0;border-bottom:1px solid var(--linha)}
+.lin .n{font-size:13px}
+.lin .m{font-size:12px;color:var(--tinta3);font-variant-numeric:tabular-nums}
+.lin .amostra{transform:scale(2);transform-origin:left center;width:140px}
+.lin .amostra .tbar{width:140px;border:1px dashed var(--linha)}
+.medidas{display:grid;grid-template-columns:repeat(4,auto);gap:8px 32px;justify-content:start;font-size:13px;color:var(--tinta2);margin-top:24px}
+.medidas b{color:var(--marmore);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body class="d2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-esfera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(-60 12 12)"/><path d="M12 1.5v21"/></symbol>
+    <!-- Marca do ALEXANDRIA (2026-12-14, substitui a esfera): o farol, uma luz so. Desenho da grade de pixels, sem placa; cores por variavel (inativa: --farol-1/2 tinta3, --farol-luz pedra). Fonte: icone/final/svg/alexandria-marca-*.svg -->
+    <symbol id="i-farol" viewBox="0 0 24 24"><rect x="5" y="20" width="14" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><path d="M7 20L8 14H16L17 20Z" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="7" y="12" width="10" height="2" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="9" y="9" width="6" height="3" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="9" y="5" width="6" height="4" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="10" y="6" width="4" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><path d="M9 5L12 2.5L15 5Z" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+    <symbol id="i-farol-16" viewBox="0 0 16 16"><rect x="3" y="13" width="10" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="5" y="9" width="6" height="4" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="4" y="8" width="8" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="6" y="6" width="4" height="2" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="6" y="3" width="4" height="3" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="7" y="4" width="2" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><rect x="7" y="2" width="2" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+    <!-- glifos de janela: 10 px, traço 1 (convenção do Windows; ver PARTIDA.md 5) -->
+    <symbol id="c-min" viewBox="0 0 10 10"><path d="M0 5.5h10"/></symbol>
+    <symbol id="c-max" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9"/></symbol>
+    <symbol id="c-rest" viewBox="0 0 10 10"><rect x=".5" y="2.5" width="7" height="7"/><path d="M2.5 2.5V.5h7v7h-2"/></symbol>
+    <symbol id="c-x" viewBox="0 0 10 10"><path d="M.5 .5l9 9M9.5 .5l-9 9"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6"/></symbol>
+  </defs>
+</svg>
+<div class="app" id="app"></div>
+<script>
+const P=new URLSearchParams(location.search);
+const S=P.get("s");
+const URL_WV2="https://developer.microsoft.com/microsoft-edge/webview2/";
+const LOG='Detalhes no log: <span class="caminho">%LOCALAPPDATA%\\ALEXANDRIA\\logs</span>';
+
+const cap=(id,cls="",rot="")=>`<div class="cap ${id==="x"?"x":""} ${cls}" role="button" aria-label="${rot}"><svg><use href="#c-${id}"/></svg></div>`;
+/* barra de título da janela principal: vazia à esquerda (a marca já está na barra do app logo abaixo) */
+function tbarPrincipal(o={}){
+  const h=o.hover||"",max=o.max;
+  return `<div class="tbar"><div class="arrasto" title="Arrastar · duplo clique maximiza"></div>
+    ${cap("min",h==="min"?"hover":h==="min-p"?"press":"","Minimizar")}
+    ${cap(max?"rest":"max",h==="max"?"hover":"",max?"Restaurar":"Maximizar")}
+    ${cap("x",h==="x"?"hover":h==="x-p"?"press":"","Fechar")}</div>`;
+}
+/* barra de título das janelas pequenas: nome do app (não há outra janela que o identifique) e só Fechar */
+const tbarPequena=(h="")=>`<div class="tbar"><div class="nome"><svg viewBox="0 0 16 16"><use href="#i-farol-16"/></svg>Alexandria</div><div class="arrasto"></div>${cap("x",h,"Fechar")}</div>`;
+
+function janelaPequena({w=480,titulo,corpo,acoes,hover=""}){
+  return `<div class="desk"><div class="jan" role="alertdialog" aria-labelledby="t" style="width:${w}px">${tbarPequena(hover)}
+    <div class="corpo-j"><h4 id="t">${titulo}</h4>${corpo}<div class="acoes">${acoes}</div></div></div></div>`;
+}
+const fecharSec=`<button class="btn sec foco">Fechar</button>`;
+const abrirLogs=`<button class="btn fant esq">Abrir pasta de logs</button>`;
+
+const ESTADOS={
+ /* 1 · WebView2 ausente */
+ "webview2":["Partida · WebView2 Runtime ausente",()=>janelaPequena({
+   titulo:"Falta o WebView2 Runtime",
+   corpo:`<p>O ALEXANDRIA usa o Microsoft Edge WebView2 Runtime para mostrar as páginas dos livros. Ele não está instalado neste computador.</p>
+     <p class="firme">Nada foi baixado nem alterado.</p>
+     <div class="rotulo">Instale pelo site da Microsoft (gratuito) e abra o ALEXANDRIA de novo:</div>
+     <div class="url" aria-label="Endereço do site do WebView2">${URL_WV2}</div>
+     <p class="dica-web">Na página, escolha “Evergreen Bootstrapper”.</p>`,
+   acoes:`<button class="btn sec">Fechar</button><button class="btn prim foco">Copiar endereço</button>`})],
+ "webview2-copiado":["Partida · WebView2 ausente, depois de copiar",()=>janelaPequena({
+   titulo:"Falta o WebView2 Runtime",
+   corpo:`<p>O ALEXANDRIA usa o Microsoft Edge WebView2 Runtime para mostrar as páginas dos livros. Ele não está instalado neste computador.</p>
+     <p class="firme">Nada foi baixado nem alterado.</p>
+     <div class="rotulo">Instale pelo site da Microsoft (gratuito) e abra o ALEXANDRIA de novo:</div>
+     <div class="url">${URL_WV2}</div>
+     <p class="dica-web">Na página, escolha “Evergreen Bootstrapper”.</p>`,
+   acoes:`<button class="btn sec">Fechar</button><button class="btn prim foco" aria-live="polite"><svg class="i"><use href="#i-ok"/></svg>Copiado</button>`})],
+ /* 2 · Banco */
+ "banco-alheio":["Banco · não reconhecido (outro programa ou danificado no cabeçalho)",()=>janelaPequena({
+   titulo:"A biblioteca não foi reconhecida",
+   corpo:`<p>O arquivo alexandria.db, na pasta de dados, foi criado por outro programa ou está danificado.</p>
+     <p class="firme">Nada foi alterado.</p>
+     <p>Para começar uma biblioteca vazia, tire esse arquivo da pasta e abra o ALEXANDRIA de novo. Se tiver um backup, restaure depois pelo menu de três pontos, no alto da biblioteca.</p>
+     <p class="log">${LOG}</p>`,
+   acoes:abrirLogs+fecharSec})],
+ "banco-novo":["Banco · de uma versão mais nova do app",()=>janelaPequena({
+   titulo:"A biblioteca é de uma versão mais nova",
+   corpo:`<p>Ela foi aberta por um ALEXANDRIA mais recente e mudou de formato. Esta versão (1.0.0) não consegue lê-la.</p>
+     <p class="firme">Nada foi alterado.</p>
+     <p>Instale a versão mais recente do ALEXANDRIA e abra de novo.</p>
+     <p class="log">${LOG}</p>`,
+   acoes:abrirLogs+fecharSec})],
+ "banco-danificado":["Banco · danificado (falhou na verificação)",()=>janelaPequena({
+   titulo:"A biblioteca está danificada",
+   corpo:`<p>O banco de dados, onde ficam marcadores, destaques e notas, está danificado e não pode ser lido. Seus PDFs ficam em outra pasta e não são afetados.</p>
+     <p class="firme">Nada foi alterado.</p>
+     <p>Para voltar a usar, tire o arquivo alexandria.db da pasta de dados e abra o ALEXANDRIA de novo. A biblioteca recomeça vazia; um backup (.alexandria-backup) traz tudo de volta pelo menu de três pontos, no alto da biblioteca.</p>
+     <p class="log">${LOG}</p>`,
+   acoes:abrirLogs+fecharSec})],
+ "banco-em-uso":["Banco · em uso por outro programa",()=>janelaPequena({
+   titulo:"A biblioteca está em uso por outro programa",
+   corpo:`<p>Outro programa está com o arquivo alexandria.db aberto. Em geral é um antivírus ou uma ferramenta de backup, e ele solta o arquivo sozinho.</p>
+     <p class="firme">Nada foi alterado.</p>
+     <p>Espere um minuto e abra o ALEXANDRIA de novo. Se continuar, reinicie o computador.</p>
+     <p class="log">${LOG}</p>`,
+   acoes:abrirLogs+fecharSec})],
+ "banco-atualizacao":["Banco · a atualização (migração) falhou",()=>janelaPequena({
+   titulo:"Não deu para atualizar a biblioteca",
+   corpo:`<p>Esta versão do ALEXANDRIA precisava ajustar o banco de dados, e o ajuste não terminou. A biblioteca voltou a ser como era antes.</p>
+     <p class="firme">Nada foi alterado.</p>
+     <p>Abra o ALEXANDRIA de novo. Se o erro voltar, os detalhes estão no log.</p>
+     <p class="log">${LOG}</p>`,
+   acoes:abrirLogs+fecharSec})],
+ "partida-copia-falhou":["Banco · a cópia de segurança antes de atualizar falhou (aprovado 2026-12-14, E7-5)",()=>janelaPequena({
+   titulo:"Não deu para proteger a biblioteca antes de atualizar",
+   corpo:`<p>Antes de ajustar o banco de dados, o ALEXANDRIA guarda uma cópia de segurança dele, e essa cópia não pôde ser feita. Em geral falta espaço livre no disco, ou a pasta de dados não aceita gravação.</p>
+     <p class="firme">Nada foi alterado.</p>
+     <p>Libere espaço no disco e abra o ALEXANDRIA de novo. Se o erro voltar, os detalhes estão no log.</p>
+     <p class="log">${LOG}</p>`,
+   acoes:abrirLogs+fecharSec})],
+ /* 3 · Segunda instância */
+ "segunda":["Segunda instância · a primeira não respondeu",()=>janelaPequena({w:400,
+   titulo:"O ALEXANDRIA já está aberto",
+   corpo:`<p>A janela aberta não respondeu. Espere alguns segundos e abra de novo. Se não adiantar, feche o ALEXANDRIA pelo Gerenciador de Tarefas. Uma nota que estava sendo digitada pode se perder.</p>`,
+   acoes:fecharSec})],
+ /* 4 · Falha geral */
+ "geral-continua":["Falha geral · o app continua (sobre a Estante)",()=>principal("../prototipo.html?s=estante",{},
+   `<div class="sobre"><div class="veu"><div class="dlg" role="alertdialog" aria-labelledby="g">
+     <h4 id="g">O ALEXANDRIA encontrou um erro</h4>
+     <p>O que você estava fazendo pode não ter terminado.</p>
+     <p class="firme">O que já estava salvo continua salvo.</p>
+     <p class="log">Se acontecer de novo, os detalhes estão no log.</p>
+     <div class="acoes"><button class="btn fant esq">Abrir pasta de logs</button><button class="btn sec foco">Continuar</button></div></div></div></div>`)],
+ "geral-fecha":["Falha geral · o app precisa fechar (sobre o Leitor)",()=>principal("../prototipo.html?s=leitor",{},
+   `<div class="sobre"><div class="veu"><div class="dlg" role="alertdialog" aria-labelledby="g">
+     <h4 id="g">O ALEXANDRIA precisa fechar</h4>
+     <p>Um erro inesperado impediu o app de continuar.</p>
+     <p class="firme">O que já estava salvo continua salvo: livros, marcadores, destaques e notas.</p>
+     <p>Uma nota que estava sendo digitada pode não ter sido salva.</p>
+     <p class="log">Abra o ALEXANDRIA de novo. Se o erro voltar, os detalhes estão no log.</p>
+     <div class="acoes"><button class="btn fant esq">Abrir pasta de logs</button><button class="btn sec foco">Fechar</button></div></div></div></div>`)],
+ /* 5 · Barra de título */
+ "janela-estante":["Barra de título · Estante, janela ativa",()=>principal("../prototipo.html?s=estante")],
+ "janela-estante-inativa":["Barra de título · Estante, janela inativa",()=>principal("../prototipo.html?s=estante",{inativa:true})],
+ "janela-leitor":["Barra de título · Leitor, Fechar com o mouse em cima",()=>principal("../prototipo.html?s=leitor",{hover:"x"})],
+ "janela-maximizada":["Barra de título · maximizada (Restaurar), Minimizar com o mouse em cima",()=>principal("../prototipo.html?s=estante",{max:true,hover:"min"})],
+ "botoes":["Barra de título · ficha dos botões e medidas",ficha],
+};
+
+function principal(src,o={},extra=""){
+  return `<div class="win ${o.inativa?"inativa":""}">${tbarPrincipal(o)}<iframe src="${src}" title="Conteúdo do app (protótipo do G3)"></iframe>${extra}</div>`;
+}
+function ficha(){
+  const lin=(n,amostra,m,cls="")=>`<div class="lin"><div class="n">${n}</div><div class="amostra ${cls}">${amostra}</div><div class="m">${m}</div></div>`;
+  const tb=(o,cls="")=>`<div class="${cls}">${tbarPrincipal(o)}</div>`;
+  return `<div class="ficha"><h1>Barra de título · botões</h1>
+  <p class="sub">Amostras em 2×. Botão 46 × 32, glifo 10 × 10 com traço 1. Medidas de contraste no PARTIDA.md (WCAG 1.4.11 pede 3:1 para ícones; todos passam de 4,5:1).</p>
+  ${lin("Ativa, em repouso",tb({}),"glifo tinta2 sobre noite · 8,17:1")}
+  ${lin("Inativa",tb({},"inativa"),"glifo tinta3 sobre noite · 5,94:1")}
+  ${lin("Mouse em Minimizar",tb({hover:"min"}),"fundo linha · glifo mármore · 10,26:1")}
+  ${lin("Pressionado (Minimizar)",tb({hover:"min-p"}),"fundo pedra · glifo mármore · 12,87:1")}
+  ${lin("Mouse em Fechar",tb({hover:"x"}),"fundo terracota · glifo ouro-tinta · 5,92:1")}
+  ${lin("Pressionado (Fechar)",tb({hover:"x-p"}),"fundo #BF6A50 · glifo ouro-tinta · 4,70:1")}
+  ${lin("Maximizada",tb({max:true}),"Maximizar vira Restaurar")}
+  <div class="medidas"><span>Altura da faixa</span><b>32</b><span>Botão</span><b>46 × 32</b>
+  <span>Glifo</span><b>10 × 10, traço 1</b><span>Área de arrastar</span><b>faixa inteira − 138</b>
+  <span>Borda de redimensionar</span><b>6 (invisível)</b><span>Borda da janela</span><b>1, linha</b></div></div>`;
+}
+function indice(){
+  const g=(t,ids)=>`<h2>${t}</h2>`+ids.map(id=>`<a href="?s=${id}">${ESTADOS[id][0]}<span>?s=${id}</span></a>`).join("");
+  return `<div class="idx"><h1>Partida, falhas e barra de título</h1><div class="aviso-prop" style="border-color:var(--ouro);color:var(--ouro)">Aprovado · 2026-12-08</div>
+  ${g("1 · WebView2",["webview2","webview2-copiado"])}
+  ${g("2 · Banco de dados",["banco-alheio","banco-novo","banco-danificado","banco-em-uso","banco-atualizacao","partida-copia-falhou"])}
+  ${g("3 · Segunda instância",["segunda"])}
+  ${g("4 · Falha geral",["geral-continua","geral-fecha"])}
+  ${g("5 · Barra de título",["janela-estante","janela-estante-inativa","janela-leitor","janela-maximizada","botoes"])}
+  <h2>Antes</h2><a href="wireframe.html">Wireframe cinza (duas organizações)</a></div>`;
+}
+document.getElementById("app").innerHTML=S&&ESTADOS[S]?ESTADOS[S][1]():indice();
+</script>
+</body>
+</html>

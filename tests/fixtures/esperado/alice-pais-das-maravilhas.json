@@ -1,0 +1,416 @@
+{
+  "formato": 1,
+  "livro": "alice-pais-das-maravilhas.pdf",
+  "totalPaginas": 322,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "alice-pais-das-maravilhas-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "direções",
+      "paginas": [
+        142,
+        195
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "direcoes",
+      "paginas": [
+        142,
+        195
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "DIREÇÕES",
+      "paginas": [
+        142,
+        195
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "canções",
+      "paginas": [
+        312
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "cancoes",
+      "paginas": [
+        312
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "CANÇÕES",
+      "paginas": [
+        312
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "pancada",
+      "paginas": [
+        117
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "pancada",
+      "paginas": [
+        117
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "PANCADA",
+      "paginas": [
+        117
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "comportamento",
+      "paginas": [
+        313
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "comportamento",
+      "paginas": [
+        313
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "COMPORTAMENTO",
+      "paginas": [
+        313
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Majestade",
+      "paginas": [
+        189,
+        192,
+        193,
+        219,
+        266,
+        271,
+        274,
+        278,
+        285,
+        287,
+        289,
+        290
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "majestade",
+      "paginas": [
+        189,
+        192,
+        193,
+        219,
+        266,
+        271,
+        274,
+        278,
+        285,
+        287,
+        289,
+        290
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "MAJESTADE",
+      "paginas": [
+        189,
+        192,
+        193,
+        219,
+        266,
+        271,
+        274,
+        278,
+        285,
+        287,
+        289,
+        290
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Lebre",
+      "paginas": [
+        149,
+        152,
+        154,
+        156,
+        158,
+        161,
+        163,
+        166,
+        167,
+        168,
+        171,
+        172,
+        173,
+        175,
+        176,
+        178,
+        267,
+        268,
+        272,
+        300,
+        313
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "lebre",
+      "paginas": [
+        149,
+        152,
+        154,
+        156,
+        158,
+        161,
+        163,
+        166,
+        167,
+        168,
+        171,
+        172,
+        173,
+        175,
+        176,
+        178,
+        267,
+        268,
+        272,
+        300,
+        313
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "LEBRE",
+      "paginas": [
+        149,
+        152,
+        154,
+        156,
+        158,
+        161,
+        163,
+        166,
+        167,
+        168,
+        171,
+        172,
+        173,
+        175,
+        176,
+        178,
+        267,
+        268,
+        272,
+        300,
+        313
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"facilidade em qualquer direção\"",
+      "paginas": [
+        119
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"facilidade em qualquer direcao\"",
+      "paginas": [
+        119
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"FACILIDADE EM QUALQUER DIREÇÃO\"",
+      "paginas": [
+        119
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"Se você vai virar\"",
+      "paginas": [
+        144
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"se voce vai virar\"",
+      "paginas": [
+        144
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "alice-pais-das-maravilhas-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"SE VOCÊ VAI VIRAR\"",
+      "paginas": [
+        144
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

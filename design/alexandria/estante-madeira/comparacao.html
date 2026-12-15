@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estante de madeira — comparação (A aprovada, DEC-025)</title>
+<link rel="stylesheet" href="../alexandria.css">
+<style>
+html,body{height:auto;overflow:auto}
+body{padding:32px;max-width:1500px;margin:0 auto}
+h1{font:400 32px var(--f-display);margin:0 0 4px}
+h2{font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);margin:40px 0 12px}
+p{color:var(--tinta2);max-width:860px}
+.tag{display:inline-block;border:1px solid var(--terracota);color:var(--terracota);font:600 12px var(--f-texto);padding:2px 8px;margin-bottom:16px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tres figure,.duas figure{margin:0}
+figure img{width:100%;display:block;border:1px solid var(--linha)}
+figcaption{font-size:13px;color:var(--tinta2);margin-top:8px}
+figcaption b{color:var(--marmore);font-weight:600}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cores{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cor{font-size:12px;color:var(--tinta3)}
+.cor .par{display:flex;height:48px;margin-bottom:6px}
+.cor .par i{flex:1}
+table{border-collapse:collapse;font-size:13px;width:100%}
+td,th{border-bottom:1px solid var(--linha);padding:8px 12px;text-align:left;vertical-align:top}
+th{color:var(--tinta3);font-weight:400}
+td b{color:var(--marmore)}
+.rec{color:var(--ouro)}
+</style>
+</head>
+<body class="d2">
+<span class="tag">Opção A aprovada pelo gestor · DEC-025 (2026-12-09)</span>
+<h1>Estante de madeira</h1>
+<p>O modelo do gestor ao lado da adaptação à Rota A. As três opções usam a mesma tela (24 livros, janela 1280 × 800) e os mesmos dados. O protótipo navegável está em <code>index.html</code>.</p>
+
+<h2>Modelo e tratamento de cor</h2>
+<div class="duas">
+  <figure><img src="../estante-com-lira.jpeg" alt="Modelo do gestor"><figcaption><b>Modelo do gestor</b> (estante-com-lira.jpeg, 1344 × 756). Original, não alterada.</figcaption></figure>
+  <figure><img src="prints/inteira-vazia.png" alt="Estante vazia com a madeira tratada"><figcaption><b>Mesmas peças, recortadas e tratadas</b>: saturação −20%, brilhos comprimidos (o realce da madeira não passa de #8A7A64), 8% de noite misturada. Hera: saturação −50%, ganho ×0,7, mais fria. Lira um degrau mais escura que as tábuas.</figcaption></figure>
+</div>
+<h2>Amostras (modelo → tratado)</h2>
+<div class="cores">
+  <div class="cor"><div class="par"><i style="background:#6F4326"></i><i style="background:#573B29"></i></div>Madeira média · #6F4326 → #573B29</div>
+  <div class="cor"><div class="par"><i style="background:#F2CE9E"></i><i style="background:#897964"></i></div>Realce da madeira · #F2CE9E → #897964</div>
+  <div class="cor"><div class="par"><i style="background:#382012"></i><i style="background:#2C1D15"></i></div>Sombra da madeira · #382012 → #2C1D15</div>
+  <div class="cor"><div class="par"><i style="background:#56802E"></i><i style="background:#374330"></i></div>Hera média · #56802E → #374330</div>
+  <div class="cor"><div class="par"><i style="background:#96BE5A"></i><i style="background:#444E3C"></i></div>Hera clara · #96BE5A → #444E3C</div>
+</div>
+<p style="margin-top:12px">Por que tratar: no modelo, o realce da madeira (#F2CE9E) fica a 1,5:1 do ouro e a hera clara a 1,05:1. Ouro é o sinal de ação, progresso e foco; se a madeira brilha como ouro, o sinal se perde. Tratada, a madeira média fica a 4,5:1 do ouro.</p>
+
+<h2>As três opções, mesma tela</h2>
+<div class="tres">
+  <figure><img src="prints/inteira-varias.png" alt=""><figcaption><b class="rec">A · Estante inteira (recomendada)</b>. Cornija, uma lira de cada lado em cada fileira, tábuas, base, hera no alto à esquerda e na base à direita. É o modelo. Custa uma coluna de capas em 1280, 1440 e 1600; nada em 1366.</figcaption></figure>
+  <figure><img src="prints/tabuas-varias.png" alt=""><figcaption><b>B · Só tábuas</b>. A madeira vira a prateleira; sem lira, cornija nem hera. Não perde coluna. Do modelo, fica só a madeira.</figcaption></figure>
+  <figure><img src="prints/g3-varias.png" alt=""><figcaption><b>G3 atual</b>. Linha de 2 px. Para comparar.</figcaption></figure>
+</div>
+
+<h2>Prós, contras e riscos</h2>
+<table>
+<tr><th></th><th>A · Estante inteira</th><th>B · Só tábuas</th></tr>
+<tr><th>Segue o modelo</th><td><b>Alto.</b> Todas as partes do modelo entram, menos as mísulas (ver ESTANTE-MADEIRA.md).</td><td><b>Baixo.</b> Só a madeira.</td></tr>
+<tr><th>Capas por fileira</th><td>1280: 6 (hoje 7) · 1366: 7 (7) · 1440: 7 (8) · 1600: 8 (9) · 1920: 10 (10 a 11, conforme a barra de rolagem). Abaixo de 1200: sem liras, igual a B.</td><td>Iguais às de hoje.</td></tr>
+<tr><th>Acessibilidade</th><td>Texto nunca sobre a madeira. Foco ganha filete escuro de 1 px para continuar visível sobre a tábua.</td><td>Igual.</td></tr>
+<tr><th>Custo de implementação</th><td>Médio: painel desenha cornija, liras, postes, tábuas, base e hera com 9 bitmaps; altura de fileira fixa (284).</td><td>Baixo: tábua e base (4 bitmaps).</td></tr>
+<tr><th>Desempenho</th><td>~0,53 MB de PNG no disco, ~1,7 MB decodificados, carregados uma vez. 4 elementos por fileira além das capas. Sem DropShadowEffect.</td><td>~0,05 MB de PNG.</td></tr>
+<tr><th>Risco</th><td>Repetição: 2 liras por fileira podem cansar com muitos livros. Lira refeita (a original tem hera por cima) tem retoque visível de perto.</td><td>Fica perto do G3: o gestor pode achar que não atendeu o pedido.</td></tr>
+</table>
+</body>
+</html>

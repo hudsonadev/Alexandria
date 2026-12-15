@@ -1,0 +1,189 @@
+ALEXANDRIA - AVISOS DE TERCEIROS (THIRD-PARTY NOTICES)
+Versao do aplicativo: @@VERSAO@@
+
+Este arquivo lista os componentes de terceiros que vao no pacote do ALEXANDRIA
+(pasta publicada e instalacao), com a licenca de cada um. Ele e GERADO por
+tools/gerar-avisos.ps1 a partir do modelo tools/avisos-fixos.txt e dos pacotes
+restaurados no cache do NuGet. Nao edite o resultado a mao: edite o modelo ou
+o script e gere de novo. O teste de paridade falha se um pacote copiado para a
+publicacao nao constar da secao 3.
+
+Como ler os estados que aparecem abaixo:
+  [TEXTO NO PACOTE]  o texto da licenca foi lido de um arquivo do proprio
+                     pacote e esta copiado, sem alteracao, na secao 10.
+  [TEXTO-PADRAO]     o pacote declara so o identificador SPDX (MIT, Apache-2.0)
+                     e NAO traz arquivo de licenca. Vale o texto-padrao
+                     indicado, com a linha de copyright do nuspec. O arquivo
+                     original do autor NAO foi lido: conferir a URL antes de
+                     redistribuir a terceiros.
+  [NAO VERIFICADO]   nao foi possivel ler o texto na origem; a URL a conferir
+                     esta indicada. Nenhum texto foi inventado.
+
+O ALEXANDRIA e de uso pessoal. Enquanto o pacote nao for entregue a terceiros,
+estes avisos sao uma boa pratica; se for entregue, os itens NAO VERIFICADO e
+TEXTO-PADRAO devem ser conferidos (decisao e conferencia juridica do gestor).
+
+
+======================================================================
+1. O QUE VAI NO PACOTE
+======================================================================
+
+- Aplicativo ALEXANDRIA (codigo proprio) e a pasta extractor\ (processo de
+  extracao de texto, codigo proprio + PDFium).
+- Runtime .NET e WPF, autocontidos (secao 2).
+- Pacotes NuGet (secao 3).
+- PDFium, binario nativo (secao 4).
+- PDF.js e seus componentes, em Viewer\pdfjs\ (secao 5).
+- WebView2: so o SDK (secao 6). O WebView2 Runtime NAO e redistribuido.
+- SQLite nativo (secao 7).
+- Nenhum arquivo de fonte e redistribuido (secao 8).
+
+
+======================================================================
+2. RUNTIME .NET E WPF (autocontido, win-x64)
+======================================================================
+
+O pacote inclui o .NET (Microsoft.NETCore.App) e o WPF
+(Microsoft.WindowsDesktop.App) como arquivos da pasta. Ambos sao da Microsoft,
+licenca MIT.
+
+@@RUNTIME@@
+
+======================================================================
+3. PACOTES NuGET
+======================================================================
+
+Fonte: obj\project.assets.json de Alexandria.Desktop e Alexandria.Extractor
+(dependencias diretas e transitivas), nuspec e arquivos do cache do NuGet.
+Cada item comeca com "* Id Versao". "Distribuido: sim" significa que o pacote
+contribui com arquivos de runtime para a publicacao.
+
+@@PACOTES@@
+
+======================================================================
+4. PDFium (extracao de texto)
+======================================================================
+
+Binario nativo pdfium.dll: pacote bblanchon.PDFium.Win32 157.0.8100
+(licenca declarada no nuspec: Apache-2.0; o pacote NAO traz arquivo de
+licenca). Ligacao gerenciada: PDFiumCore 157.0.8100 (Apache-2.0 no nuspec).
+Ambos estao na secao 3.
+
+PDFium (upstream, Google/Foxit): a licenca e a Apache License 2.0, com cabecalho
+de copyright "The PDFium Authors" [VERIFICADO em 2026-12-07 na G4, pagina
+pdfium.googlesource.com, arquivo LICENSE]. O texto literal desse arquivo NAO foi
+copiado para esta maquina: [NAO VERIFICADO] o cabecalho exato. A conferir:
+https://pdfium.googlesource.com/pdfium/+/refs/heads/main/LICENSE
+O texto-padrao da Apache License 2.0 esta na secao 5 (arquivo do PDF.js) e na
+secao 10.
+
+Componentes embutidos no pdfium.dll (por exemplo FreeType, libjpeg-turbo, libpng,
+zlib, lcms2, OpenJPEG e outros) tem licencas proprias. [NAO VERIFICADO] a lista
+e os textos do binario 157.0.8100: o pacote do NuGet nao os traz. A lista que
+existe no cache local pertence ao Docnet.Core 2.6.0 (PDFium 110, 2023), que o
+projeto NAO usa; por isso nao foi copiada. A conferir, na versao exata do binario:
+https://github.com/bblanchon/pdfium-binaries (pasta de licencas do arquivo
+da versao publicada) e https://pdfium.googlesource.com/pdfium/+/main/third_party/
+ACAO PENDENTE antes de entregar a terceiros: obter e anexar esses textos.
+
+
+======================================================================
+5. PDF.js (leitor de PDF, vendorizado em Viewer\pdfjs\)
+======================================================================
+
+pdfjs-dist @@VERSAOPDFJS@@, Mozilla, Apache License 2.0 [TEXTO NO PACOTE].
+Os arquivos abaixo foram copiados sem alteracao dos LICENSE que acompanham o
+pacote vendorizado (src\Alexandria.Desktop\Viewer\Web\pdfjs\). A integridade
+dos arquivos vendorizados e conferida por MANIFESTO.sha256.
+
+----- pdfjs\LICENSE (Apache License 2.0) -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/LICENSE@@
+
+----- pdfjs\cmaps\LICENSE (CMaps da Adobe) -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/cmaps/LICENSE@@
+
+----- pdfjs\iccs\LICENSE -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/iccs/LICENSE@@
+
+----- pdfjs\wasm\LICENSE_JBIG2 -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_JBIG2@@
+
+----- pdfjs\wasm\LICENSE_PDFJS_JBIG2 -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_PDFJS_JBIG2@@
+
+----- pdfjs\wasm\LICENSE_OPENJPEG -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_OPENJPEG@@
+
+----- pdfjs\wasm\LICENSE_PDFJS_OPENJPEG -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG@@
+
+----- pdfjs\wasm\LICENSE_QCMS -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_QCMS@@
+
+----- pdfjs\wasm\LICENSE_PDFJS_QCMS -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_PDFJS_QCMS@@
+
+----- pdfjs\wasm\LICENSE_QUICKJS -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_QUICKJS@@
+
+----- pdfjs\wasm\LICENSE_PDFJS_QUICKJS -----
+@@INCLUIR src/Alexandria.Desktop/Viewer/Web/pdfjs/wasm/LICENSE_PDFJS_QUICKJS@@
+
+
+======================================================================
+6. WebView2
+======================================================================
+
+- SDK (Microsoft.Web.WebView2 1.0.4370.26): os assemblies Microsoft.Web.WebView2.*.dll
+  e o WebView2Loader.dll vao no pacote. Licenca do SDK: o LICENSE.txt do proprio
+  pacote (estilo BSD de 3 clausulas, Microsoft) e o NOTICE.txt [TEXTO NO PACOTE];
+  estao na secao 3 e na secao 10.
+- WebView2 Runtime: NAO e redistribuido por este pacote (modo Evergreen). O
+  aplicativo usa o runtime que ja esta instalado no computador. Se faltar, o
+  aplicativo avisa e indica o site da Microsoft; nada e baixado pelo aplicativo.
+  O runtime e instalado e licenciado pela Microsoft: o contrato (EULA) aplica-se
+  no momento em que o usuario o instala. O texto desse EULA NAO foi lido pelo
+  projeto [NAO VERIFICADO]. A conferir: https://developer.microsoft.com/microsoft-edge/webview2/
+
+
+======================================================================
+7. SQLite
+======================================================================
+
+O banco de dados usa o SQLite (dominio publico, https://sqlite.org/copyright.html)
+na biblioteca nativa e_sqlite3.dll, distribuida pelo pacote SQLite 3.53.4
+(SourceGear) e ligada por SQLitePCLRaw 3.0.5 (Apache-2.0) e Microsoft.Data.Sqlite
+11.0.0 (MIT). O LICENSE.txt do pacote SQLite esta na secao 10.
+
+
+======================================================================
+8. FONTES E IMAGENS
+======================================================================
+
+- Nenhum arquivo de fonte e redistribuido. O PDF.js foi vendorizado SEM a pasta
+  standard_fonts (as fontes Liberation, cuja licenca estava em conflito: OFL 1.1
+  no repositorio oficial x GPL com excecao relatada pela PoC-1, risco R-06,
+  DEC-026). O conflito, portanto, nao se aplica a este pacote. Se standard_fonts
+  voltar, a licenca deve ser lida antes.
+- As fontes Bahnschrift e Segoe UI sao do Windows e nao sao copiadas.
+- As imagens do aplicativo (Tema\grao.png, Tema\Madeira\*.png e icones) sao do
+  projeto; a procedencia delas nao foi auditada nesta tarefa [NAO VERIFICADO].
+
+
+======================================================================
+9. ITENS NAO VERIFICADOS (resumo)
+======================================================================
+
+1. Texto literal do LICENSE do PDFium upstream (secao 4).
+2. Licencas dos componentes embutidos no pdfium.dll 157.0.8100 (secao 4).
+3. EULA do WebView2 Runtime (secao 6).
+4. Pacotes marcados [TEXTO-PADRAO] na secao 3: o arquivo de licenca do autor nao
+   esta no pacote; foi usado o texto-padrao do identificador SPDX.
+5. Procedencia das imagens do aplicativo (secao 8).
+
+
+======================================================================
+10. TEXTOS DE LICENCA (copiados sem alteracao dos arquivos dos pacotes)
+======================================================================
+
+@@TEXTOS@@

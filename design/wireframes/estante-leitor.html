@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Wireframe cinza — Estante e Leitor (duas organizações)</title>
+<style>
+  body{margin:0;padding:24px;background:#e9e9e9;font:13px/1.4 "Segoe UI",sans-serif;color:#333}
+  h1{font-size:16px;margin:0 0 4px} p.n{margin:0 0 16px;color:#666}
+  .row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .opt{flex:0 0 auto}
+  .opt h2{font-size:14px;margin:0 0 4px}.opt p{margin:0 0 8px;color:#666;max-width:640px}
+  .win{width:640px;height:400px;background:#fafafa;border:1px solid #bbb;position:relative;overflow:hidden}
+  .b{background:#d6d6d6;position:absolute}.t{background:#bdbdbd;position:absolute;height:6px}
+  .lbl{position:absolute;font-size:10px;color:#777}
+  .page{background:#fff;border:1px solid #ccc;position:absolute}
+  .line{position:absolute;height:3px;background:#ddd}
+</style>
+</head>
+<body>
+<h1>Wireframe cinza — Estante + Leitor</h1>
+<p class="n">Sem cor e sem fonte de marca. Mesma janela 1280×800 em escala 1:2. Pergunta: qual organização segue?</p>
+<div class="row">
+
+<div class="opt">
+  <h2>Organização 1 (recomendada) — Leitor como segunda visão</h2>
+  <p>Estante ocupa a janela; abrir um livro troca para o Leitor, que ganha a largura toda. Página + painel de notas cabem juntos.</p>
+  <div class="win" id="o1a">
+    <div class="b" style="left:0;top:0;right:0;height:24px"></div>
+    <div class="lbl" style="left:8px;top:6px">marca · [ busca título/autor ] · ordenar · Importar · …</div>
+    <div class="b" style="left:16px;top:40px;width:44px;height:62px"></div>
+    <div class="t" style="left:70px;top:48px;width:140px"></div><div class="t" style="left:70px;top:60px;width:90px;background:#d0d0d0"></div>
+    <div class="t" style="left:70px;top:84px;width:200px;height:3px"></div>
+    <div class="lbl" style="left:290px;top:52px">Continuar: último livro, p. 112 de 340</div>
+    <div class="line" style="left:16px;top:116px;width:608px;height:1px;background:#ccc"></div>
+    <script>
+      for(let r=0;r<2;r++)for(let c=0;c<7;c++){document.write('<div class="b" style="left:'+(16+c*86)+'px;top:'+(132+r*124)+'px;width:66px;height:90px"></div><div class="t" style="left:'+(16+c*86)+'px;top:'+(228+r*124)+'px;width:60px"></div>')}
+    </script>
+  </div>
+  <div style="height:8px"></div>
+  <div class="win">
+    <div class="b" style="left:0;top:0;right:0;height:24px"></div>
+    <div class="lbl" style="left:8px;top:6px">← Biblioteca · título · 112/340 · zoom · [ buscar no livro ] · marcar · painel</div>
+    <div class="b" style="left:0;top:24px;width:470px;bottom:14px;background:#ececec"></div>
+    <div class="page" style="left:105px;top:34px;width:260px;height:340px"></div>
+    <script>for(let i=0;i<22;i++)document.write('<div class="line" style="left:125px;top:'+(56+i*13)+'px;width:'+(i%5==4?140:220)+'px"></div>')</script>
+    <div class="line" style="left:125px;top:134px;width:220px;height:6px;background:#bbb"></div>
+    <div class="b" style="left:470px;top:24px;right:0;bottom:14px;background:#e2e2e2"></div>
+    <div class="lbl" style="left:480px;top:32px">Nesta leitura (por página)</div>
+    <script>for(let i=0;i<5;i++)document.write('<div class="t" style="left:480px;top:'+(56+i*40)+'px;width:140px"></div><div class="t" style="left:480px;top:'+(68+i*40)+'px;width:100px;background:#d0d0d0"></div>')</script>
+    <div class="b" style="left:0;right:0;bottom:0;height:14px;background:#cfcfcf"></div>
+    <div class="lbl" style="left:8px;bottom:2px">régua do livro: posição + marcas</div>
+  </div>
+</div>
+
+<div class="opt">
+  <h2>Organização 2 — Estante e Leitor lado a lado</h2>
+  <p>Lista estreita de livros à esquerda, leitor à direita. Troca de livro sem sair do leitor, mas a página perde largura e o painel de notas não cabe junto.</p>
+  <div class="win">
+    <div class="b" style="left:0;top:0;right:0;height:24px"></div>
+    <div class="lbl" style="left:8px;top:6px">marca · [ busca ] · Importar · … | título · 112/340 · buscar · marcar</div>
+    <div class="b" style="left:0;top:24px;width:200px;bottom:0;background:#e4e4e4"></div>
+    <script>for(let i=0;i<8;i++)document.write('<div class="b" style="left:10px;top:'+(34+i*44)+'px;width:26px;height:36px"></div><div class="t" style="left:44px;top:'+(40+i*44)+'px;width:130px"></div><div class="t" style="left:44px;top:'+(52+i*44)+'px;width:80px;background:#d0d0d0"></div>')</script>
+    <div class="b" style="left:200px;top:24px;right:0;bottom:14px;background:#ececec"></div>
+    <div class="page" style="left:290px;top:34px;width:260px;height:340px"></div>
+    <script>for(let i=0;i<22;i++)document.write('<div class="line" style="left:310px;top:'+(56+i*13)+'px;width:'+(i%5==4?140:220)+'px"></div>')</script>
+    <div class="lbl" style="left:560px;top:40px;width:70px">notas: só em gaveta por cima</div>
+    <div class="b" style="left:200px;right:0;bottom:0;height:14px;background:#cfcfcf"></div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

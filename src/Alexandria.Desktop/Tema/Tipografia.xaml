@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Display: Bahnschrift SemiCondensed (variavel; o WPF so enxerga a instancia nomeada). Cai em Segoe UI se faltar
+         (receitas.md, Plano B). Texto: Segoe UI. Georgia e Courier New so dentro da capa gerada (conteudo do livro). -->
+    <FontFamily x:Key="FonteDisplay">Bahnschrift SemiCondensed, Segoe UI</FontFamily>
+    <FontFamily x:Key="FonteTexto">Segoe UI</FontFamily>
+    <FontFamily x:Key="FonteCapa">Georgia</FontFamily>
+    <FontFamily x:Key="FonteCapaDigitalizada">Courier New</FontFamily>
+</ResourceDictionary>

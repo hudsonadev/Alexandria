@@ -1,0 +1,54 @@
+﻿{
+    "C1-primeiro-uso":  [
+                            "estante-vazia",
+                            "estante-importando",
+                            "estante-duplicata",
+                            "estante-sem-texto",
+                            "estante-importado",
+                            "leitor-abrindo",
+                            "leitor"
+                        ],
+    "C1b-duplicata-no-ultimo-arquivo":  [
+                                            "estante-duplicata-ultimo"
+                                        ],
+    "C2-retomar-e-marcar":  [
+                                "estante",
+                                "leitor-abrindo",
+                                "leitor",
+                                "leitor-marcado",
+                                "leitor-regua-dica",
+                                "leitor-selecao",
+                                "leitor-nota",
+                      "leitor-nota-excluir",
+                                "estante-retorno"
+                            ],
+    "C3-buscar":  [
+                      "estante-busca",
+                      "estante-busca-vazia",
+                      "leitor-busca",
+                      "leitor-painel-fechado",
+                      "leitor-sem-texto"
+                  ],
+    "C4-editar-e-remover":  [
+                                "estante-menu",
+                                "estante-editar",
+                                "estante-remover",
+                                "estante-removido",
+                                "estante-remover-arquivo",
+                                "estante-removido-arquivo"
+                            ],
+    "C5-backup-e-restaurar":  [
+                                  "estante-menu-geral",
+                                  "estante-backup",
+                                  "estante-backup-ok",
+                                  "estante-restaurar"
+                              ],
+    "C6-pdf-com-problema":  [
+                                "estante-problema",
+                                "estante-protegido",
+                                "estante-sem-texto"
+                            ],
+    "A11Y-foco-teclado":  [
+                              "estante-foco"
+                          ]
+}

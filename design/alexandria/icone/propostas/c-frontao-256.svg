@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>ALEXANDRIA, proposta C: frontão sobre lombadas (256, 64, 48)</title>
+<path d="M40 16H216L240 40V216L216 240H40L16 216V40Z" fill="#0E1726" stroke="#33405F" stroke-width="4"/>
+<path d="M40 94L128 44L216 94Z" fill="#EDE6D6"/>
+<rect x="44" y="100" width="168" height="10" fill="#EDE6D6"/>
+<rect x="56" y="122" width="24" height="82" fill="#B7AE9C"/>
+<rect x="86" y="134" width="20" height="70" fill="#B7AE9C"/>
+<rect x="112" y="118" width="26" height="86" fill="#D9A441"/>
+<rect x="144" y="128" width="22" height="76" fill="#B7AE9C"/>
+<rect x="186" y="132" width="18" height="72" fill="#B7AE9C" transform="rotate(-14 186 204)"/>
+<g fill="#0E1726"><rect x="56" y="140" width="24" height="4"/><rect x="86" y="150" width="20" height="4"/><rect x="112" y="136" width="26" height="4"/><rect x="144" y="146" width="22" height="4"/></g>
+<rect x="40" y="204" width="176" height="12" fill="#EDE6D6"/>
+</svg>

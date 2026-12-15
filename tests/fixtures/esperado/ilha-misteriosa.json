@@ -1,0 +1,443 @@
+{
+  "formato": 1,
+  "livro": "ilha-misteriosa.pdf",
+  "totalPaginas": 132,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "ilha-misteriosa-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "haveríamos",
+      "paginas": [
+        127
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "haveriamos",
+      "paginas": [
+        127
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "HAVERÍAMOS",
+      "paginas": [
+        127
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "elétrico",
+      "paginas": [
+        128
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "eletrico",
+      "paginas": [
+        128
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "ELÉTRICO",
+      "paginas": [
+        128
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "saborosos",
+      "paginas": [
+        38
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "saborosos",
+      "paginas": [
+        38
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "SABOROSOS",
+      "paginas": [
+        38
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "devolvia",
+      "paginas": [
+        25
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "devolvia",
+      "paginas": [
+        25
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "DEVOLVIA",
+      "paginas": [
+        25
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Ayrton",
+      "paginas": [
+        5,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        84,
+        89,
+        94,
+        95,
+        96,
+        112,
+        113,
+        117,
+        119,
+        120,
+        128,
+        129
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "ayrton",
+      "paginas": [
+        5,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        84,
+        89,
+        94,
+        95,
+        96,
+        112,
+        113,
+        117,
+        119,
+        120,
+        128,
+        129
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "AYRTON",
+      "paginas": [
+        5,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        84,
+        89,
+        94,
+        95,
+        96,
+        112,
+        113,
+        117,
+        119,
+        120,
+        128,
+        129
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Smith",
+      "paginas": [
+        17,
+        19,
+        20,
+        23,
+        27,
+        28,
+        30,
+        34,
+        35,
+        43,
+        50,
+        52,
+        55,
+        64,
+        71,
+        74,
+        78,
+        79,
+        86,
+        95,
+        103,
+        110,
+        119,
+        124
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "smith",
+      "paginas": [
+        17,
+        19,
+        20,
+        23,
+        27,
+        28,
+        30,
+        34,
+        35,
+        43,
+        50,
+        52,
+        55,
+        64,
+        71,
+        74,
+        78,
+        79,
+        86,
+        95,
+        103,
+        110,
+        119,
+        124
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "SMITH",
+      "paginas": [
+        17,
+        19,
+        20,
+        23,
+        27,
+        28,
+        30,
+        34,
+        35,
+        43,
+        50,
+        52,
+        55,
+        64,
+        71,
+        74,
+        78,
+        79,
+        86,
+        95,
+        103,
+        110,
+        119,
+        124
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"monteses Lã para o\"",
+      "paginas": [
+        63
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"monteses la para o\"",
+      "paginas": [
+        63
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"MONTESES LÃ PARA O\"",
+      "paginas": [
+        63
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"Os senhores não os\"",
+      "paginas": [
+        95
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"os senhores nao os\"",
+      "paginas": [
+        95
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "ilha-misteriosa-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"OS SENHORES NÃO OS\"",
+      "paginas": [
+        95
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "passos": [
+  {
+   "passo": 1,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/01.png",
+   "o_que_a_pessoa_fez": "Está escrevendo uma nota no painel."
+  },
+  {
+   "passo": 2,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/02.png",
+   "o_que_a_pessoa_fez": "Continua escrevendo; algo falha ao gravar."
+  },
+  {
+   "passo": 3,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/03.png",
+   "o_que_a_pessoa_fez": "Espera uns 30 segundos sem mexer."
+  },
+  {
+   "passo": 4,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/04.png",
+   "o_que_a_pessoa_fez": "Aperta Esc para voltar à biblioteca."
+  },
+  {
+   "passo": 5,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/05.png",
+   "o_que_a_pessoa_fez": "Clica em Copiar o texto."
+  },
+  {
+   "passo": 6,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/06.png",
+   "o_que_a_pessoa_fez": "Em vez de sair, clica em Descartar…"
+  },
+  {
+   "passo": 7,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/07.png",
+   "o_que_a_pessoa_fez": "Clica em Manter e depois fecha a janela do app pelo X do canto."
+  }
+ ],
+ "pequena": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/e7-5-lacunas/olhar-de-fora/caminho-3/01-pequena.png"
+}

@@ -1,0 +1,35 @@
+{
+ "passos": [
+  {
+   "passo": 1,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/01.png",
+   "o_que_a_pessoa_fez": "A pessoa está lendo e aperta Ctrl+F."
+  },
+  {
+   "passo": 2,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/02.png",
+   "o_que_a_pessoa_fez": "Digita “cora” e para de digitar."
+  },
+  {
+   "passo": 3,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/03.png",
+   "o_que_a_pessoa_fez": "Troca o texto para “virtude” e aperta Enter."
+  },
+  {
+   "passo": 4,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/04.png",
+   "o_que_a_pessoa_fez": "Aperta Enter de novo."
+  },
+  {
+   "passo": 5,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/05.png",
+   "o_que_a_pessoa_fez": "Aperta F9."
+  },
+  {
+   "passo": 6,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/06.png",
+   "o_que_a_pessoa_fez": "Abre o painel de novo e aperta Enter mais uma vez."
+  }
+ ],
+ "pequena": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-1/01-pequena.png"
+}

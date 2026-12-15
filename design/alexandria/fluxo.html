@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — fluxo Estante → Leitor (caminhos e estados)</title>
+<style>
+  body{margin:0;background:#ecebe7;color:#1f1f1f;font:14px/1.5 "Segoe UI",sans-serif}
+  main{max-width:1900px;margin:0 auto;padding:32px}
+  h1{font:600 22px "Segoe UI";margin:0 0 4px} h2{font:600 16px "Segoe UI";margin:36px 0 4px}
+  p{color:#444;margin:0 0 12px;max-width:1100px}
+  .trilha{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;align-items:flex-start}
+  figure{margin:0;flex:0 0 340px}
+  figure img{width:340px;border:1px solid #c8c6bf;display:block}
+  figcaption{font-size:12px;color:#333;margin-top:4px}
+  figcaption b{color:#000}
+  .seta{align-self:center;color:#888;font-size:18px}
+  .resp{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .resp figure{flex:0 0 auto}
+  .resp img{width:auto;height:240px}
+  a{color:#1f3a6b}
+</style>
+</head>
+<body><main>
+<h1>ALEXANDRIA: fluxo Estante → Leitor</h1>
+<p>Cada caminho está na ordem em que a pessoa passa pelas telas. Os prints são de 1280×800, na dose Média (aprovada), gerados a partir de <a href="prototipo.html">prototipo.html</a>; o parâmetro <code>?s=&lt;estado&gt;</code> abre cada estado ao vivo. A especificação de estados, responsividade, acessibilidade e teclado está em <code>FLUXO.md</code>.</p>
+<div id="c"></div>
+<h2>Responsividade</h2>
+<p>A janela mínima é 1024×700. A grade da Estante calcula quantas colunas cabem. Abaixo de 1180 px de largura, o painel do Leitor vira gaveta por cima da página e o zoom sai da barra (fica nos atalhos Ctrl+ e Ctrl−).</p>
+<div class="resp" id="r"></div>
+<script>
+const C={
+ "C1 · Primeiro uso: importar e abrir":["estante-vazia","estante-importando","estante-duplicata","estante-sem-texto","estante-importado","leitor-abrindo","leitor"],
+ "C1b · Duplicata no último arquivo da importação (sem a caixa)":["estante-duplicata-ultimo"],
+ "C2 · Retomar, marcar, destacar e anotar":["estante","leitor-abrindo","leitor","leitor-marcado","leitor-regua-dica","leitor-selecao","leitor-nota","leitor-nota-excluir","estante-retorno"],
+ "C3 · Buscar (Estante e dentro do livro)":["estante-busca","estante-busca-vazia","leitor-busca","leitor-painel-fechado","leitor-sem-texto"],
+ "C4 · Editar informações e remover":["estante-menu","estante-editar","estante-remover","estante-removido","estante-remover-arquivo","estante-removido-arquivo"],
+ "C5 · Backup e restauração":["estante-menu-geral","estante-backup","estante-backup-ok","estante-restaurar"],
+ "C6 · PDF com problema":["estante-problema","estante-protegido","estante-sem-texto"],
+ "Acessibilidade · foco de teclado visível":["estante-foco"]
+};
+let h="";
+for(const [n,ps] of Object.entries(C)){
+  h+=`<h2>${n}</h2><div class="trilha">`+ps.map((s,i)=>`${i?'<span class="seta">→</span>':''}<figure><a href="prototipo.html?s=${s}"><img src="estados/${s}.png" alt="${s}"></a><figcaption><b>${i+1}.</b> ${s}</figcaption></figure>`).join("")+`</div>`;
+}
+document.getElementById("c").innerHTML=h;
+const R=["estante-importando-1024x700","estante-1024x700","leitor-busca-1024x700","estante-1366x768","leitor-busca-1366x768","estante-1920x1080","leitor-busca-1920x1080"];
+document.getElementById("r").innerHTML=R.map(s=>`<figure><img src="responsivo/${s}.png" alt="${s}"><figcaption>${s}</figcaption></figure>`).join("");
+</script>
+</main></body>
+</html>

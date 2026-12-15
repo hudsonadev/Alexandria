@@ -1,0 +1,413 @@
+{
+  "formato": 1,
+  "livro": "O-Guia-Do-mochileiro-das-galaxias.pdf",
+  "totalPaginas": 943,
+  "fonte": "poc/poc2-extracao-fts5/real-d05/busca-docnet-pdfium.txt (PDFium 157); conferencia: PdfPig GetWords",
+  "consultas": [
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-acento-1-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "despedaçado",
+      "paginas": [
+        484,
+        519
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-acento-1-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "despedacado",
+      "paginas": [
+        484,
+        519
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-acento-1-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "DESPEDAÇADO",
+      "paginas": [
+        484,
+        519
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-acento-2-como-no-texto",
+      "categoria": "raro-acento",
+      "variante": "como-no-texto",
+      "digitado": "mecânica",
+      "paginas": [
+        721
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-acento-2-sem-acento",
+      "categoria": "raro-acento",
+      "variante": "sem-acento",
+      "digitado": "mecanica",
+      "paginas": [
+        721
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-acento-2-MAIUSCULAS",
+      "categoria": "raro-acento",
+      "variante": "MAIUSCULAS",
+      "digitado": "MECÂNICA",
+      "paginas": [
+        721
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-simples-3-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "insistir",
+      "paginas": [
+        359
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-simples-3-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "insistir",
+      "paginas": [
+        359
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-simples-3-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "INSISTIR",
+      "paginas": [
+        359
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-simples-4-como-no-texto",
+      "categoria": "raro-simples",
+      "variante": "como-no-texto",
+      "digitado": "saquopilia",
+      "paginas": [
+        774
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        774
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-simples-4-sem-acento",
+      "categoria": "raro-simples",
+      "variante": "sem-acento",
+      "digitado": "saquopilia",
+      "paginas": [
+        774
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        774
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-raro-simples-4-MAIUSCULAS",
+      "categoria": "raro-simples",
+      "variante": "MAIUSCULAS",
+      "digitado": "SAQUOPILIA",
+      "paginas": [
+        774
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "diferente",
+      "soNoGolden": [
+        774
+      ],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-nome-proprio-5-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Beta",
+      "paginas": [
+        18,
+        27,
+        138,
+        205,
+        208,
+        218,
+        289,
+        485,
+        488,
+        499,
+        662,
+        668,
+        669,
+        810,
+        815,
+        820,
+        824,
+        901,
+        902,
+        904
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-nome-proprio-5-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "beta",
+      "paginas": [
+        18,
+        27,
+        138,
+        205,
+        208,
+        218,
+        289,
+        485,
+        488,
+        499,
+        662,
+        668,
+        669,
+        810,
+        815,
+        820,
+        824,
+        901,
+        902,
+        904
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-nome-proprio-5-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "BETA",
+      "paginas": [
+        18,
+        27,
+        138,
+        205,
+        208,
+        218,
+        289,
+        485,
+        488,
+        499,
+        662,
+        668,
+        669,
+        810,
+        815,
+        820,
+        824,
+        901,
+        902,
+        904
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-nome-proprio-6-como-no-texto",
+      "categoria": "nome-proprio",
+      "variante": "como-no-texto",
+      "digitado": "Hactar",
+      "paginas": [
+        514,
+        515,
+        540,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        551
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-nome-proprio-6-sem-acento",
+      "categoria": "nome-proprio",
+      "variante": "sem-acento",
+      "digitado": "hactar",
+      "paginas": [
+        514,
+        515,
+        540,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        551
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-nome-proprio-6-MAIUSCULAS",
+      "categoria": "nome-proprio",
+      "variante": "MAIUSCULAS",
+      "digitado": "HACTAR",
+      "paginas": [
+        514,
+        515,
+        540,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        551
+      ],
+      "origemDasPaginas": "poc2+pdfpig",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-frase-7-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"café de beira de\"",
+      "paginas": [
+        604
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-frase-7-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"cafe de beira de\"",
+      "paginas": [
+        604
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-frase-7-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"CAFÉ DE BEIRA DE\"",
+      "paginas": [
+        604
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-frase-8-como-no-texto",
+      "categoria": "frase",
+      "variante": "como-no-texto",
+      "digitado": "\"os técnicos de palco\"",
+      "paginas": [
+        304
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-frase-8-sem-acento",
+      "categoria": "frase",
+      "variante": "sem-acento",
+      "digitado": "\"os tecnicos de palco\"",
+      "paginas": [
+        304
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    },
+    {
+      "id": "O-Guia-Do-mochileiro-das-galaxias-frase-8-MAIUSCULAS",
+      "categoria": "frase",
+      "variante": "MAIUSCULAS",
+      "digitado": "\"OS TÉCNICOS DE PALCO\"",
+      "paginas": [
+        304
+      ],
+      "origemDasPaginas": "poc2",
+      "pdfpig": "igual",
+      "soNoGolden": [],
+      "soNoPdfPig": []
+    }
+  ]
+}

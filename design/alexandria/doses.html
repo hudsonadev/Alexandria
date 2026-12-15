@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — doses de acabamento e Plano B de fonte</title>
+<style>
+  body{margin:0;background:#ecebe7;color:#1f1f1f;font:14px/1.55 "Segoe UI",sans-serif}
+  main{max-width:1900px;margin:0 auto;padding:32px}
+  h1{font:600 22px "Segoe UI";margin:0 0 4px} h2{font:600 16px "Segoe UI";margin:32px 0 8px}
+  p{max-width:1000px;color:#444;margin:0 0 12px}
+  .g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .g div b{display:block;margin-bottom:4px} .g div span{display:block;color:#555;font-size:13px;margin-bottom:8px;min-height:60px}
+  img{width:100%;border:1px solid #c8c6bf;display:block}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style>
+</head>
+<body><main>
+<h1>Acabamento: três doses, mesmos dados</h1>
+<p>Mesma Estante e mesmo Leitor (com busca ativa), 1280×800. Só muda a dose de luz, forma e textura. Para ver ao vivo: <code>prototipo.html?s=estante&amp;d=0|1|2</code>.</p>
+
+<h2>Estante</h2>
+<div class="g">
+  <div><b>Sem acabamento (d=0)</b><span>Tudo chapado: faixa Continuar em pedra lisa, sem sombra em capa, menu ou diálogo.</span><img src="doses/estante-d0.png" alt="Estante sem acabamento"></div>
+  <div><b>Leve (d=1)</b><span>Feixe de luz ouro a 11% na faixa Continuar (a única exceção de degradê). Sombra curta só no que flutua: capa em destaque, menu, diálogo, barra de seleção.</span><img src="doses/estante-d1.png" alt="Estante dose leve"></div>
+  <div><b>Média (d=2) · escolhida pelo gestor em 2026-12-07</b><span>Leve + grão de papiro a 5% só na faixa Continuar e no painel (baixado de 7% e tirado de menus e diálogos para manter o AA; na faixa, rótulo e data passam a tinta2). Capas projetam sombra curta sobre a prateleira, com borda de luz à esquerda (luz vem do alto à esquerda). Feixe a 14%.</span><img src="doses/estante-d2.png" alt="Estante dose média"></div>
+</div>
+
+<h2>Leitor</h2>
+<div class="g">
+  <div><b>Sem acabamento (d=0)</b><span>Página sem sombra sobre o poço.</span><img src="doses/leitor-busca-d0.png" alt="Leitor sem acabamento"></div>
+  <div><b>Leve (d=1)</b><span>Página com sombra curta e centrada.</span><img src="doses/leitor-busca-d1.png" alt="Leitor dose leve"></div>
+  <div><b>Média (d=2)</b><span>Sombra deslocada para baixo e para a direita (mesma luz do alto à esquerda). Grão no painel.</span><img src="doses/leitor-busca-d2.png" alt="Leitor dose média"></div>
+</div>
+
+<h2>Viabilidade no WPF</h2>
+<p>As três doses podem ser feitas no WPF. Sombra = <code>DropShadowEffect</code> (custa desempenho em listas longas: na grade de capas, prefira uma borda de sombra desenhada ou um <code>Border</code> com degradê curto). Feixe = <code>LinearGradientBrush</code>. Grão = <code>ImageBrush</code> com PNG de ruído em ladrilho (o SVG <code>feTurbulence</code> do protótipo não existe no WPF).</p>
+
+<h2>Plano B de fonte (risco 2)</h2>
+<p>Se o WPF não expuser "Bahnschrift SemiCondensed" (Bahnschrift é fonte variável), o título passa para Bahnschrift na largura normal e cai 2 px (32 → 30). Comparação abaixo, com o mesmo conteúdo. Para ver ao vivo: <code>prototipo.html?b=1</code>.</p>
+<div class="g2">
+  <div><b>Plano A — Bahnschrift SemiCondensed</b><img src="doses/estante-d1.png" alt="Fonte plano A"></div>
+  <div><b>Plano B1 — Bahnschrift (largura normal)</b><img src="doses/estante-planoB.png" alt="Fonte plano B"></div>
+</div>
+</main></body>
+</html>

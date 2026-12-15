@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Alexandria</AssemblyName>
+    <RootNamespace>Alexandria.Desktop</RootNamespace>
+    <!-- Icone do exe (farol, MARCA.md). Gerado por tools/gerar-icone.ps1; o mesmo arquivo entra como Resource para Window.Icon (pack URI). -->
+    <ApplicationIcon>Alexandria.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Infrastructure so e usada em Composicao/ (ARCHITECTURE 1.2); o teste de arquitetura vigia isso. -->
+    <ProjectReference Include="..\Alexandria.Application\Alexandria.Application.csproj" />
+    <ProjectReference Include="..\Alexandria.Domain\Alexandria.Domain.csproj" />
+    <ProjectReference Include="..\Alexandria.Infrastructure\Alexandria.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      Alexandria.Extractor (ARCHITECTURE 4.3) e um exe a parte, iniciado pelo app. Referencia so para a ORDEM de build
+      (ReferenceOutputAssembly=false: o app nao ganha nenhum assembly nem o binario nativo do PDFium).
+      Ele vai para a pasta extractor\ ao lado do exe (E2-3), no build e no publish.
+    -->
+    <ProjectReference Include="..\Alexandria.Extractor\Alexandria.Extractor.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- O WPF tira System.IO e System.Threading dos usings implicitos (ambiguidades de nomes de controles); aqui nao ha conflito. -->
+    <Using Include="System.IO" />
+    <Using Include="System.Threading" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Alexandria.ico" />
+    <Resource Include="Tema\grao.png" />
+    <!-- Estante de madeira (DEC-025): 9 recortes do design, 0,51 MB no disco; copiados de design/alexandria/estante-madeira/assets. -->
+    <Resource Include="Tema\Madeira\*.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Viewer web (E3-1): HTML/JS/CSS + pdfjs-dist 6.5.438 vendorizado, copiado como CONTEUDO para Viewer\ ao lado do exe (ARCHITECTURE 3.3). -->
+    <None Remove="Viewer\Web\**" />
+    <Content Include="Viewer\Web\**\*" Link="Viewer\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Alexandria.Desktop.Tests" />
+  </ItemGroup>
+  <Target Name="CopiarExtractorParaOBuild" AfterTargets="Build">
+    <!-- A lista e montada dentro do alvo, depois da construcao do Extractor (um glob no nivel do projeto veria a pasta vazia). -->
+    <ItemGroup>
+      <ArquivoDoExtractor Include="..\Alexandria.Extractor\bin\$(Configuration)\net10.0\win-x64\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ArquivoDoExtractor)" DestinationFiles="@(ArquivoDoExtractor->'$(OutDir)extractor\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+  <!-- tools/publicar.ps1 publica o Extractor AUTOCONTIDO em extractor\ por conta propria (E7-4) e passa ExtratorPublicadoPorFora=true; sem isso, o publish comum copia o build dependente do runtime instalado. -->
+  <Target Name="AdicionarExtractorAoPublish" BeforeTargets="ComputeResolvedFilesToPublishList" Condition="'$(ExtratorPublicadoPorFora)' != 'true'">
+    <ItemGroup>
+      <ArquivoDoExtractorParaPublicar Include="..\Alexandria.Extractor\bin\$(Configuration)\net10.0\win-x64\**\*" />
+      <ResolvedFileToPublish Include="@(ArquivoDoExtractorParaPublicar)" RelativePath="extractor\%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>

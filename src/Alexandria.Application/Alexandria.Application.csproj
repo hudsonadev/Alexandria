@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- ARCHITECTURE 1.1/1.2: portas, DTOs e resultados. Referencia somente o Domain; unico pacote: Microsoft.Extensions.Logging.Abstractions (7d item 9). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Alexandria.Application</AssemblyName>
+    <RootNamespace>Alexandria.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Alexandria.Domain\Alexandria.Domain.csproj" />
+  </ItemGroup>
+</Project>

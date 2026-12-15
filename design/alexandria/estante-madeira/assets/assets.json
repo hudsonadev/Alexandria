@@ -1,0 +1,96 @@
+{
+  "tabua-meio.png": {
+    "nativo": [
+      480,
+      32
+    ],
+    "exibicao": "altura 20 (ladrilho horizontal; largura do ladrilho 300)",
+    "bytes": 17856
+  },
+  "tabua-ponta.png": {
+    "nativo": [
+      90,
+      32
+    ],
+    "exibicao": "56 x 20 (direita; espelhar para a esquerda)",
+    "bytes": 4235
+  },
+  "base-meio.png": {
+    "nativo": [
+      520,
+      46
+    ],
+    "exibicao": "altura 30 (ladrilho horizontal; largura do ladrilho 339)",
+    "bytes": 30091
+  },
+  "base-ponta.png": {
+    "nativo": [
+      25,
+      46
+    ],
+    "exibicao": "16 x 30 (esquerda; espelhar para a direita)",
+    "bytes": 2020
+  },
+  "lira.png": {
+    "nativo": [
+      176,
+      416
+    ],
+    "exibicao": "80 x 188 (esquerda; espelhar para a direita)",
+    "bytes": 107140
+  },
+  "poste.png": {
+    "nativo": [
+      28,
+      88
+    ],
+    "exibicao": "largura 13 (ladrilho vertical; altura do ladrilho 41)",
+    "bytes": 3613
+  },
+  "hera-alto.png": {
+    "nativo": [
+      440,
+      410
+    ],
+    "exibicao": "200 x 186 (canto de cima, a esquerda)",
+    "bytes": 210828
+  },
+  "hera-baixo.png": {
+    "nativo": [
+      370,
+      270
+    ],
+    "exibicao": "168 x 123 (canto de baixo, a direita)",
+    "bytes": 129553
+  },
+  "sombra-capa.png": {
+    "nativo": [
+      304,
+      80
+    ],
+    "exibicao": "152 x 40, centrada na base da capa (metade acima, metade abaixo)",
+    "bytes": 2879
+  },
+  "_cores": {
+    "madeira-media": {
+      "modelo": "#6F4326",
+      "tratado": "#573B29"
+    },
+    "madeira-brilho": {
+      "modelo": "#F2CE9E",
+      "tratado": "#897964"
+    },
+    "madeira-sombra": {
+      "modelo": "#382012",
+      "tratado": "#2C1D15"
+    },
+    "hera-media": {
+      "modelo": "#56802E",
+      "tratado": "#374330"
+    },
+    "hera-brilho": {
+      "modelo": "#96BE5A",
+      "tratado": "#444E3C"
+    }
+  }
+}

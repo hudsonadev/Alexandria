@@ -1,0 +1,197 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dlg="clr-namespace:Alexandria.Desktop.Estante.Dialogos"
+                    xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- Dialogos da Estante (FLUXO secao 3; prototipo D.duplicata, D.problema, D.remover, D.editar). Cartao de 440, pedra, linha, sombra-2. -->
+
+    <Style x:Key="CartaoDeDialogo" TargetType="ContentControl">
+        <Setter Property="Width" Value="440"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Cycle"/>
+        <Setter Property="KeyboardNavigation.ControlTabNavigation" Value="Cycle"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <!-- Sombra-2 (0 16 40 -12): retangulo recuado 12, descido 16, borrado 40; fica atras e nunca tem texto dentro. -->
+                        <Border Margin="12,28,12,-4" Background="Black" IsHitTestVisible="False">
+                            <Border.Effect>
+                                <DropShadowEffect ShadowDepth="0" BlurRadius="40" Opacity="0.9" Color="Black"/>
+                            </Border.Effect>
+                        </Border>
+                        <Border Background="{StaticResource Pedra}" BorderBrush="{StaticResource Linha}" BorderThickness="1" Padding="24">
+                            <ContentPresenter/>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TituloDeDialogo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteDisplay}"/>
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+    <Style x:Key="TextoDeDialogo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta2}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,0,0,16"/>
+        <Setter Property="LineHeight" Value="19"/>
+    </Style>
+    <Style x:Key="RotuloDeCampo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta2}"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+    <Style x:Key="MensagemDeCampo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Terracota}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+
+    <!-- Duplicata (DEC-003, DEC-023): Importar outra copia (secundario, a esquerda) · Pular (principal, padrao e Esc). -->
+    <DataTemplate DataType="{x:Type dlg:DuplicataViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogo}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Texto}"/>
+                <CheckBox Style="{StaticResource CaixaDeMarcacao}" Margin="0,-4,0,0" IsChecked="{Binding AplicarAosDemais, Mode=TwoWay}"
+                          Content="{x:Static dlg:DuplicataViewModel.TextoDaCaixa}">
+                    <CheckBox.Visibility>
+                        <Binding Path="MostrarCaixa">
+                            <Binding.Converter>
+                                <BooleanToVisibilityConverter/>
+                            </Binding.Converter>
+                        </Binding>
+                    </CheckBox.Visibility>
+                </CheckBox>
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPrimario}" Content="Pular" Margin="8,0,0,0"
+                            IsDefault="True" IsCancel="True" Command="{Binding PularCommand}" ctl:FocoInicial.Ativo="True"/>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BotaoSecundario}" Content="Importar outra cópia"
+                            Command="{Binding ImportarOutraCopiaCommand}"
+                            ToolTip="Fica com dois livros iguais, cada um com suas marcas"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Erro de importacao (RF-027): causa, "Ele nao entrou na biblioteca.", o que fazer. Mostrar na pasta · OK. -->
+    <DataTemplate DataType="{x:Type dlg:ErroDeImportacaoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogo}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Texto}"/>
+                <DockPanel Margin="0,3,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPrimario}" Content="OK" Margin="8,0,0,0"
+                            IsDefault="True" IsCancel="True" Command="{Binding OkCommand}" ctl:FocoInicial.Ativo="True"/>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BotaoFantasma}" Content="Mostrar na pasta"
+                            Command="{Binding MostrarNaPastaCommand}"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Editar informacoes (RF-003): titulo e autor. -->
+    <DataTemplate DataType="{x:Type dlg:EdicaoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogo}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="Editar informações"/>
+                <TextBlock x:Name="RotuloTitulo" Style="{StaticResource RotuloDeCampo}" Text="Título" Margin="0,8,0,4"/>
+                <TextBox Style="{StaticResource CampoDeTexto}" Text="{Binding Titulo, UpdateSourceTrigger=PropertyChanged}"
+                         AutomationProperties.LabeledBy="{Binding ElementName=RotuloTitulo}" ctl:FocoInicial.Ativo="True"/>
+                <TextBlock Style="{StaticResource MensagemDeCampo}" Text="{Binding MensagemDoTitulo}"
+                           Visibility="{Binding TemMensagemDoTitulo, Converter={StaticResource BoolParaVisibilidade}}"
+                           AutomationProperties.LiveSetting="Assertive"/>
+                <TextBlock x:Name="RotuloAutor" Style="{StaticResource RotuloDeCampo}" Text="Autor" Margin="0,12,0,4"/>
+                <Grid>
+                    <TextBox Style="{StaticResource CampoDeTexto}" Text="{Binding Autor, UpdateSourceTrigger=PropertyChanged}"
+                             AutomationProperties.LabeledBy="{Binding ElementName=RotuloAutor}"/>
+                    <!-- "Sem autor" so existe aqui, como dica do campo vazio; na legenda da capa a ausencia de autor nao escreve nada. -->
+                    <TextBlock Text="Sem autor" Foreground="{StaticResource Tinta3}" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Autor}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <TextBlock Style="{StaticResource MensagemDeCampo}" Text="{Binding MensagemDoAutor}"
+                           Visibility="{Binding TemMensagemDoAutor, Converter={StaticResource BoolParaVisibilidade}}"
+                           AutomationProperties.LiveSetting="Assertive"/>
+                <TextBlock Style="{StaticResource MensagemDeCampo}" Text="{Binding MensagemGeral}" Margin="0,12,0,0"
+                           Visibility="{Binding TemMensagemGeral, Converter={StaticResource BoolParaVisibilidade}}"
+                           AutomationProperties.LiveSetting="Assertive"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button Style="{StaticResource BotaoFantasma}" Content="Cancelar" IsCancel="True" Command="{Binding CancelarEdicaoCommand}"/>
+                    <Button Style="{StaticResource BotaoPrimario}" Content="Salvar" Margin="8,0,0,0" IsDefault="True" Command="{Binding SalvarCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Remover (RF-026): a perda vem antes das opcoes; "So da biblioteca" marcada; Cancelar e o padrao. -->
+    <Style x:Key="BotaoDeRemocao" TargetType="Button" BasedOn="{StaticResource BotaoPerigoContorno}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding BotaoEhPerigoCheio}" Value="True">
+                <Setter Property="Background" Value="{StaticResource Terracota}"/>
+                <Setter Property="Foreground" Value="{StaticResource OuroTinta}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <DataTemplate DataType="{x:Type dlg:RemocaoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogo}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Foreground="{StaticResource Marmore}" Text="{Binding TextoDaPerda}"
+                           Visibility="{Binding TemTextoDaPerda, Converter={StaticResource BoolParaVisibilidade}}"/>
+                <!-- Sem PDF na pasta (A-01): nao ha o que manter nem apagar; so a linha de apoio (LEITOR-ERROS 3.1). -->
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Margin="0,0,0,0" Text="{Binding TextoDoPdf}" AutomationProperties.Name="{Binding TextoDoPdf}"
+                           Visibility="{Binding TextoDoPdf, Converter={StaticResource TextoParaVisibilidade}}"/>
+                <StackPanel Margin="0,0,0,0" AutomationProperties.Name="Como remover"
+                            Visibility="{Binding TemOpcoesDePdf, Converter={StaticResource BoolParaVisibilidade}}">
+                    <RadioButton Style="{StaticResource OpcaoRadio}" GroupName="ModoDeRemocao" IsChecked="{Binding SoDaBiblioteca, Mode=TwoWay}"
+                                 AutomationProperties.Name="Só da biblioteca. O PDF continua na pasta da biblioteca">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Text="Só da biblioteca"/>
+                            <TextBlock FontSize="12" Foreground="{StaticResource Tinta3}" Text="O PDF continua na pasta da biblioteca"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource OpcaoRadio}" GroupName="ModoDeRemocao" IsChecked="{Binding ApagarOPdf, Mode=TwoWay}"
+                                 AutomationProperties.Name="Também apagar o PDF. O arquivo vai para a Lixeira do Windows">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold" Text="Também apagar o PDF"/>
+                            <TextBlock FontSize="12" Foreground="{StaticResource Tinta3}" Text="O arquivo vai para a Lixeira do Windows"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button Style="{StaticResource BotaoFantasma}" Content="Cancelar" IsDefault="True" IsCancel="True"
+                            Command="{Binding CancelarRemocaoCommand}" ctl:FocoInicial.Ativo="True"/>
+                    <Button Style="{StaticResource BotaoDeRemocao}" Content="{Binding TextoDoBotao}" Margin="8,0,0,0" Command="{Binding ConfirmarCommand}"/>
+                </StackPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+</ResourceDictionary>

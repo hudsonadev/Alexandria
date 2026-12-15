@@ -1,0 +1,93 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles"
+                    xmlns:lei="clr-namespace:Alexandria.Desktop.Leitor">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Anotacoes.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- Busca no Leitor (E5-4 parte 2). Fonte: design/alexandria/busca-no-leitor/BUSCA-NO-LEITOR.md e index.html (.res, .vaz1, .vaz2, .meta). Nenhum token novo:
+         so as cores e medidas do tema. Os comandos vem do ViewModel da LeitorView (ancestral UserControl). -->
+
+    <!-- Linha 12 tinta3 do painel (truncamento, consulta longa, paginas sem texto, ocorrencia nao mostrada, dica): some quando nao ha texto. -->
+    <Style x:Key="LinhaDeBusca" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="LineHeight" Value="18"/>
+        <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource Self}}" Value="">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- A linha da lista e um botao sem moldura: o anel de foco de teclado e ouro, por dentro (design .res.foco). -->
+    <Style x:Key="FocoDoResultado">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="1,1,1,2" Stroke="{StaticResource Ouro}" StrokeThickness="2" SnapsToDevicePixels="True" IsHitTestVisible="False"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="BotaoDeResultado" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoDoResultado}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Uma ocorrencia: "P. 112" (display 12, caixa alta) + trecho (13 tinta2, ate 2 linhas). A atual tem filete marmore a esquerda e vai ate a borda do painel
+         (margem -20; padding 18 + filete 2 mantem o texto no lugar); a linha 12 tinta3 sob o trecho so existe quando o viewer nao achou a ocorrencia na pagina (R-11). -->
+    <DataTemplate x:Key="ItemDeResultado" DataType="{x:Type lei:ResultadoDoPainel}">
+        <Button x:Name="IrParaOResultado" Style="{StaticResource BotaoDeResultado}"
+                Command="{Binding DataContext.IrParaResultadoCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                CommandParameter="{Binding}"
+                AutomationProperties.Name="{Binding NomeParaLeitorDeTela}" AutomationProperties.HelpText="{x:Static lei:TextosDeBusca.NomeDoItemDeResultado}">
+            <Grid x:Name="Raiz">
+                <Border x:Name="Linha" BorderBrush="{StaticResource Linha}" BorderThickness="0,0,0,1"/>
+                <Rectangle x:Name="Filete" Width="2" HorizontalAlignment="Left" Fill="{StaticResource Marmore}" Visibility="Collapsed"/>
+                <Grid x:Name="Conteudo" Margin="0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="56"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ctl:TextoEspacado x:Name="Rotulo" Texto="{Binding RotuloDaPagina}" Style="{StaticResource RotuloDoItemDoPainel}" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                    <StackPanel Grid.Column="1">
+                        <ctl:TrechoDeBusca Trecho="{Binding Trecho}"/>
+                        <TextBlock x:Name="NaoMostrada" Style="{StaticResource LinhaDeBusca}" Margin="0,4,0,0" Text="{Binding TextoNaoMostrada}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Button>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding EhAtual}" Value="True">
+                <Setter TargetName="Raiz" Property="Margin" Value="-20,0,0,0"/>
+                <Setter TargetName="Filete" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="Conteudo" Property="Margin" Value="20,10,0,10"/>
+                <Setter TargetName="Rotulo" Property="Foreground" Value="{StaticResource Marmore}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+</ResourceDictionary>

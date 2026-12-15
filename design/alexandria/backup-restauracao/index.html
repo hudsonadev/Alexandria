@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ALEXANDRIA — backup e restauração (E6-5, APROVADO)</title>
+<!--
+  APROVADO pelo gestor em 2026-12-12 (respostas 1A, 2A, 3A, 4A; T-4: só a contagem). Rota A "Alexandria à noite", dose Média.
+  Fonte da verdade da identidade: design/identidade/receitas.md. Reaproveita ../alexandria.css e os recortes de ../estante-madeira/assets/.
+  Uso: index.html                → índice dos estados
+       index.html?s=<estado>     → o estado (prints em 1280x800 e 1024x700, fonte/prints.sh)
+       &w=&h=                    → fixa o tamanho; &limpo=1 → sem a faixa de navegação
+  Especificação e textos: BACKUP-RESTAURACAO.md (mesma pasta). Dados de exemplo coerentes com o protótipo do G3.
+  Só tokens da régua. Exceções: o wireframe cinza (sem marca, como em leitor-erros) e os diálogos do Windows, desenhados em esquema com tokens.
+-->
+<link rel="stylesheet" href="../alexandria.css">
+<style>
+body{overflow:hidden}
+.foco{outline:2px solid var(--ouro);outline-offset:2px}
+/* faixa de título (DEC-026) */
+.tb{height:32px;display:flex;justify-content:flex-end;background:var(--noite)}
+.tb span{width:46px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--tinta2)}
+.tb svg{width:10px;height:10px;stroke:currentColor;stroke-width:1;fill:none}
+.jan-app{position:absolute;left:0;right:0;top:32px;bottom:0;overflow:hidden}
+/* estante de madeira (cópia de ../estante-madeira/index.html, caminhos ajustados) */
+.est{overflow:hidden;padding:0}
+.mov{position:relative}.mov>*{position:absolute}
+.cab2{left:0;height:32px;display:flex;align-items:center}
+.tabua{height:20px;background:url(../estante-madeira/assets/tabua-meio.png) repeat-x 0 0/300px 20px}
+.cornija{height:20px;background:url(../estante-madeira/assets/tabua-meio.png) repeat-x -97px 0/300px 20px}
+.ponta{width:56px;height:20px;background:url(../estante-madeira/assets/tabua-ponta.png) no-repeat 0 0/56px 20px}.ponta.esq{transform:scaleX(-1)}
+.base{height:30px;background:url(../estante-madeira/assets/base-meio.png) repeat-x 0 0/339px 30px}
+.bponta{width:16px;height:30px;background:url(../estante-madeira/assets/base-ponta.png) no-repeat 0 0/16px 30px}.bponta.dir{transform:scaleX(-1)}
+.lira{width:80px;height:188px;background:url(../estante-madeira/assets/lira.png) no-repeat 0 0/80px 188px}.lira.dir{transform:scaleX(-1)}
+.poste{width:13px;background:url(../estante-madeira/assets/poste.png) repeat-y 0 0/13px 41px}.poste.dir{transform:scaleX(-1)}
+.sombra-parede{height:14px;background:linear-gradient(rgba(3,6,12,.55),rgba(3,6,12,0))}
+.contato{width:152px;height:40px;background:url(../estante-madeira/assets/sombra-capa.png) no-repeat 0 0/152px 40px}
+.hera{overflow:hidden}.hera i{position:absolute;display:block}
+.hera.alto i{width:200px;height:186px;background:url(../estante-madeira/assets/hera-alto.png) no-repeat 0 0/200px 186px}
+.hera.baixo i{width:168px;height:123px;background:url(../estante-madeira/assets/hera-baixo.png) no-repeat 0 0/168px 123px}
+.livro{width:120px}.livro .capa{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)!important}
+.livro.foco{outline:none}.livro.foco .capa{outline:2px solid var(--ouro);outline-offset:2px}
+.leg2{width:120px}
+.leg2 b{font:600 13px/17px var(--f-texto);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--marmore)}
+.leg2 small{display:block;font-size:12px;line-height:16px;color:var(--tinta3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg2 small.aviso{color:var(--tinta2);white-space:normal;display:flex;gap:6px;align-items:flex-start}
+.leg2 small.aviso svg{width:14px;height:14px;margin-top:1px;flex:none}
+/* barra durante o backup */
+.prog-bar .eta{color:var(--tinta2)}
+.prog-bar .rot2{font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3)}
+/* menus */
+.menu .off{color:var(--tinta3)}
+.menu .sub{display:block;font-size:12px;color:var(--tinta3);margin-top:1px}
+.menu .item2{display:block!important}
+.menu .motivo{display:block!important;font-size:12px;color:var(--tinta3);padding-top:2px!important}
+/* aviso (toast) */
+.toast{align-items:flex-start;max-width:520px;min-width:400px;gap:12px}
+.toast .ic-t{margin-top:1px;flex:none}
+.toast .tx{flex:1;min-width:0}
+.toast .l1{color:var(--marmore)}
+.toast .l2{display:block;color:var(--tinta2);margin-top:2px}
+.toast .l3{display:block;color:var(--tinta3);margin-top:2px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:400px}
+.toast .ac{display:flex;gap:8px;margin-top:10px}
+.toast .fx{width:24px;height:24px;margin:-2px -8px 0 0;color:var(--tinta3)}
+/* diálogo */
+.dlg{width:480px}
+.dlg p.firme{color:var(--marmore)}
+.dlg p.meta{font-size:12px;color:var(--tinta3);margin:-4px 0 16px}
+.dlg .cmp{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:0 0 16px}
+.dlg .cmp th{font:500 12px var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta3);text-align:right;padding:0 0 6px;font-weight:500}
+.dlg .cmp th:first-child,.dlg .cmp td:first-child{text-align:left}
+.dlg .cmp td{padding:5px 0;border-top:1px solid var(--linha);color:var(--marmore);text-align:right;width:25%}
+.dlg .cmp td:first-child{color:var(--tinta2);width:50%}
+.dlg .status{display:flex;justify-content:space-between;font-size:13px;color:var(--marmore);font-variant-numeric:tabular-nums}
+.dlg .status span{color:var(--tinta2)}
+.dlg .barra-prog{margin:8px 0 16px}
+.dlg .lista{margin:0 0 16px;padding:0;list-style:none;font-size:13px;border-top:1px solid var(--linha)}
+.dlg .lista li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--linha)}
+.dlg .lista li span{color:var(--tinta3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.dlg .feito{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--marmore);margin:0 0 16px}
+.dlg .feito svg{stroke:var(--ouro);margin-top:1px}
+.dlg .feito span{display:block;color:var(--tinta3);font-size:12px}
+.dlg h4{margin-bottom:12px}
+/* dica (tooltip) */
+.dica2{position:absolute;background:var(--pedra);border:1px solid var(--linha);box-shadow:var(--sombra-1);padding:6px 10px;font-size:12px;white-space:nowrap;color:var(--marmore);z-index:8}
+/* arrastar durante o backup */
+.solte{position:absolute;inset:12px 16px 16px;border:1px dashed var(--tinta3);background:rgba(5,9,15,.72);display:flex;align-items:center;justify-content:center;z-index:7}
+.solte span{background:var(--pedra);border:1px solid var(--linha);box-shadow:var(--sombra-1);padding:10px 16px;font-size:14px;color:var(--marmore);display:flex;gap:8px;align-items:center}
+/* diálogo do Windows, em esquema (a aparência real é a do sistema) */
+.so{position:absolute;z-index:20;background:var(--marmore);color:var(--poco);border:1px solid var(--tinta3);box-shadow:var(--sombra-2);font:12px var(--f-texto);display:flex;flex-direction:column}
+.so .t{height:30px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--tinta2)}
+.so .t b{font-weight:400;flex:1}
+.so .end{height:28px;margin:8px 12px;border:1px solid var(--tinta2);display:flex;align-items:center;padding:0 8px}
+.so .meio{flex:1;display:flex;border-top:1px solid var(--tinta2);border-bottom:1px solid var(--tinta2)}
+.so .nav{width:170px;border-right:1px solid var(--tinta2);padding:8px 0}
+.so .nav div,.so .arqs div{padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so .arqs{flex:1;padding:8px 0}
+.so .sel{background:var(--tinta2)}
+.so .pe{display:grid;grid-template-columns:60px 1fr auto auto;gap:8px;align-items:center;padding:10px 12px}
+.so .campo-so{height:24px;border:1px solid var(--tinta3);display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.so .bt{height:24px;min-width:88px;border:1px solid var(--tinta3);display:flex;align-items:center;justify-content:center;padding:0 10px}
+.so .bt.def{border:2px solid var(--poco)}
+.so-rot{position:absolute;z-index:21;font:12px var(--f-texto);color:var(--tinta2);background:var(--pedra);border:1px solid var(--linha);padding:4px 8px}
+/* janela de partida (padrão de ../partida/) */
+.desk{position:absolute;inset:0;background:var(--poco);display:flex;align-items:center;justify-content:center}
+.janp{background:var(--pedra);border:1px solid var(--linha);box-shadow:var(--sombra-2);width:480px}
+.janp .tbp{height:32px;display:flex;align-items:center}
+.janp .tbp .nome{display:flex;align-items:center;gap:8px;padding-left:12px;font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);flex:1}
+.janp .tbp .nome svg{width:16px;height:16px;stroke:var(--ouro);stroke-width:1.2;fill:none}
+.janp .tbp span{width:46px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--tinta2)}
+.janp .tbp span svg{width:10px;height:10px;stroke:currentColor;stroke-width:1;fill:none}
+.janp .cj{padding:8px 24px 24px}
+.janp h4{margin:0 0 12px;font:400 20px/1.25 var(--f-display)}
+.janp p{margin:0 0 12px;color:var(--tinta2);font-size:13px;line-height:1.5}
+.janp p.firme{color:var(--marmore)}
+.janp .log{font-size:12px;color:var(--tinta3);margin:16px 0 0}
+.janp .acoes{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.janp .acoes .esq{margin-right:auto}
+/* wireframe (cinza, sem marca, como em ../leitor-erros) */
+.wf{position:absolute;left:0;top:0;background:#2a2a2a;color:#ddd;font:13px/1.4 Arial,sans-serif;overflow:hidden}
+.wf .col{position:absolute;top:0;bottom:0;width:50%;border-right:1px solid #555}
+.wf .tit{position:absolute;top:12px;left:16px;right:16px;font-weight:bold}
+.wf .nota{position:absolute;left:16px;right:16px;bottom:16px;color:#aaa;font-size:12px}
+.wf .bx{position:absolute;background:#4a4a4a}
+.wf .ln{position:absolute;background:#777;height:8px}
+.wf .br{position:absolute;height:20px;background:#999}
+/* índice */
+.idx{max-width:1040px;margin:0 auto;padding:32px;height:100vh;overflow:auto}
+.idx h1{font:400 32px var(--f-display);margin:0 0 4px}
+.idx .prop{display:inline-block;border:1px solid var(--terracota);color:var(--terracota);font:500 12px var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;margin:8px 0 16px}
+.idx p{color:var(--tinta2)}
+.idx h2{font:500 12px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta3);margin:24px 0 4px}
+.idx table{border-collapse:collapse;width:100%;font-size:13px}
+.idx td{padding:6px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+.idx td:first-child{width:260px}
+.idx a{color:var(--ouro)}
+.nav-p{position:fixed;left:8px;bottom:8px;z-index:50;font-size:12px;background:var(--pedra);border:1px solid var(--linha);padding:4px 8px}
+.nav-p a{color:var(--ouro)}
+</style>
+</head>
+<body class="d2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-busca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16"/></symbol>
+<symbol id="i-imp" viewBox="0 0 18 18"><path d="M9 2v9M5.5 7.5L9 11l3.5-3.5M2 12v4h14v-4"/></symbol>
+<symbol id="i-mais" viewBox="0 0 18 18"><path d="M3.5 9h1M8.5 9h1M13.5 9h1"/></symbol>
+<symbol id="i-ord" viewBox="0 0 18 18"><path d="M3 5h12M5 9h8M7 13h4"/></symbol>
+<symbol id="i-baixo" viewBox="0 0 18 18"><path d="M5 7l4 4 4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 18 18"><path d="M5 5l8 8M13 5l-8 8"/></symbol>
+<symbol id="i-ok" viewBox="0 0 18 18"><path d="M4 9.5l3.2 3.2L14 6"/></symbol>
+<symbol id="i-sembusca" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.5 11.5L16 16M3 3l9 9"/></symbol>
+<!-- novos (propostos): volta de backup e PDF fora da pasta -->
+<symbol id="i-restaurar" viewBox="0 0 18 18"><path d="M3.5 9a5.5 5.5 0 1 0 1.6-3.9M3.5 2.5v3.5H7"/></symbol>
+<symbol id="i-sempdf" viewBox="0 0 18 18"><path d="M4.5 2.5h6l3 3v10h-9zM10.5 2.5v3h3M3 3l12 12"/></symbol>
+<symbol id="i-esfera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.2" transform="rotate(-60 12 12)"/><path d="M12 1.5v21"/></symbol>
+<!-- Marca do ALEXANDRIA (2026-12-14, substitui a esfera): o farol, uma luz so. Desenho da grade de pixels, sem placa; cores por variavel (inativa: --farol-1/2 tinta3, --farol-luz pedra). Fonte: icone/final/svg/alexandria-marca-*.svg -->
+<symbol id="i-farol" viewBox="0 0 24 24"><rect x="5" y="20" width="14" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><path d="M7 20L8 14H16L17 20Z" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="7" y="12" width="10" height="2" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="9" y="9" width="6" height="3" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="9" y="5" width="6" height="4" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="10" y="6" width="4" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><path d="M9 5L12 2.5L15 5Z" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+<symbol id="i-farol-16" viewBox="0 0 16 16"><rect x="3" y="13" width="10" height="1" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="5" y="9" width="6" height="4" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="4" y="8" width="8" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="6" y="6" width="4" height="2" style="fill:var(--farol-2,#B7AE9C);stroke:none"/><rect x="6" y="3" width="4" height="3" style="fill:var(--farol-1,#EDE6D6);stroke:none"/><rect x="7" y="4" width="2" height="2" style="fill:var(--farol-luz,#D9A441);stroke:none"/><rect x="7" y="2" width="2" height="1" style="fill:var(--farol-1,#EDE6D6);stroke:none"/></symbol>
+</defs></svg>
+<div id="raiz"></div>
+<script>
+const P=new URLSearchParams(location.search), S=P.get("s"), LIMPO=P.get("limpo")==="1";
+const W=+(P.get("w")||innerWidth), H=+(P.get("h")||innerHeight);
+const ic=(n,a="")=>`<svg class="i" ${a}><use href="#i-${n}"/></svg>`;
+const ic14=n=>ic(n,"style='width:14px;height:14px'");
+
+/* ---------------- dados de exemplo (os mesmos do G3) ---------------- */
+const PAL=[["#3d4a3a","#e8e1cc"],["#7a2e22","#f0e2c8"],["#c9b98f","#2c2a24"],["#1f3d5c","#e9e4d4"],["#d8cfb8","#3a2d1c"],["#4b3a5a","#eee5d3"],["#111111","#d8c28a"],["#e9e5dc","#8c2b20"],["#2e4b3f","#efe7d2"],["#5c4630","#f1e6cf"],["#9b2f24","#f5ecd8"],["#6b5a3a","#f1e6cf"]];
+/* As cores das capas acima são DADO do PDF (capa gerada pelo Id do livro), iguais às do G3; não são tokens de interface. */
+const L0=[["Meditações","Marco Aurélio",33],["A República","Platão",38],["O Livro do Chá","Kakuzo Okakura",100],["Elementos","Euclides",12],["Odisseia","Homero",0],["Cartas a Lucílio","Sêneca",64],["A Arte da Guerra","Sun Tzu",0],["Hagakure","Yamamoto Tsunetomo",21],["Estatística — apostila","",0,"scan"],["Do Contrato Social","Jean-Jacques Rousseau",5],["Ética a Nicômaco","Aristóteles",0],["O Livro dos Cinco Anéis","Miyamoto Musashi",47]];
+const LIVROS=L0.map((l,i)=>({t:l[0],a:l[1],p:l[2],st:l[3]||"",bg:PAL[i][0],fg:PAL[i][1]}));
+const ARQ_OK="D:\\Backups\\ALEXANDRIA-2026-12-12-1402.alexandria-backup";
+const ARQ_REST="D:\\Backups\\ALEXANDRIA-2026-12-05-0930.alexandria-backup";
+const NOME_REST="ALEXANDRIA-2026-12-05-0930.alexandria-backup";
+
+/* ---------------- peças ---------------- */
+const tb=()=>`<div class="tb"><span><svg viewBox="0 0 10 10"><path d="M0 5.5h10"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5h9v9h-9z"/></svg></span><span><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></span></div>`;
+
+const ETAPAS={prep:["Preparando a cópia",3],emp:["Copiando 5 de 13 arquivos",38],ver:["Conferindo 9 de 13 arquivos",86],conc:["Concluindo",99]};
+function barra(o={}){
+  const busca=`<div class="busca">${ic("busca")}<span>Buscar por título ou autor</span>${W<1200?"":`<span class="num" style="margin-left:auto;font-size:12px;flex:none">Ctrl+F</span>`}</div>`;
+  let imp=`<button class="btn sec">${ic("imp")}Importar PDF</button>`;
+  if(o.backup){const [t0,p]=ETAPAS[o.backup]; const t=W<1200?t0.replace(" arquivos",""):t0;
+    imp=`<div class="prog-bar" role="status" aria-label="Backup: ${t}"><span class="rot2">Backup</span>${t}<div class="mini"><i style="width:${p}%"></i></div>${o.backup==="conc"?"":`<button class="btn fant peq${o.focoCancelar?" foco":""}">Cancelar</button>`}</div>`;}
+  if(o.importando) imp=`<div class="prog-bar" role="status">Importando 2 de 5<div class="mini"><i style="width:40%"></i></div><button class="btn fant peq">Parar importação</button></div>`;
+  return `<div class="bar"><div class="marca"><svg viewBox="0 0 24 24"><use href="#i-farol"/></svg>Alexandria</div>${busca}<div class="esp"></div>
+    <button class="btn fant">${ic("ord")}${W<1200?"Ordenar":"Ordenar: Lidos recentemente"}${ic14("baixo")}</button>
+    ${imp}<button class="btn ico${o.menu?" on":""}${o.focoMenu?" foco":""}" aria-label="Mais opções">${ic("mais")}</button></div>`;
+}
+function capaHtml(l,w,h){
+  const cls="capa"+(l.st==="scan"?" scan":"");
+  const style=l.st==="scan"?"":`background:${l.bg};color:${l.fg};`;
+  return `<div class="${cls}" style="${style}width:${w}px;height:${h}px"><div class="ct">${l.t}</div><div class="ca">${l.st==="scan"?"":l.a}</div>${l.p>0?`<div class="pg" style="width:${l.p}%"></div>`:""}</div>`;
+}
+const continuar=()=>`<div class="cont">${capaHtml(LIVROS[0],100,144)}<div><div class="rot">Continuar</div><h2>Meditações</h2><div class="aut">Marco Aurélio</div>
+  <div class="prog"><div class="trilho"><i style="width:33%"></i></div>p. 112 de 340</div><div class="quando">Lido ontem, 22:40</div></div></div>`;
+function legenda(l){
+  let s=l.a?`<small>${l.a}</small>`:"";
+  if(l.st==="scan") s=`<small class="aviso">${ic("sembusca")}Digitalizado · sem busca</small>`;
+  if(l.st==="sempdf") s=`<small class="aviso">${ic("sempdf")}Sem o PDF</small>`;
+  return `<b>${l.t}</b>${s}`;
+}
+const G={capaW:120,capaH:168,vao:52,ar:16,tabuaH:20,sobre:4,legGap:12,legH:72,liraW:80,liraH:188,liraX:12,folgaLira:8,posteX:68,baseH:30,baseGap:32,cornH:20,heraAltoSobe:32,cab:32};
+G.passo=G.ar+G.capaH-G.sobre+G.tabuaH+G.legGap+G.legH;
+const comLira=W>=1200;
+function estanteMadeira(lista,larg,o={}){
+  const n=Math.max(1,Math.floor(((comLira?larg-2*(G.liraX+G.liraW+G.folgaLira):larg-64)+G.vao)/(G.capaW+G.vao)));
+  const fileiras=Math.ceil(lista.length/n), usadas=Math.min(n,lista.length);
+  const x0=comLira?G.liraX+G.liraW+G.folgaLira:32, fimCapas=x0+usadas*(G.capaW+G.vao)-G.vao, xLiraDir=fimCapas+G.folgaLira;
+  const esq=comLira?G.liraX-8:24, dir=comLira?xLiraDir+G.liraW+8:fimCapas+8;
+  const topo0=G.cab+8+(comLira?(G.heraAltoSobe+G.cornH):0);
+  const h=[`<div class="cab2 rot" style="top:0;left:${x0}px">${lista.length} livros</div>`];
+  const tabua=(y,cls="tabua")=>{h.push(`<div class="sombra-parede" style="left:${esq+4}px;top:${y+20}px;width:${dir-esq-8}px"></div><div class="${cls}" style="left:${esq+30}px;top:${y}px;width:${dir-esq-60}px"></div><div class="ponta esq" style="left:${esq}px;top:${y}px"></div><div class="ponta" style="left:${dir-56}px;top:${y}px"></div>`)};
+  if(comLira) tabua(topo0-G.cornH,"cornija");
+  for(let f=0;f<fileiras;f++){
+    const top=topo0+f*G.passo, yTab=top+G.ar+G.capaH-G.sobre;
+    if(comLira){
+      h.push(`<div class="lira" style="left:${G.liraX}px;top:${top-4}px;z-index:1"></div><div class="lira dir" style="left:${xLiraDir}px;top:${top-4}px;z-index:1"></div>`);
+      const yP=yTab+G.tabuaH, hP=(f<fileiras-1?G.passo-G.ar-G.capaH+G.sobre-G.tabuaH:G.legGap+G.legH+G.baseGap)+4;
+      h.push(`<div class="poste" style="left:${G.liraX+G.posteX}px;top:${yP-2}px;height:${hP}px"></div><div class="poste dir" style="left:${xLiraDir}px;top:${yP-2}px;height:${hP}px"></div>`);
+    }
+    tabua(yTab);
+    lista.slice(f*n,f*n+n).forEach((l,j)=>{const x=x0+j*(G.capaW+G.vao), yC=top+G.ar, i=f*n+j;
+      h.push(`<div class="contato" style="left:${x-16}px;top:${yC+G.capaH-20}px;z-index:2"></div><div class="livro${o.foco===i?" foco":""}" style="left:${x}px;top:${yC}px;z-index:3">${capaHtml(l,G.capaW,G.capaH)}</div><div class="leg2" style="left:${x}px;top:${yTab+G.tabuaH+G.legGap}px">${legenda(l)}</div>`);
+      if(o.menuLivro===i) h.push(menuLivro(x+60,yC+90));
+    });
+  }
+  const yBase=topo0+fileiras*G.passo+G.baseGap;
+  h.push(`<div class="sombra-parede" style="left:${esq+4}px;top:${yBase+G.baseH}px;width:${dir-esq-8}px;height:18px"></div><div class="base" style="left:${esq+16}px;top:${yBase}px;width:${dir-esq-32}px"></div><div class="bponta" style="left:${esq}px;top:${yBase}px"></div><div class="bponta dir" style="left:${dir-16}px;top:${yBase}px"></div>`);
+  if(comLira){
+    const yC=topo0-G.cornH;
+    h.push(`<div class="hera alto" style="left:${G.liraX+G.posteX-71}px;top:${yC-32}px;width:200px;height:186px;z-index:2"><i style="left:0;top:0"></i></div>`);
+    h.push(`<div class="hera baixo" style="left:${xLiraDir-80}px;top:${yBase-99}px;width:168px;height:123px;z-index:2"><i style="left:0;top:0"></i></div>`);
+  }
+  return `<div class="mov" style="height:${yBase+G.baseH+40}px;width:${larg}px">${h.join("")}</div>`;
+}
+function menuLivro(x,y){
+  return `<div class="menu" style="left:${x}px;top:${y}px;z-index:9" role="menu"><div class="on">Abrir<kbd>Enter</kbd></div><div class="off" aria-disabled="true">Editar informações<kbd>F2</kbd></div><hr>
+    <div class="off" aria-disabled="true">Remover…<kbd>Del</kbd></div><div class="motivo">Indisponível até o backup terminar</div></div>`;
+}
+const MENU={
+  primeira:`<div><span class="item2">Fazer backup…</span></div><div>Restaurar backup…</div><div>Abrir pasta da biblioteca</div><hr><div class="meta" style="display:block">Nenhum backup ainda</div>`,
+  lembrada:`<div class="on"><span class="item2">Fazer backup<span class="sub caminho">em D:\\Backups</span></span></div><div>Fazer backup em outra pasta…</div><div>Restaurar backup…</div><div>Abrir pasta da biblioteca</div><hr><div class="meta" style="display:block">Último backup: 5 dez, 09:30</div>`,
+  backup:`<div class="off" aria-disabled="true"><span class="item2">Fazer backup<span class="sub caminho">em D:\\Backups</span></span></div><div class="off" aria-disabled="true">Fazer backup em outra pasta…</div><div class="off" aria-disabled="true">Restaurar backup…</div><div>Abrir pasta da biblioteca</div><hr><div class="meta" style="display:block">Backup e restauração indisponíveis até o backup terminar</div>`,
+  importando:`<div class="off" aria-disabled="true"><span class="item2">Fazer backup<span class="sub caminho">em D:\\Backups</span></span></div><div class="off" aria-disabled="true">Fazer backup em outra pasta…</div><div class="off" aria-disabled="true">Restaurar backup…</div><div>Abrir pasta da biblioteca</div><hr><div class="meta" style="display:block">Backup e restauração indisponíveis até a importação terminar</div>`,
+  depois:`<div class="on"><span class="item2">Fazer backup<span class="sub caminho">em D:\\Backups</span></span></div><div>Fazer backup em outra pasta…</div><div>Restaurar backup…</div><div>Abrir pasta da biblioteca</div><hr><div class="meta" style="display:block">Último backup: hoje, 14:02</div>`,
+};
+const menuGeral=k=>`<div class="menu" style="right:24px;top:52px;width:300px" role="menu">${MENU[k]}</div>`;
+
+/* Estante completa dentro da janela */
+function estante(o={}){
+  const lista=o.lista||LIVROS;
+  let corpo=barra(o)+continuar()+`<div class="est" style="top:240px"><div style="padding-top:16px">${estanteMadeira(lista,W-8,o)}</div></div>`;
+  if(o.menuGeral) corpo+=menuGeral(o.menuGeral);
+  if(o.extra) corpo+=o.extra;
+  if(o.toast) corpo+=o.toast;
+  if(o.dlg) corpo+=`<div class="veu">${o.dlg}</div>`;
+  return `<div class="app" style="width:${W}px;height:${H}px">${tb()}<div class="jan-app">${corpo}</div>${o.sobre||""}</div>`;
+}
+
+/* ---------------- avisos ---------------- */
+function toast({tipo="ok",icone="imp",l1,l2,l3,l2b,l4,ac=[],fixo=true}){
+  const ico=icone?ic(icone,`class="i ic-t" style="color:${tipo==="erro"?"var(--tinta2)":"var(--ouro)"}"`):"";
+  const acoes=ac.length?`<div class="ac">${ac.map(([c,t,f])=>`<button class="btn ${c} peq${f?" foco":""}">${t}</button>`).join("")}</div>`:"";
+  return `<div class="toast${tipo==="erro"?" erro":""}" role="${tipo==="erro"?"alert":"status"}">${ico}<div class="tx"><div class="l1">${l1}</div>${l2?`<span class="l2">${l2}</span>`:""}${l2b?`<span class="l2">${l2b}</span>`:""}${l3?`<span class="l3 caminho">${l3}</span>`:""}${l4?`<span class="l3 num">${l4}</span>`:""}${acoes}</div>${fixo?`<button class="btn ico fx" aria-label="Dispensar o aviso">${ic("x")}</button>`:""}</div>`;
+}
+/* A-04 · textos finais (iguais ao BACKUP-RESTAURACAO.md, seção 5) */
+const AC_RETRY=[["sec","Tentar de novo"],["fant","Escolher outra pasta…"]];
+const AC_OUTRA=[["sec","Escolher outra pasta…"]];
+const ERROS_BACKUP={
+  "backup-erro-espaco":{l1:"O backup não foi feito: falta espaço em D:",l2:"Ele precisa de cerca de 1,2 GB, e há 820 MB livres. Libere espaço ou escolha outra pasta.",ac:AC_RETRY,cod:"backup_sem_espaco"},
+  "backup-erro-indisponivel":{l1:"O backup não foi feito: a pasta D:\\Backups não está disponível",l2:"O disco pode ter sido desconectado ou a pasta, apagada. Conecte o disco e tente de novo, ou escolha outra pasta.",ac:AC_RETRY,cod:"backup_destino_invalido · inexistente"},
+  "backup-erro-permissao":{l1:"O backup não foi feito: não é permitido gravar em D:\\Backups",l2:"Essa pasta não aceita arquivos novos do seu usuário do Windows. Escolha outra pasta.",ac:AC_OUTRA,cod:"backup_destino_invalido · sem permissão"},
+  "backup-erro-app":{l1:"O backup não foi feito: essa é a pasta do próprio ALEXANDRIA",l2:"Um backup guardado aí se perderia junto com a biblioteca. Escolha uma pasta fora dela, de preferência em outro disco.",ac:AC_OUTRA,cod:"backup_destino_invalido · dentro do app"},
+  "backup-erro-fat32":{l1:"O backup não foi feito: o arquivo ficaria grande demais para E:",l2:"Esse disco (FAT32) aceita arquivos de até 4 GB, e este backup teria 5,2 GB. Escolha uma pasta em outro disco.",ac:AC_OUTRA,cod:"backup_destino_invalido · FAT32"},
+  "backup-erro-copia":{l1:"O backup não foi feito: não deu para copiar a biblioteca com segurança",l2:"Às vezes outro programa, como um antivírus, está usando o arquivo dela. Espere alguns segundos e tente de novo.",ac:[["sec","Tentar de novo"]],cod:"backup_falha_snapshot"},
+  "backup-erro-gravacao":{l1:"O backup não foi feito: a gravação em D:\\Backups parou no meio",l2:"O disco pode ter sido desconectado, ou um PDF da biblioteca estava em uso. Nada ficou pela metade na pasta. Tente de novo.",ac:AC_RETRY,cod:"backup_falha_empacotar"},
+  "backup-erro-verificacao":{l1:"O backup não foi feito: o arquivo gravado não passou na conferência",l2:"O que foi lido de volta não bate com o que foi gravado, e o arquivo foi apagado. O disco pode estar com defeito. Tente de novo ou escolha outra pasta.",ac:AC_RETRY,cod:"backup_verificacao_falhou"},
+};
+
+/* ---------------- diálogos ---------------- */
+const dlg=(c,lbl)=>`<div class="dlg" role="alertdialog" aria-label="${lbl}">${c}</div>`;
+const TABELA=(a,b)=>`<table class="cmp"><tr><th></th><th>Agora</th><th>No backup</th></tr>${[["Livros",12,11],["Marcadores",5,4],["Destaques",8,6],["Notas",9,7]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+function dlgRestaurar(o={}){
+  const avisos=(o.antigo?`<p>Este backup é de uma versão anterior do ALEXANDRIA (0.9.0). Ao restaurar, ele é atualizado para esta versão.</p>`:"")+
+    (o.ausentes?`<p>2 livros do backup estão sem o PDF. Eles voltam com as anotações, mas sem as páginas.</p>`:"");
+  let pe;
+  if(o.backupAntes==="andamento") pe=`<div class="status" role="status" style="margin-top:16px">Fazendo backup antes · Copiando 5 de 13 arquivos<span>em D:\\Backups</span></div><div class="barra-prog"><i style="width:38%"></i></div>
+     <div class="acoes" style="margin-top:0;align-items:center"><span style="font-size:12px;color:var(--tinta3);margin-right:auto">A pergunta de restaurar continua aqui depois.</span><button class="btn fant foco">Cancelar o backup</button></div>`;
+  else pe=(o.backupAntes==="feito"?`<div class="feito" style="margin-top:16px">${ic("ok")}<div>Backup feito antes de restaurar<span class="caminho">${ARQ_OK}</span></div></div>`:"")+
+    `<div class="acoes">${o.backupAntes==="feito"?"":`<button class="btn sec esq">Fazer backup antes</button>`}<button class="btn sec foco">Cancelar</button><button class="btn perigo-c">Restaurar</button></div>`;
+  return dlg(`<h4>Restaurar o backup de 5 dez, 09:30?</h4><p class="meta caminho">${ARQ_REST}</p>${TABELA()}
+    <p class="firme" style="margin-bottom:8px">A biblioteca atual é substituída pela do backup. O que não estiver nele é apagado.</p>${avisos}
+    <p class="firme" style="margin:12px 0 0">Isso não pode ser desfeito.</p>${pe}`,"Restaurar o backup de 5 dez, 09:30?");
+}
+const RECUSAS={
+  "recusa-nao-e-backup":{t:"Este arquivo não é um backup do ALEXANDRIA",c:"“fotos-2026.zip” não tem o formato de um backup. Os backups do ALEXANDRIA terminam em .alexandria-backup.",cod:"restauracao_nao_e_backup"},
+  "recusa-vazio":{t:"Este backup está vazio",c:`“${NOME_REST}” tem 0 bytes. A cópia dele pode ter sido interrompida. Use outro backup.`,cod:"restauracao_arquivo_vazio"},
+  "recusa-danificado":{t:"Este backup está danificado",c:"Uma parte dele não confere com o que foi gravado, e ele não pode ser usado. Use outro backup.",cod:"restauracao_manifesto_invalido · restauracao_pacote_corrompido"},
+  "recusa-mais-novo":{t:"Este backup é de uma versão mais nova",c:"Ele foi feito por um ALEXANDRIA mais recente que este (1.0.0). Instale a versão mais recente e restaure por ela.",cod:"restauracao_backup_mais_novo · restauracao_formato_desconhecido"},
+  "recusa-suspeito":{t:"Este arquivo foi recusado por segurança",c:"Ele tem nomes de arquivo ou tamanhos que um backup do ALEXANDRIA nunca teria. Pode ter sido alterado por outro programa. Use outro backup.",cod:"restauracao_pacote_hostil"},
+  "recusa-ilegivel":{t:"Não deu para ler este arquivo",c:"Ele pode estar em uso por outro programa, num disco desconectado ou sem permissão de leitura. Confira e escolha de novo.",cod:"restauracao_arquivo_inacessivel"},
+  "recusa-anterior":{t:"Antes, resolva uma restauração antiga",c:"Uma restauração antiga deixou a pasta “dados.anterior”, com a biblioteca de antes dela. Enquanto ela estiver lá, outra restauração não é feita, para não perdê-la.",n:"Mova essa pasta para fora da pasta do ALEXANDRIA (a Área de Trabalho serve) e restaure de novo. Assim nada se perde.",mostrar:1,cod:"restauracao_anterior_pendente (checagem na inspeção, resposta 3A)"},
+};
+function dlgRecusa(k){const e=RECUSAS[k];
+  return dlg(`<h4>${e.t}</h4><p>${e.c}</p><p class="firme">Nada foi alterado.</p>${e.n?`<p>${e.n}</p>`:""}
+    <div class="acoes">${e.mostrar?`<button class="btn fant esq">Mostrar na pasta</button>`:`<button class="btn fant esq">Escolher outro arquivo…</button>`}<button class="btn sec foco">OK</button></div>`,e.t);}
+const PREP={verif:["Verificando o arquivo",6],extr:["Extraindo 5 de 11 PDFs",44],conf:["Conferindo",97]};
+function dlgPreparo(k){const [t,p]=PREP[k];
+  return dlg(`<h4>Preparando a restauração</h4><p class="meta">Backup de 5 dez, 09:30 · 11 livros · 1,1 GB</p>
+    <div class="status" role="status">${t}<span class="num">${p}%</span></div><div class="barra-prog"><i style="width:${p}%"></i></div>
+    <p>A biblioteca atual só muda depois que tudo estiver conferido. Cancelar não altera nada.</p>
+    <div class="acoes"><button class="btn sec foco">Cancelar</button></div>`,"Preparando a restauração");}
+const ERROS_PREP={
+  "preparo-erro-espaco":{t:"Falta espaço para preparar a restauração",c:"Ela precisa de cerca de 1,1 GB livres no disco C:, onde fica a biblioteca, e há 640 MB.",n:"Libere espaço e tente de novo.",retry:1,cod:"restauracao_sem_espaco"},
+  "preparo-erro-danificado":{t:"Este backup está danificado",c:"Um arquivo dentro dele não confere com o que foi gravado no backup, e a restauração parou antes de mudar qualquer coisa.",n:"Use outro backup.",cod:"restauracao_pacote_corrompido"},
+  "preparo-erro-area":{t:"Não deu para preparar a restauração",c:"O ALEXANDRIA não conseguiu gravar na pasta temporária do disco C:.",n:"Confira o espaço livre e tente de novo. Se o erro voltar, os detalhes estão no log.",retry:1,logs:1,cod:"restauracao_falha_na_area"},
+  "preparo-erro-migracao":{t:"Não deu para atualizar este backup",c:"Ele é de uma versão anterior do ALEXANDRIA (0.9.0) e precisava de um ajuste para esta; o ajuste não terminou.",n:"Os detalhes estão no log.",logs:1,cod:"restauracao_migracao_falhou"},
+  "preparo-erro-agendar":{t:"Não deu para agendar a restauração",c:"O registro dela não pôde ser gravado no disco C:.",n:"Confira o espaço livre e tente de novo.",retry:1,cod:"restauracao_nao_agendada"},
+};
+function dlgErroPrep(k){const e=ERROS_PREP[k];
+  return dlg(`<h4>${e.t}</h4><p>${e.c}</p><p class="firme">Nada foi alterado.</p><p>${e.n}</p>
+    <div class="acoes">${e.logs?`<button class="btn fant esq">Abrir pasta de logs</button>`:""}${e.retry?`<button class="btn sec foco">Tentar de novo</button><button class="btn fant">Fechar</button>`:`<button class="btn sec foco">OK</button>`}</div>`,e.t);}
+const DLG_REINICIANDO=dlg(`<h4>Reiniciando para concluir a restauração</h4><p class="firme">O backup de 5 dez, 09:30 foi conferido: 11 livros, 4 marcadores, 6 destaques e 7 notas.</p>
+  <p style="margin:0">O ALEXANDRIA fecha e abre de novo; a troca acontece na abertura.</p>`,"Reiniciando para concluir a restauração");
+const DLG_REINICIO_FALHOU=dlg(`<h4>Não deu para reiniciar o ALEXANDRIA</h4><p>A restauração está pronta e acontece na próxima vez que o ALEXANDRIA abrir.</p>
+  <p class="firme">Feche e abra o ALEXANDRIA para concluir.</p>  <div class="acoes"><button class="btn sec esq">Cancelar a restauração</button><button class="btn prim foco">Fechar o ALEXANDRIA</button></div>`,"Não deu para reiniciar o ALEXANDRIA");
+const DLG_CONFERINDO=dlg(`<h4>Conferindo o backup…</h4><p class="meta caminho" style="margin-bottom:0">${ARQ_REST}</p><div class="acoes"><button class="btn sec foco">Cancelar</button></div>`,"Conferindo o backup");
+const DLG_AUSENTES=dlg(`<h4>PDFs que ficaram fora do backup</h4><p>Estes livros entraram no backup com as anotações, mas sem o PDF, porque ele não estava na pasta da biblioteca.</p>
+  <ul class="lista"><li>Elementos<span>elementos.pdf</span></li><li>Odisseia<span>odisseia-trad.pdf</span></li></ul>
+  <p>Mudou desde a importação e entrou como está hoje:</p><ul class="lista"><li>Hagakure<span>hagakure.pdf</span></li></ul>
+  <div class="acoes"><button class="btn sec foco">Fechar</button></div>`,"PDFs que ficaram fora do backup");
+
+/* diálogos do Windows (esquema) */
+function soPasta(){const w=640,h=420,x=(W-w)/2,y=(H-h)/2+16;
+  return `<div class="so-rot" style="left:${x}px;top:${y-30}px">Diálogo do Windows (esquema; a aparência é a do sistema)</div><div class="so" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+   <div class="t"><b>Escolha a pasta do backup</b>✕</div><div class="end">Este Computador › Documentos</div>
+   <div class="meio"><div class="nav"><div>Área de Trabalho</div><div class="sel">Documentos</div><div>Este Computador</div><div>Disco local (C:)</div><div>Backups (D:)</div><div>Pendrive (E:)</div></div>
+   <div class="arqs"><div>Contratos</div><div>Faculdade</div><div class="sel">Livros — backup</div><div>Receitas</div></div></div>
+   <div class="pe"><span>Pasta:</span><div class="campo-so">Livros — backup</div><div class="bt def">Selecionar pasta</div><div class="bt">Cancelar</div></div></div>`;}
+function soArquivo(){const w=640,h=420,x=(W-w)/2,y=(H-h)/2+16;
+  return `<div class="so-rot" style="left:${x}px;top:${y-30}px">Diálogo do Windows (esquema; a aparência é a do sistema)</div><div class="so" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+   <div class="t"><b>Escolha o backup para restaurar</b>✕</div><div class="end">Backups (D:) › Backups</div>
+   <div class="meio"><div class="nav"><div>Área de Trabalho</div><div>Documentos</div><div>Este Computador</div><div>Disco local (C:)</div><div class="sel">Backups (D:)</div><div>Pendrive (E:)</div></div>
+   <div class="arqs"><div>ALEXANDRIA-2026-11-28-2210.alexandria-backup</div><div class="sel">ALEXANDRIA-2026-12-05-0930.alexandria-backup</div><div>ALEXANDRIA-2026-12-12-1402.alexandria-backup</div></div></div>
+   <div class="pe"><span>Nome:</span><div class="campo-so">ALEXANDRIA-2026-12-05-0930.alexandria-backup</div><div class="campo-so" style="grid-column:3/5">Backup do ALEXANDRIA (*.alexandria-backup)</div>
+   <span></span><span></span><div class="bt def">Abrir</div><div class="bt">Cancelar</div></div></div>`;}
+
+/* janela de partida: falha irrecuperável (9) */
+function partidaIrrec(){
+  return `<div class="app" style="width:${W}px;height:${H}px"><div class="desk"><div class="janp" role="alertdialog" aria-labelledby="tp">
+   <div class="tbp"><div class="nome"><svg viewBox="0 0 16 16"><use href="#i-farol-16"/></svg>Alexandria</div><span><svg viewBox="0 0 10 10"><path d="M.5.5l9 9M9.5.5l-9 9"/></svg></span></div>
+   <div class="cj"><h4 id="tp">A restauração não terminou</h4>
+   <p>Uma restauração de backup foi interrompida, e o ALEXANDRIA não conseguiu pôr a pasta de dados de volta no lugar.</p>
+   <p class="firme">Nada foi apagado e nenhuma biblioteca vazia foi criada.</p>
+   <p>Seus livros e anotações estão na pasta “dados.anterior”, dentro da pasta do ALEXANDRIA.</p><p>Para voltar a usar: feche esta janela, renomeie “dados.anterior” para “dados” e abra o ALEXANDRIA de novo. Até lá, ele não abre, para não criar uma biblioteca nova por cima.</p>
+   <p class="log">Detalhes no log: <span class="caminho">%LOCALAPPDATA%\\ALEXANDRIA\\logs</span></p>
+   <div class="acoes"><button class="btn fant esq">Abrir a pasta do ALEXANDRIA</button><button class="btn sec foco">Fechar</button></div></div></div></div></div>`;
+}
+
+/* wireframe: duas organizações do backup (cinza) */
+function wireframe(){
+  const hw=W/2, bar=(x)=>`<div class="bx" style="left:${x+16}px;top:48px;width:${hw-32}px;height:28px"></div>`;
+  const capas=(x,veu)=>[0,1,2,3].map(i=>`<div class="bx" style="left:${x+24+i*((hw-48)/4)}px;top:200px;width:${(hw-48)/4-14}px;height:120px;${veu?"opacity:.35":""}"></div>`).join("");
+  const A=`<div class="col" style="left:0"><div class="tit">A · ESCOLHIDA (1A) · progresso na barra, biblioteca usável</div>${bar(0)}
+     <div class="br" style="left:${hw-220}px;top:52px;width:170px;background:#bbb"></div><div class="ln" style="left:${hw-214}px;top:58px;width:60px;background:#666"></div>
+     ${capas(0)}<div class="bx" style="left:${hw-200}px;top:96px;width:180px;height:84px;background:#555;border:1px solid #888"></div>
+     <div class="ln" style="left:${hw-190}px;top:108px;width:120px;background:#aaa"></div><div class="ln" style="left:${hw-190}px;top:124px;width:90px"></div><div class="ln" style="left:${hw-190}px;top:140px;width:140px;background:#666"></div><div class="ln" style="left:${hw-190}px;top:160px;width:100px;background:#666"></div>
+     <div class="bx" style="left:${hw-260}px;top:${H-140}px;width:240px;height:64px;border-left:4px solid #aaa"></div>
+     <div class="nota">1 Menu … mostra o destino lembrado: um clique começa. 2 O botão Importar dá lugar ao progresso (como a importação); dá para ler e anotar. Importar, remover, editar informações e restaurar ficam desabilitados com o motivo. 3 Fim e erro em aviso no canto.</div></div>`;
+  const B=`<div class="col" style="left:${hw}px;border:0"><div class="tit">B · recusada · diálogo de confirmação e progresso modal (G3)</div>${bar(0)}${capas(0,1)}
+     <div class="bx" style="left:${hw/2-150}px;top:150px;width:300px;height:150px;background:#555;border:1px solid #888"></div>
+     <div class="ln" style="left:${hw/2-134}px;top:166px;width:160px;background:#aaa"></div><div class="ln" style="left:${hw/2-134}px;top:186px;width:220px"></div><div class="ln" style="left:${hw/2-134}px;top:202px;width:180px"></div>
+     <div class="br" style="left:${hw/2+20}px;top:268px;width:110px"></div><div class="br" style="left:${hw/2-100}px;top:268px;width:110px;background:#777"></div>
+     <div class="nota">1 Diálogo "Fazer backup em D:\\Backups?" com tamanho e espaço livre; Enter começa. 2 O diálogo vira o progresso (como no G3); nada mais funciona até acabar, então não há o que bloquear. 3 Fim em aviso; erro no próprio diálogo.</div></div>`;
+  return `<div class="wf" style="width:${W}px;height:${H}px">${A}${B}</div>`;
+}
+
+/* ---------------- estados ---------------- */
+const listaVolta=LIVROS.filter((_,i)=>i!==7).map((l,i)=>(i===3||i===4)?{...l,st:"sempdf",a:""}:l); // 11 livros; Elementos e Odisseia sem o PDF
+const toastOk=toast({l1:"Backup salvo",l3:ARQ_OK,l4:"12 livros · 1,2 GB · hoje, 14:02",ac:[["fant","Mostrar na pasta"]]});
+const toastOkAus=toast({l1:"Backup salvo, mas 2 PDFs não estavam na pasta",l2:"Elementos e Odisseia entraram com as anotações, sem o PDF. Hagakure mudou desde a importação e entrou como está hoje.",l3:ARQ_OK,ac:[["fant","Ver quais"],["fant","Mostrar na pasta"]]});
+const ESTADOS={
+ "wireframe":["Wireframe: registro da escolha (A escolhida, resposta 1A; B recusada)",()=>wireframe()],
+ "menu-primeira":["1 · Menu …, primeira vez (nenhuma pasta lembrada)",()=>estante({menuGeral:"primeira",menu:1})],
+ "seletor-pasta":["1 · Seletor de pasta do Windows (só na primeira vez ou em “outra pasta…”)",()=>estante({extra:soPasta()})],
+ "menu-lembrada":["1 · Menu …, pasta lembrada (um clique começa)",()=>estante({menuGeral:"lembrada",menu:1})],
+ "backup-preparando":["1 · Em andamento: Preparando a cópia",()=>estante({backup:"prep"})],
+ "backup-andamento":["1 · Em andamento: Empacotando N de M (foco em Cancelar, com a dica)",()=>estante({backup:"emp",focoCancelar:1,extra:`<div class="dica2" style="right:40px;top:52px">Para o backup e apaga o arquivo incompleto</div>`})],
+ "backup-verificando":["1 · Em andamento: Verificando N de M",()=>estante({backup:"ver"})],
+ "backup-concluindo":["1 · Em andamento: Concluindo (não cancela mais)",()=>estante({backup:"conc"})],
+ "backup-bloqueio-geral":["1 · Bloqueio: menu … durante o backup",()=>estante({backup:"emp",menuGeral:"backup",menu:1})],
+ "backup-bloqueio-livro":["1 · Bloqueio: Editar e Remover… do livro durante o backup",()=>estante({backup:"emp",menuLivro:4,foco:4})],
+ "backup-bloqueio-arrastar":["1 · Bloqueio: arrastar PDFs durante o backup",()=>estante({backup:"emp",extra:`<div style="position:absolute;left:0;right:0;bottom:0;top:240px"><div class="solte"><span>${ic("imp")}Espere o backup terminar para importar</span></div></div>`})],
+ "menu-importando":["1 · Menu … durante uma importação",()=>estante({importando:1,menuGeral:"importando",menu:1})],
+ "backup-ok":["2 · Backup concluído",()=>estante({toast:toastOk})],
+ "backup-ok-ausentes":["2 · Backup concluído com PDFs ausentes e divergente",()=>estante({toast:toastOkAus})],
+ "backup-ausentes-lista":["2 · Ver quais (lista curta)",()=>estante({dlg:DLG_AUSENTES})],
+ "menu-depois":["2 · Menu … depois do backup",()=>estante({menuGeral:"depois",menu:1})],
+};
+Object.keys(ERROS_BACKUP).forEach(k=>{const e=ERROS_BACKUP[k];ESTADOS[k]=["3 · A-04 · "+e.cod,()=>estante({toast:toast({tipo:"erro",icone:"",l1:e.l1,l2:e.l2,ac:e.ac})})]});
+Object.assign(ESTADOS,{
+ "seletor-arquivo":["4 · Seletor de arquivo do Windows (filtro .alexandria-backup)",()=>estante({extra:soArquivo()})],
+ "restaurar-conferindo":["4 · Conferindo o arquivo (só depois de 300 ms)",()=>estante({dlg:DLG_CONFERINDO})],
+ "restaurar":["4 · Inspeção (estante-restaurar revisto)",()=>estante({dlg:dlgRestaurar()})],
+ "restaurar-avisos":["4 · Inspeção com versão antiga e PDFs ausentes",()=>estante({dlg:dlgRestaurar({antigo:1,ausentes:1})})],
+ "restaurar-backup-antes":["4 · Fazer backup antes, em andamento (dentro do diálogo)",()=>estante({dlg:dlgRestaurar({backupAntes:"andamento"})})],
+ "restaurar-backup-feito":["4 · Fazer backup antes, concluído: volta à pergunta",()=>estante({dlg:dlgRestaurar({backupAntes:"feito"})})],
+});
+Object.keys(RECUSAS).forEach(k=>{ESTADOS[k]=["4 · Recusa · "+RECUSAS[k].cod,()=>estante({dlg:dlgRecusa(k)})]});
+Object.keys(PREP).forEach(k=>{ESTADOS["preparando-"+k]=["5 · Preparando: "+PREP[k][0],()=>estante({dlg:dlgPreparo(k)})]});
+Object.keys(ERROS_PREP).forEach(k=>{ESTADOS[k]=["5 · Erro de preparo · "+ERROS_PREP[k].cod,()=>estante({dlg:dlgErroPrep(k)})]});
+Object.assign(ESTADOS,{
+ "reiniciando":["6 · A-03 · Reiniciando (tela breve)",()=>estante({dlg:DLG_REINICIANDO})],
+ "reinicio-falhou":["6 · Reinício falhou",()=>estante({dlg:DLG_REINICIO_FALHOU})],
+ "reinicio-cancelado":["6 · Restauração cancelada depois do reinício falho",()=>estante({toast:toast({icone:"restaurar",l1:"Restauração cancelada",l2:"A biblioteca continua como estava.",fixo:false})})],
+ "volta-restaurado":["7 · Volta: restaurado",()=>estante({lista:LIVROS.filter((_,i)=>i!==7),toast:toast({icone:"restaurar",l1:"Restaurado: 11 livros do backup de 5 dez, 09:30",l2:"4 marcadores, 6 destaques e 7 notas."})})],
+ "volta-restaurado-ausentes":["7 · Volta: restaurado, 2 livros sem o PDF",()=>estante({lista:listaVolta,toast:toast({icone:"restaurar",l1:"Restaurado: 11 livros do backup de 5 dez, 09:30",l2:"4 marcadores, 6 destaques e 7 notas. Elementos e Odisseia voltaram sem o PDF.",ac:[["fant","Ver quais"]]})})],
+ "volta-falhou":["7 · Volta: falha persistente (troca_falhou)",()=>estante({toast:toast({tipo:"erro",icone:"",l1:"A restauração não terminou. Seus livros foram mantidos.",l2:"A biblioteca é a mesma de antes de restaurar. Tente de novo pelo menu de três pontos, no alto da biblioteca. Se falhar outra vez, os detalhes estão no log.",ac:[["fant","Abrir pasta de logs"]]})})],
+ "volta-nao-feita":["7 · Volta: não feita (area_alterada / diario_invalido)",()=>estante({toast:toast({tipo:"erro",icone:"",l1:"A restauração não foi feita. Seus livros foram mantidos.",l2:"Os arquivos preparados para ela mudaram ou sumiram antes da troca; um antivírus ou uma limpeza de disco pode tê-los apagado. Restaure de novo pelo menu de três pontos, no alto da biblioteca."})})],
+ "volta-ambiguo":["7 · Volta: estado ambíguo com a pasta de dados presente",()=>estante({toast:toast({tipo:"erro",icone:"",l1:"A restauração foi interrompida e nada foi apagado",l2:"O ALEXANDRIA abriu a biblioteca que está na pasta de dados. Confira se os livros e as notas mais recentes estão aqui. Se faltar algo, não restaure de novo: os detalhes do que houve estão no log.",ac:[["fant","Abrir pasta de logs"]]})})],
+ "volta-anterior-pendente":["8 · dados.anterior pendente (na volta)",()=>estante({toast:toast({tipo:"erro",icone:"",l1:"A restauração não foi feita. Seus livros foram mantidos.",l2:"Uma restauração antiga deixou a pasta “dados.anterior”, com a biblioteca de antes dela. Mova essa pasta para fora da pasta do ALEXANDRIA (a Área de Trabalho serve) e restaure de novo. Assim nada se perde.",ac:[["fant","Mostrar na pasta"]]})})],
+ "partida-irrecuperavel":["9 · Falha de partida RestauracaoIrrecuperavel",()=>partidaIrrec()],
+});
+
+const raiz=document.getElementById("raiz");
+if(!S){
+  const grupos={};Object.keys(ESTADOS).forEach(k=>{const g=ESTADOS[k][0].split(" · ")[0];(grupos[g]=grupos[g]||[]).push(k)});
+  const nomes={"1":"1 · Fazer backup","2":"2 · Backup concluído","3":"3 · Erro de backup (A-04)","4":"4 · Restaurar: escolher e inspecionar","5":"5 · Preparando a restauração","6":"6 · A-03: reinício","7":"7 · Na volta","8":"8 · dados.anterior pendente","9":"9 · Falha de partida"};
+  raiz.innerHTML=`<div class="idx"><h1>Backup e restauração</h1><div class="prop">Aprovado pelo gestor · 2026-12-12</div>
+   <p>E6-5. Estados que o FLUXO não cobria. Especificação e textos: <code>BACKUP-RESTAURACAO.md</code>. Prints: <code>prints/</code> (1280×800 e 1024×700).</p>
+   ${Object.keys(grupos).map(g=>`<h2>${nomes[g]||g}</h2><table>${grupos[g].map(k=>`<tr><td><a href="?s=${k}">${k}</a></td><td>${ESTADOS[k][0]}</td></tr>`).join("")}</table>`).join("")}</div>`;
+} else if(ESTADOS[S]){
+  raiz.innerHTML=ESTADOS[S][1]()+(LIMPO?"":`<div class="nav-p"><a href="?">índice</a> · ${S} · ${W}×${H}</div>`);
+}
+</script>
+</body>
+</html>

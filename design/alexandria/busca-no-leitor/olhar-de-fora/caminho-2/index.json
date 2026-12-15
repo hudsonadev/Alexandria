@@ -1,0 +1,35 @@
+{
+ "passos": [
+  {
+   "passo": 1,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/01.png",
+   "o_que_a_pessoa_fez": "A pessoa está lendo e aperta Ctrl+F."
+  },
+  {
+   "passo": 2,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/02.png",
+   "o_que_a_pessoa_fez": "Digita “virtudes” e aperta Enter."
+  },
+  {
+   "passo": 3,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/03.png",
+   "o_que_a_pessoa_fez": "Troca para “virtude cavalo justiça” e aperta Enter."
+  },
+  {
+   "passo": 4,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/04.png",
+   "o_que_a_pessoa_fez": "Apaga e digita “?!”."
+  },
+  {
+   "passo": 5,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/05.png",
+   "o_que_a_pessoa_fez": "Troca para “que” e aperta Enter."
+  },
+  {
+   "passo": 6,
+   "arquivo": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/06.png",
+   "o_que_a_pessoa_fez": "Rola a lista até o fim e vai até a última ocorrência dela."
+  }
+ ],
+ "pequena": "C:/Users/H/Documents/Dev/Projetos/bibliotecaDigital/design/alexandria/busca-no-leitor/olhar-de-fora/caminho-2/01-pequena.png"
+}

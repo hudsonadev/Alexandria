@@ -1,0 +1,301 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:bkp="clr-namespace:Alexandria.Desktop.Backup"
+                    xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/DialogosDaEstante.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- Dialogos do backup e da restauracao (BACKUP-RESTAURACAO.md secoes 6 a 8): cartao de 480, so tokens do tema. -->
+
+    <Style x:Key="CartaoDeDialogoDeBackup" TargetType="ContentControl" BasedOn="{StaticResource CartaoDeDialogo}">
+        <Setter Property="Width" Value="480"/>
+    </Style>
+
+    <!-- Linha de apoio (12, tinta3): caminho, meta. -->
+    <Style x:Key="ApoioDeDialogo" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+
+    <!-- Cabecalho da tabela e rotulos em caixa-alta (display 12, tinta3). -->
+    <Style x:Key="CabecalhoDeTabela" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteDisplay}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+    </Style>
+
+    <!-- Trilho de progresso: 4 px de ouro sobre filete de 2 px (receitas: progresso). Valor 0..100, nome acessivel pelo AutomationProperties. -->
+    <Style x:Key="TrilhoDeProgresso" TargetType="ProgressBar">
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="Minimum" Value="0"/>
+        <Setter Property="Maximum" Value="100"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid Height="4">
+                        <Rectangle Height="2" Fill="{StaticResource Linha}"/>
+                        <Grid x:Name="PART_Track">
+                            <Rectangle x:Name="PART_Indicator" Height="4" Fill="{StaticResource Ouro}" HorizontalAlignment="Left"/>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Conferindo o backup (6.2) -->
+    <DataTemplate DataType="{x:Type bkp:ConferindoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}" AutomationProperties.LiveSetting="Polite"/>
+                <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding Caminho}" Margin="0,0,0,20"/>
+                <DockPanel LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoFantasma}" Content="Cancelar" IsDefault="True" IsCancel="True"
+                            Command="{Binding CancelarConferenciaCommand}" ctl:FocoInicial.Ativo="True"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Restaurar o backup (6.3) e "Fazer backup antes" dentro do mesmo dialogo. -->
+    <DataTemplate DataType="{x:Type bkp:RestaurarViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}" Margin="0,0,0,4"/>
+                <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding Caminho}" Margin="0,0,0,16"/>
+
+                <Grid Margin="0,0,0,16" Grid.IsSharedSizeScope="True" AutomationProperties.Name="Agora e no backup">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="96" SharedSizeGroup="Agora"/>
+                            <ColumnDefinition Width="96" SharedSizeGroup="NoBackup"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="1" Style="{StaticResource CabecalhoDeTabela}" Text="AGORA"/>
+                        <TextBlock Grid.Column="2" Style="{StaticResource CabecalhoDeTabela}" Text="NO BACKUP"/>
+                    </Grid>
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding Tabela}" Focusable="False" IsTabStop="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type bkp:LinhaDaTabela}">
+                                <Border BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="0,7"
+                                        AutomationProperties.Name="{Binding NomeAcessivel}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="96" SharedSizeGroup="Agora"/>
+                                            <ColumnDefinition Width="96" SharedSizeGroup="NoBackup"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Rotulo}" FontSize="13" Foreground="{StaticResource Tinta2}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Agora}" FontSize="13" Foreground="{StaticResource Tinta2}" HorizontalAlignment="Right"
+                                                   FontFamily="{StaticResource FonteTexto}" Typography.NumeralAlignment="Tabular"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding NoBackup}" FontSize="13" Foreground="{StaticResource Marmore}" HorizontalAlignment="Right"
+                                                   FontFamily="{StaticResource FonteTexto}" Typography.NumeralAlignment="Tabular"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding BibliotecaSubstituida}" Foreground="{StaticResource Marmore}" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding AvisoDeVersao}" Margin="0,0,0,8"
+                           Visibility="{Binding TemAvisoDeVersao, Converter={StaticResource BoolParaVisibilidade}}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding AvisoDeAusentes}" Margin="0,0,0,8"
+                           Visibility="{Binding TemAvisoDeAusentes, Converter={StaticResource BoolParaVisibilidade}}"/>
+                <StackPanel Margin="0,0,0,16" Visibility="{Binding MostrarLinhaDoBackupFeito, Converter={StaticResource BoolParaVisibilidade}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Style="{StaticResource Icone}" Data="{StaticResource IcOk}" TextElement.Foreground="{StaticResource Ouro}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding BackupFeitoAntes}" FontSize="13" Foreground="{StaticResource Marmore}" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding CaminhoDoBackupFeito}" Margin="26,2,0,0"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource MensagemDeCampo}" Text="{Binding TextoDaFalhaDoBackup}" Margin="0,0,0,16"
+                           Visibility="{Binding MostrarLinhaDoBackupFalhou, Converter={StaticResource BoolParaVisibilidade}}"
+                           AutomationProperties.LiveSetting="Assertive"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Foreground="{StaticResource Marmore}" Margin="0,0,0,2" Text="{Binding NaoPodeSerDesfeito}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Foreground="{StaticResource Marmore}" Margin="0,0,0,0" Text="{Binding PerguntaContinua}"/>
+
+                <!-- Pergunta: Fazer backup antes (esquerda) · Cancelar (padrao, foco, Esc) · Restaurar (perigo contorno). -->
+                <DockPanel Margin="0,20,0,0" LastChildFill="False" Visibility="{Binding MostrarBotoesDaPergunta, Converter={StaticResource BoolParaVisibilidade}}">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPerigoContorno}" Content="Restaurar" Margin="8,0,0,0"
+                            Command="{Binding RestaurarCommand}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoFantasma}" Content="Cancelar" IsDefault="True" IsCancel="True"
+                            Command="{Binding CancelarARestauracaoCommand}" ctl:FocoInicial.Ativo="True"/>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BotaoSecundario}" Content="Fazer backup antes"
+                            Command="{Binding FazerBackupAntesCommand}"
+                            Visibility="{Binding PodeFazerBackupAntes, Converter={StaticResource BoolParaVisibilidade}}"/>
+                </DockPanel>
+
+                <!-- Fazendo backup antes: a mesma faixa, trocada por progresso + Cancelar (so o backup). -->
+                <Grid Margin="0,20,0,0" Visibility="{Binding EmBackupAntes, Converter={StaticResource BoolParaVisibilidade}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                        <TextBlock Text="{Binding TextoDoBackupAntes}" FontSize="13" Foreground="{StaticResource Marmore}" TextTrimming="CharacterEllipsis"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                        <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding PastaDoBackupAntes}" Margin="0,2,0,0"/>
+                        <Grid Height="4" Margin="0,8,0,0">
+                            <Rectangle Height="2" Fill="{StaticResource Linha}"/>
+                            <Rectangle Height="4" Fill="{StaticResource Ouro}" RenderTransformOrigin="0,0.5">
+                                <Rectangle.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding FracaoDoBackupAntes}"/>
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Grid>
+                    </StackPanel>
+                    <Button Grid.Column="1" Style="{StaticResource BotaoFantasma}" Content="Cancelar" IsCancel="True" VerticalAlignment="Center"
+                            Command="{Binding CancelarOBackupCommand}" ToolTip="{Binding DicaDoCancelarBackup}"/>
+                </Grid>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Recusa da inspecao (6.4) -->
+    <DataTemplate DataType="{x:Type bkp:RecusaDaInspecaoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Causa}" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding NadaFoiAlterado}" Foreground="{StaticResource Marmore}" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Passo}" Margin="0,0,0,0"
+                           Visibility="{Binding TemPasso, Converter={StaticResource BoolParaVisibilidade}}"/>
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPrimario}" Content="OK" Margin="8,0,0,0"
+                            IsDefault="True" IsCancel="True" Command="{Binding OkCommand}" ctl:FocoInicial.Ativo="True"/>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BotaoSecundario}" Content="Escolher outro arquivo…"
+                            Command="{Binding EscolherOutroArquivoCommand}"
+                            Visibility="{Binding OferecerEscolherOutro, Converter={StaticResource BoolParaVisibilidade}}"/>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BotaoSecundario}" Content="Mostrar na pasta"
+                            Command="{Binding MostrarNaPastaCommand}"
+                            Visibility="{Binding OferecerMostrarNaPasta, Converter={StaticResource BoolParaVisibilidade}}"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Preparando a restauracao (7): etapa, percentual, trilho de 4 px, garantia e Cancelar (foco). -->
+    <DataTemplate DataType="{x:Type bkp:PreparandoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}" Margin="0,0,0,4"/>
+                <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding Meta}" Margin="0,0,0,16"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Etapa}" FontSize="13" Foreground="{StaticResource Marmore}" TextTrimming="CharacterEllipsis"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Percentual}" FontSize="13" Foreground="{StaticResource Tinta2}" Margin="12,0,0,0"
+                               Typography.NumeralAlignment="Tabular"/>
+                </Grid>
+                <ProgressBar Style="{StaticResource TrilhoDeProgresso}" Margin="0,8,0,0" Value="{Binding Valor, Mode=OneWay}"
+                             AutomationProperties.Name="{Binding NomeAcessivelDoProgresso}"/>
+                <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding Garantia}" Margin="0,16,0,0" TextWrapping="Wrap"/>
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoFantasma}" Content="Cancelar" IsDefault="True" IsCancel="True"
+                            Command="{Binding CancelarPreparoCommand}" ctl:FocoInicial.Ativo="True"
+                            ToolTip="Para o preparo; nada na biblioteca muda"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Erro do preparo (7) -->
+    <DataTemplate DataType="{x:Type bkp:ErroDePreparoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Corpo}" Margin="0,0,0,8" AutomationProperties.LiveSetting="Assertive"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding NadaFoiAlterado}" Foreground="{StaticResource Marmore}" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Passo}" Margin="0,0,0,0"/>
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoFantasma}" Content="{Binding RotuloDaSaida}" Margin="8,0,0,0"
+                            IsCancel="True" Command="{Binding SairCommand}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPrimario}" Content="Tentar de novo" IsDefault="True"
+                            Command="{Binding TentarOutraVezCommand}" ctl:FocoInicial.Ativo="True"
+                            Visibility="{Binding OferecerTentarDeNovo, Converter={StaticResource BoolParaVisibilidade}}"/>
+                    <Button DockPanel.Dock="Left" Style="{StaticResource BotaoFantasma}" Content="Abrir pasta de logs"
+                            Command="{Binding AbrirPastaDeLogsCommand}"
+                            Visibility="{Binding OferecerLogs, Converter={StaticResource BoolParaVisibilidade}}"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Reiniciando para concluir a restauracao (8): sem botoes; o titulo e anunciado (Assertive). -->
+    <DataTemplate DataType="{x:Type bkp:ReiniciandoViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}" AutomationProperties.LiveSetting="Assertive"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Conferido}" Foreground="{StaticResource Marmore}" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Texto}" Margin="0,0,0,0"/>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Reinicio falhou (8): Cancelar a restauracao (secundario, Esc) · Fechar o ALEXANDRIA (principal, foco). -->
+    <DataTemplate DataType="{x:Type bkp:ReinicioFalhouViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}" AutomationProperties.LiveSetting="Assertive"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Corpo}" Margin="0,0,0,8"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Firme}" Foreground="{StaticResource Marmore}" Margin="0,0,0,0"/>
+                <DockPanel Margin="0,20,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPrimario}" Content="Fechar o ALEXANDRIA" Margin="8,0,0,0"
+                            IsDefault="True" Command="{Binding FecharOAplicativoCommand}" ctl:FocoInicial.Ativo="True"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoSecundario}" Content="Cancelar a restauração" IsCancel="True"
+                            Command="{Binding CancelarARestauracaoCommand}"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+
+    <!-- Lista dos livros sem PDF (Ver quais): ausentes e, abaixo, os que mudaram desde a importacao. -->
+    <DataTemplate x:Key="LinhaDeLivroSemPdf" DataType="{x:Type bkp:LinhaDeLivro}">
+        <StackPanel Margin="0,0,0,8" AutomationProperties.Name="{Binding Titulo}">
+            <TextBlock Text="{Binding Titulo}" FontSize="13" Foreground="{StaticResource Marmore}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Style="{StaticResource ApoioDeDialogo}" Text="{Binding Arquivo}"/>
+        </StackPanel>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type bkp:AusentesViewModel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogoDeBackup}" AutomationProperties.Name="{Binding NomeAcessivel}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TituloDeDialogo}" Text="{Binding Titulo}"/>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding Introducao}" Margin="0,0,0,12"
+                           Visibility="{Binding TemAusentes, Converter={StaticResource BoolParaVisibilidade}}"/>
+                <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto" Focusable="False"
+                              Visibility="{Binding TemAusentes, Converter={StaticResource BoolParaVisibilidade}}">
+                    <ItemsControl ItemsSource="{Binding Ausentes}" ItemTemplate="{StaticResource LinhaDeLivroSemPdf}" Focusable="False"/>
+                </ScrollViewer>
+                <TextBlock Style="{StaticResource TextoDeDialogo}" Text="{Binding IntroducaoDosDivergentes}" Margin="0,8,0,12"
+                           Visibility="{Binding TemDivergentes, Converter={StaticResource BoolParaVisibilidade}}"/>
+                <ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto" Focusable="False"
+                              Visibility="{Binding TemDivergentes, Converter={StaticResource BoolParaVisibilidade}}">
+                    <ItemsControl ItemsSource="{Binding Divergentes}" ItemTemplate="{StaticResource LinhaDeLivroSemPdf}" Focusable="False"/>
+                </ScrollViewer>
+                <DockPanel Margin="0,12,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BotaoPrimario}" Content="Fechar" IsDefault="True" IsCancel="True"
+                            Command="{Binding FecharListaCommand}" ctl:FocoInicial.Ativo="True"/>
+                </DockPanel>
+            </StackPanel>
+        </ContentControl>
+    </DataTemplate>
+</ResourceDictionary>
