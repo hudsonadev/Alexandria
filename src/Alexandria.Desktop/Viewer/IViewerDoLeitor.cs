@@ -37,6 +37,16 @@ public interface IViewerDoLeitor
     /// </summary>
     event Action<OcorrenciaMarcada>? AoMarcarOcorrencia;
 
+    /// <summary>
+    /// Botao direito na pagina (ou Shift+F10 / tecla Menu): o viewer pede o menu da pagina (1.1.0, "Usar esta pagina como capa"). So chega com documento aberto.
+    /// Membro com implementacao padrao: viewers falsos de teste antigos continuam validos.
+    /// </summary>
+    event Action<MenuDaPaginaPedido>? AoPedirMenuDaPagina
+    {
+        add { }
+        remove { }
+    }
+
     /// <summary>Tecla que o viewer captura e pertence ao app (ARCHITECTURE 3.10), p.ex. "Escape", "Alt+ArrowLeft", "F9".</summary>
     event Action<string>? AoPressionarAtalho;
 

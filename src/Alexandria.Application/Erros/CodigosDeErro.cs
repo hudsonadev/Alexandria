@@ -170,6 +170,34 @@ public static class CodigosDeErro
         public static readonly CodigoErro PaginaForaDoLivro = new("leitor_pagina_fora_do_livro");
     }
 
+    /// <summary>Capa do livro (1.1.0, DEC-055). Livro inexistente usa <see cref="Catalogo.LivroNaoEncontrado"/>.</summary>
+    public static class Capa
+    {
+        /// <summary>A pagina escolhida para a capa esta fora do livro (menos de 1 ou maior que o total); a escolha nao foi alterada.</summary>
+        public static readonly CodigoErro PaginaForaDoLivro = new("capa_pagina_fora_do_livro");
+
+        /// <summary>A pagina pedida ao extrator nao existe no PDF.</summary>
+        public static readonly CodigoErro PaginaInexistente = new("capa_pagina_inexistente");
+
+        /// <summary>O PDF exige senha para abrir; nao ha imagem para a capa.</summary>
+        public static readonly CodigoErro PdfProtegido = new("capa_pdf_protegido");
+
+        /// <summary>O PDF esta danificado ou nao e um PDF; nao ha imagem para a capa.</summary>
+        public static readonly CodigoErro PdfInvalido = new("capa_pdf_invalido");
+
+        /// <summary>O arquivo do PDF esta vazio.</summary>
+        public static readonly CodigoErro PdfVazio = new("capa_pdf_vazio");
+
+        /// <summary>O PDFium abriu o PDF mas nao renderizou a pagina.</summary>
+        public static readonly CodigoErro RenderFalhou = new("capa_render_falhou");
+
+        /// <summary>A pagina e larga demais para a miniatura (limite do extrator).</summary>
+        public static readonly CodigoErro LarguraExcedida = new("capa_largura_excedida");
+
+        /// <summary>O extrator disse que gravou o bitmap, mas o arquivo falta ou nao confere com as medidas dele.</summary>
+        public static readonly CodigoErro ImagemInvalida = new("capa_imagem_invalida");
+    }
+
     /// <summary>Marcadores de pagina (RF-008, E3-3). Livro inexistente usa <see cref="Catalogo.LivroNaoEncontrado"/>.</summary>
     public static class Marcadores
     {
@@ -392,6 +420,15 @@ public static class CodigosDeErro
         [Conferencia.FalhaAoDispensar] = "Nao foi possivel guardar que o aviso foi dispensado; ele volta na proxima abertura do livro.",
 
         [Notas.CorpoLongoDemais] = "O texto da nota e longo demais e a nota nao foi alterada.",
+        [Capa.PaginaForaDoLivro] = "A pagina escolhida para a capa esta fora do livro e a escolha nao foi alterada.",
+        [Capa.PaginaInexistente] = "A pagina da capa nao existe no PDF.",
+        [Capa.PdfProtegido] = "O PDF exige senha para abrir e nao ha imagem para a capa.",
+        [Capa.PdfInvalido] = "O PDF esta danificado e nao ha imagem para a capa.",
+        [Capa.PdfVazio] = "O arquivo do PDF esta vazio e nao ha imagem para a capa.",
+        [Capa.RenderFalhou] = "Nao foi possivel desenhar a pagina da capa.",
+        [Capa.LarguraExcedida] = "A pagina e larga demais para a miniatura da capa.",
+        [Capa.ImagemInvalida] = "O extrator entregou uma imagem de capa invalida.",
+
         [Notas.CorpoInvalido] = "O texto da nota tem caracteres que nao sao aceitos e a nota nao foi alterada.",
         [Notas.PaginaInvalida] = "A pagina da nota esta fora do livro e nada foi gravado.",
         [Notas.NaoEncontrada] = "A nota nao existe mais neste livro.",

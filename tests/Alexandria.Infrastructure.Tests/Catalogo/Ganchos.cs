@@ -203,6 +203,8 @@ internal sealed class FabricaComGancho : IFabricaDeUnidadeDeTrabalho
         public Task<bool> AplicarMetadadosAutomaticosAsync(LivroId id, MetadadosResolvidos metadados, CancellationToken ct) =>
             _interna.Livros.AplicarMetadadosAutomaticosAsync(id, metadados, ct);
 
+        public Task<bool> DefinirCapaAsync(LivroId id, EscolhaDaCapa capa, CancellationToken ct) => _interna.Livros.DefinirCapaAsync(id, capa, ct);
+
         public async Task ConfirmarAsync(CancellationToken ct)
         {
             await _ganchos.Passar(Passo.AntesDoCommit);

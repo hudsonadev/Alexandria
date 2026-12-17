@@ -57,6 +57,15 @@ public sealed class PastasDoAplicativo
     /// <summary>Memoria local do arquivo alterado (E7-5): medidas dos PDFs e dispensas do aviso, por livro. Mesmo lugar e padrao do aviso da restauracao.</summary>
     public string ArquivoDosArquivosAlterados => Path.Combine(Avisos, "arquivos-alterados.json");
 
+    /// <summary>Dados regeneraveis do aplicativo. FORA de <c>dados\</c> (nunca entra no backup nem na area de restauracao) e fora de <see cref="GarantirCriadas"/>: cada cache cria a sua pasta quando precisa.</summary>
+    public string Cache => Path.Combine(Raiz, "cache");
+
+    /// <summary>
+    /// Miniaturas das capas (1.1.0, DEC-055): <c>&lt;sha256&gt;-p&lt;pagina&gt;-h&lt;altura&gt;.jpg</c> dentro de uma subpasta com a versao do gerador. Regeneravel; restaurar um backup nao a toca
+    /// (a chave e o hash do PDF, entao continua valida) e, numa maquina nova, comeca vazia e se refaz sozinha.
+    /// </summary>
+    public string CacheDeCapas => Path.Combine(Cache, "covers");
+
     /// <summary>Cria o que faltar; nao altera nada que ja exista. Idempotente.</summary>
     public void GarantirCriadas()
     {

@@ -33,4 +33,7 @@ public sealed record LivroResumo(
     /// diferente do importado, ENQUANTO a pessoa dispensou ou nao a faixa do Leitor. Nunca vale junto com <see cref="PdfAusente"/>.
     /// </summary>
     public bool PdfAlterado { get; init; }
+
+    /// <summary>Escolha da capa do livro (DEC-055); padrao: pagina 1. Preenchida pela consulta da Estante.</summary>
+    public EscolhaDaCapa Capa { get; init; }
 }

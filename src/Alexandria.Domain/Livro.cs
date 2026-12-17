@@ -21,10 +21,13 @@ public sealed class Livro
     public DateTimeOffset ImportadoEm { get; }
     public DateTimeOffset? UltimaLeituraEm { get; }
 
+    /// <summary>Escolha da capa (DEC-055). Livro novo: pagina 1.</summary>
+    public EscolhaDaCapa Capa { get; }
+
     public Livro(
         LivroId id, string titulo, string? autor, string? editora, int? ano, string? descricao,
         FonteDosMetadados fonte, string arquivoRelativo, string nomeOriginal, long tamanhoBytes, HashSha256 hash, int totalPaginas,
-        SituacaoTexto situacaoTexto, int versaoIndice, DateTimeOffset importadoEm, DateTimeOffset? ultimaLeituraEm)
+        SituacaoTexto situacaoTexto, int versaoIndice, DateTimeOffset importadoEm, DateTimeOffset? ultimaLeituraEm, EscolhaDaCapa capa = default)
     {
         if (ano is < 1 or > 9999)
             throw new ArgumentOutOfRangeException(nameof(ano), ano, "Esperado ano entre 1 e 9999.");
@@ -50,6 +53,7 @@ public sealed class Livro
         VersaoIndice = versaoIndice;
         ImportadoEm = importadoEm;
         UltimaLeituraEm = ultimaLeituraEm;
+        Capa = capa;
     }
 
     /// <summary>Mesma regra do CHECK de book_file.rel_path (DATA-MODEL 2.6): relativo, com "/", sem ".." como segmento.</summary>

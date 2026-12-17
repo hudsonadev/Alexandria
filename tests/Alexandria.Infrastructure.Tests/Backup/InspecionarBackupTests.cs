@@ -134,11 +134,11 @@ public sealed class InspecionarBackupTests : IDisposable
     {
         await CriarBomAsync();
 
-        var r = await InspecionarAsync(_bom, versaoDoApp: 2);
+        var r = await InspecionarAsync(_bom, versaoDoApp: RestauracaoDeTeste.Versao + 1);
 
         Assert.True(r.Sucesso, r.Sucesso ? "" : r.Erro.Mensagem);
-        Assert.Equal(1, r.Valor.VersaoDoEsquema);
-        Assert.Equal(2, r.Valor.VersaoDoEsquemaDoApp);
+        Assert.Equal(RestauracaoDeTeste.Versao, r.Valor.VersaoDoEsquema);
+        Assert.Equal(RestauracaoDeTeste.Versao + 1, r.Valor.VersaoDoEsquemaDoApp);
         Assert.True(r.Valor.ExigeMigracao);
     }
 
@@ -292,13 +292,13 @@ public sealed class InspecionarBackupTests : IDisposable
     public async Task Esquema_mais_novo_que_o_do_aplicativo_e_recusado_com_a_mensagem_certa()
     {
         await CriarBomAsync();
-        var novo = RestauracaoDeTeste.Reescrever(_bom, Destino("novo.alexandria-backup"), manifesto: j => j["versaoEsquema"] = 2);
+        var novo = RestauracaoDeTeste.Reescrever(_bom, Destino("novo.alexandria-backup"), manifesto: j => j["versaoEsquema"] = RestauracaoDeTeste.Versao + 1);
 
-        await AssertRecusadoAsync(novo, CodigosDeErro.Restauracao.BackupMaisNovo, "esquema 2");
+        await AssertRecusadoAsync(novo, CodigosDeErro.Restauracao.BackupMaisNovo, $"esquema {RestauracaoDeTeste.Versao + 1}");
         var r = await InspecionarAsync(novo);
         Assert.Contains("versao mais nova do ALEXANDRIA", r.Erro.Mensagem, StringComparison.Ordinal);
-        // Com o aplicativo conhecendo o esquema 2, o mesmo arquivo passa.
-        Assert.True((await InspecionarAsync(novo, versaoDoApp: 2)).Sucesso);
+        // Com o aplicativo conhecendo o esquema seguinte, o mesmo arquivo passa.
+        Assert.True((await InspecionarAsync(novo, versaoDoApp: RestauracaoDeTeste.Versao + 1)).Sucesso);
     }
 
     [Fact]

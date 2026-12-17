@@ -7,9 +7,9 @@ namespace Alexandria.Desktop.Tests.Estante;
 public sealed class GeometriaDaEstanteTests
 {
     [Theory]
-    // Aceite 2: em 1280, 1366, 1440, 1600 e 1920 (menos 8 px de rolagem) sao 6, 7, 7, 8 e 10 colunas.
+    // 1.1.0: coluna de 132 e vao de 40 (passo 172). Em 1280, 1366, 1440, 1600 e 1920 (menos 8 px de rolagem) sao 6, 6, 7, 8 e 10 colunas.
     [InlineData(1272, 6)]
-    [InlineData(1358, 7)]
+    [InlineData(1358, 6)]
     [InlineData(1432, 7)]
     [InlineData(1592, 8)]
     [InlineData(1912, 10)]
@@ -19,7 +19,7 @@ public sealed class GeometriaDaEstanteTests
     }
 
     [Theory]
-    // Compacto: piso((L - 64 + 52) / 172): as colunas do G3, sem liras.
+    // Compacto: piso((L - 64 + 40) / 172): 1024 vira 5 colunas.
     [InlineData(1100, 6)]
     [InlineData(1024, 5)]
     [InlineData(1160, 6)]
@@ -43,11 +43,11 @@ public sealed class GeometriaDaEstanteTests
     [Fact]
     public void A_largura_minima_para_n_colunas_e_exata()
     {
-        // n colunas com liras cabem em 148 + 172 n; um DIP a menos perde uma.
-        Assert.Equal(6, GeometriaDaEstante.CalcularColunas(148 + 172 * 6, false));
-        Assert.Equal(5, GeometriaDaEstante.CalcularColunas(148 + 172 * 6 - 1, false));
-        Assert.Equal(6, GeometriaDaEstante.CalcularColunas(12 + 172 * 6, true));
-        Assert.Equal(5, GeometriaDaEstante.CalcularColunas(12 + 172 * 6 - 1, true));
+        // n colunas com liras cabem em 160 + 172 n; um DIP a menos perde uma.
+        Assert.Equal(6, GeometriaDaEstante.CalcularColunas(160 + 172 * 6, false));
+        Assert.Equal(5, GeometriaDaEstante.CalcularColunas(160 + 172 * 6 - 1, false));
+        Assert.Equal(6, GeometriaDaEstante.CalcularColunas(24 + 172 * 6, true));
+        Assert.Equal(5, GeometriaDaEstante.CalcularColunas(24 + 172 * 6 - 1, true));
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public sealed class GeometriaDaEstanteTests
         Assert.Equal(4, g.Fileiras);
         Assert.Equal(100, g.X0);
         Assert.Equal(12, g.XDaLiraEsquerda);
-        Assert.Equal(100 + 172 * 6 - 52 + 8, g.XDaLiraDireita); // xD = 1088
+        Assert.Equal(100 + 172 * 6 - 40 + 8, g.XDaLiraDireita); // xD = 1100
         Assert.Equal(4, g.Esquerda);
         Assert.Equal(g.XDaLiraDireita + 88, g.Direita);
         Assert.Equal(80, g.XDoPosteEsquerdo);
@@ -75,8 +75,8 @@ public sealed class GeometriaDaEstanteTests
         Assert.Equal(6, g.Colunas);
         Assert.Equal(3, g.ColunasUsadas);
         Assert.Equal(1, g.Fileiras);
-        Assert.Equal(100 + 172 * 3 - 52 + 8, g.XDaLiraDireita); // xD = 572
-        Assert.Equal(572 + 88, g.Direita);
+        Assert.Equal(100 + 172 * 3 - 40 + 8, g.XDaLiraDireita); // xD = 584
+        Assert.Equal(584 + 88, g.Direita);
     }
 
     [Fact]
@@ -100,11 +100,13 @@ public sealed class GeometriaDaEstanteTests
     {
         var g = GeometriaDaEstante.Calcular(1272, itens: 13, compacto: false);
 
-        Assert.Equal(new Rect(100, 108, 120, 168), g.Capa(0));
-        Assert.Equal(new Rect(100 + 172 * 5, 108, 120, 168), g.Capa(5));
-        Assert.Equal(new Rect(100, 108 + 284, 120, 168), g.Capa(6)); // 1a da 2a fileira
-        Assert.Equal(new Rect(100, 108 + 284 * 2, 120, 168), g.Capa(12)); // 13o livro: 3a fileira, 1a coluna
-        Assert.Equal(new Rect(100, 108 + 284 * 2, 120, 268), g.Item(12)); // o item inclui a legenda: 168 + 28 + 72
+        // Capa(i) e a COLUNA de 132; a capa real (100 a 132, ou 120 desenhada) fica a esquerda dela.
+        Assert.Equal(new Rect(100, 108, 132, 168), g.Capa(0));
+        Assert.Equal(new Rect(100, 108, 120, 168), g.Capa(0, 120));
+        Assert.Equal(new Rect(100 + 172 * 5, 108, 132, 168), g.Capa(5));
+        Assert.Equal(new Rect(100, 108 + 284, 132, 168), g.Capa(6)); // 1a da 2a fileira
+        Assert.Equal(new Rect(100, 108 + 284 * 2, 132, 168), g.Capa(12)); // 13o livro: 3a fileira, 1a coluna
+        Assert.Equal(new Rect(100, 108 + 284 * 2, 132, 268), g.Item(12)); // o item inclui a legenda: 168 + 28 + 72
         Assert.Equal(268, GeometriaDaEstante.AlturaDoItem);
     }
 
@@ -129,12 +131,12 @@ public sealed class GeometriaDaEstanteTests
         Assert.Equal(6, g.Colunas);
         Assert.Equal(32, g.X0);
         Assert.Equal(24, g.Esquerda);
-        Assert.Equal(32 + 172 * 6 - 52 + 8, g.Direita); // fim da ultima capa + 8
+        Assert.Equal(32 + 172 * 6 - 40 + 8, g.Direita); // fim da ultima coluna + 8
         Assert.Equal(40, g.TopoDaFileira(0));
         Assert.Equal(40 + 284, g.TopoDaFileira(1));
         Assert.Equal(40 + 284 * 3 + 32, g.YDaBase);
         Assert.Equal(g.YDaBase + 70, g.Altura);
-        Assert.Equal(new Rect(32, 56, 120, 168), g.Capa(0));
+        Assert.Equal(new Rect(32, 56, 132, 168), g.Capa(0));
     }
 
     [Fact]
@@ -143,7 +145,7 @@ public sealed class GeometriaDaEstanteTests
         var g = GeometriaDaEstante.Calcular(1100, itens: 2, compacto: true);
 
         Assert.Equal(2, g.ColunasUsadas);
-        Assert.Equal(32 + 172 * 2 - 52 + 8, g.Direita);
+        Assert.Equal(32 + 172 * 2 - 40 + 8, g.Direita);
     }
 
     [Fact]

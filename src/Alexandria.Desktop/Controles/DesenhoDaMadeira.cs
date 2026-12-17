@@ -65,9 +65,9 @@ public static class DesenhoDaMadeira
     public static void HeraDeBaixo(DrawingContext dc, double x, double y) =>
         dc.DrawImage(Imagens.HeraBaixo, new Rect(x, y, 168, 123));
 
-    /// <summary>Sombra de contato sob a capa: 152 x 40 em (capaX - 16, capaY + 148).</summary>
+    /// <summary>Sombra de contato sob a capa: (largura da capa + 32) x 40 em (capaX - 16, capaY + 148); 152 x 40 na capa desenhada de 120 (CAPA-DO-LIVRO 2.2).</summary>
     public static void SombraDeContato(DrawingContext dc, Rect capa) =>
-        dc.DrawImage(Imagens.SombraDaCapa, new Rect(capa.X - 16, capa.Y + 148, 152, 40));
+        dc.DrawImage(Imagens.SombraDaCapa, new Rect(capa.X - 16, capa.Y + 148, capa.Width + 32, 40));
 
     private static void SombraNaParede(DrawingContext dc, double x, double y, double largura, double altura)
     {

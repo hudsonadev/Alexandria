@@ -31,4 +31,10 @@ public interface IRepositorioLivros : IConsultasDeLivros
     /// So some se a unidade de trabalho for confirmada. Devolve false se o livro nao existe. Nunca toca em arquivo.
     /// </summary>
     Task<bool> RemoverAsync(LivroId id, CancellationToken ct);
+
+    /// <summary>
+    /// Grava a escolha da capa (DEC-055): modo e pagina de uma vez, nada mais. Nao valida a pagina contra o total (e do caso de uso, que le o livro na mesma
+    /// transacao). Devolve false se o livro nao existe.
+    /// </summary>
+    Task<bool> DefinirCapaAsync(LivroId id, EscolhaDaCapa capa, CancellationToken ct);
 }

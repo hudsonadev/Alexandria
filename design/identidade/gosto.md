@@ -84,6 +84,15 @@
   - Janela pequena inativa: a torre fica tinta3 e **a luz apaga** (a janela da lanterna vira a cor da pedra). Troca de estado, sem animação.
 - **Layout do G3: aguardando aprovação do G3** (a aprovação formal será pedida ao gestor pela coordenação).
 
+- 2026-12-17 · **Capa do livro na Estante (1.1.0, DEC-055): escolhas do gestor.** Respostas de 2026-12-16 e aprovação "Aprovo tudo" de 2026-12-17 (`memory/APPROVALS.md`). Especificação: `design/alexandria/capa-do-livro/CAPA-DO-LIVRO.md`.
+  - Papel: o livro se reconhece antes de ler o título. A imagem da página leva de volta à leitura; a legenda continua com título e autor.
+  - Largura (resposta 1): altura fixa 168; largura pela proporção da página, entre 100 e 132; página inteira, sem recorte. Escolhido a opção (b), contra a recomendação (a).
+  - Legenda sob a capa (resposta 2): como hoje.
+  - Página 1 só com texto ou em branco (resposta 3): mostrar a página assim mesmo. Sem regra automática de "página sem capa". Escolhido contra a recomendação (a).
+  - Tom (resposta 4): véu de noite de 8% sobre a imagem. Escolhido contra a recomendação (a).
+  - Outra página (resposta 5): menu "Usar esta página como capa" no Leitor e seção Capa em Editar informações (Página 1, Página N, Capa desenhada). Escolhida a tela do print, opção (a). A opção de só digitar o número em Editar informações não foi escolhida.
+  - Alto contraste da capa (resposta 6): fora da 1.1.0.
+
 ## Pós-MVP registrado (não desenhar sem novo pedido)
 
 - Página papiro / página invertida para leitura noturna.
@@ -103,6 +112,8 @@
 
 - Vetos de partida da skill: interruptor decorativo, card com informação demais, rótulo redundante, texto de enchimento, duas ações equivalentes lado a lado, sombra exagerada, blob por blur, layout de card genérico.
 - Não misturar rotas: nada de vermelhão, washi ou selo 読 da rota B na ALEXANDRIA.
+
+- Capa do livro (1.1.0, 2026-12-17): recorte central fixo de 120 × 168; legenda só no foco; imagem sem véu; regra automática de "página sem capa" (só texto ou em branco); tela de alto contraste nesta versão. Descartados no desenho da Orochi (2026-12-16); prints em `design/alexandria/capa-do-livro/prints/descartado/`.
 
 ## Exceções ao checklist
 

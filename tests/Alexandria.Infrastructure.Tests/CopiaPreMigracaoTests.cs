@@ -98,7 +98,7 @@ public sealed class CopiaPreMigracaoTests
         Migrador(banco, [.. real, proxima], NovaCopia(banco)).Migrar();
 
         var copia = Assert.Single(Directory.GetFiles(PastaDeCopias(banco)));
-        Assert.Matches(@"pre-migration-v1-to-v2-\d{8}T\d{6}Z\.db$", copia);
+        Assert.Matches($@"pre-migration-v{real.Count}-to-v{real.Count + 1}-\d{{8}}T\d{{6}}Z\.db$", copia);
         using var c2 = new SqliteConnection($"Data Source={copia};Mode=ReadOnly;Pooling=False");
         c2.Open();
         Assert.Empty(VerificadorDeBanco.IntegridadeCompleta(c2));

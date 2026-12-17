@@ -9,7 +9,10 @@ public sealed record ComandoDoExtrator(
     [property: JsonPropertyName("cmd")] string? Comando,
     [property: JsonPropertyName("pdf")] string? CaminhoPdf,
     [property: JsonPropertyName("de")] int? PrimeiraPagina = null,
-    [property: JsonPropertyName("ignorar")] int[]? PaginasAIgnorar = null);
+    [property: JsonPropertyName("ignorar")] int[]? PaginasAIgnorar = null,
+    [property: JsonPropertyName("pagina")] int? Pagina = null,
+    [property: JsonPropertyName("altura")] int? Altura = null,
+    [property: JsonPropertyName("saida")] string? Saida = null);
 
 /// <summary>Mensagem do extrator para o app (uma linha de stdout). Campos nulos nao vao ao fio.</summary>
 public sealed record MensagemDoExtrator(
@@ -28,7 +31,10 @@ public sealed record MensagemDoExtrator(
     [property: JsonPropertyName("chars")] int? Caracteres = null,
     [property: JsonPropertyName("imgs")] int? Imagens = null,
     [property: JsonPropertyName("trunc")] bool? Truncada = null,
-    [property: JsonPropertyName("ms")] int? Milissegundos = null)
+    [property: JsonPropertyName("ms")] int? Milissegundos = null,
+    [property: JsonPropertyName("w")] int? Largura = null,
+    [property: JsonPropertyName("h")] int? AlturaDoBitmap = null,
+    [property: JsonPropertyName("nb")] long? PixelsNaoBrancos = null)
 {
     public static MensagemDoExtrator DeInspecao(InspecaoPdf inspecao) => new(
         ProtocoloDoExtrator.Versao,
@@ -60,6 +66,14 @@ public sealed record MensagemDoExtrator(
         Imagens: pagina.Indicadores.Imagens,
         Truncada: pagina.Indicadores.Truncada,
         Milissegundos: pagina.Indicadores.Milissegundos);
+
+    /// <summary>A resposta de <c>capa</c>: o bitmap ja esta gravado em <c>saida</c>; aqui so as medidas.</summary>
+    public static MensagemDoExtrator DeCapa(int largura, int altura, long pixelsNaoBrancos) => new(
+        ProtocoloDoExtrator.Versao,
+        ProtocoloDoExtrator.Mensagens.Capa,
+        Largura: largura,
+        AlturaDoBitmap: altura,
+        PixelsNaoBrancos: pixelsNaoBrancos);
 
     public static MensagemDoExtrator DeErro(string codigo) =>
         new(ProtocoloDoExtrator.Versao, ProtocoloDoExtrator.Mensagens.Erro, Codigo: codigo);

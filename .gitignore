@@ -38,3 +38,7 @@ referencias/
 # Memoria e instrucoes do fluxo de agentes (locais, nao versionadas)
 memory/
 CLAUDE.md
+
+# Capas de editoras extraidas dos PDFs do gestor (direitos autorais; nao versionar)
+design/alexandria/capa-do-livro/amostras/
+design/alexandria/capa-do-livro/prints/

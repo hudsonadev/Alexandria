@@ -3,6 +3,7 @@ using Alexandria.Application.Armazenamento;
 using Alexandria.Application.Backup;
 using Alexandria.Application.Backup.Guardas;
 using Alexandria.Application.Busca;
+using Alexandria.Application.Capas;
 using Alexandria.Application.Catalogo;
 using Alexandria.Application.Configuracao;
 using Alexandria.Application.Extracao;
@@ -14,6 +15,7 @@ using Alexandria.Desktop.Leitor;
 using Alexandria.Desktop.Servicos;
 using Alexandria.Infrastructure.Armazenamento;
 using Alexandria.Infrastructure.Backup;
+using Alexandria.Infrastructure.Capas;
 using Alexandria.Infrastructure.Configuracao;
 using Alexandria.Infrastructure.Extracao;
 using Alexandria.Infrastructure.Instancia;
@@ -77,9 +79,39 @@ internal static class RegistroDeServicos
         servicos.AddSingleton<IArmazenamentoArquivos>(sp => new ArmazenamentoDeArquivos(
             sp.GetRequiredService<PastasDoAplicativo>(), sp.GetRequiredService<ILixeira>()));
         // Um cliente so do extrator para as duas portas (inspecao e extracao de paginas); cada chamada inicia o seu processo.
-        servicos.AddSingleton(_ => new ExtratorEmProcessoSeparado(new OpcoesDoExtrator(CaminhoDoExtrator.Padrao())));
+        servicos.AddSingleton(sp => new ExtratorEmProcessoSeparado(
+            new OpcoesDoExtrator(CaminhoDoExtrator.Padrao()) with { PastaDasCapas = ManutencaoDasCapasNaPartida.PastaDosBitmapsEm(sp.GetRequiredService<PastasDoAplicativo>()) }));
         servicos.AddSingleton<IExtratorTexto>(sp => sp.GetRequiredService<ExtratorEmProcessoSeparado>());
         servicos.AddSingleton<IExtratorDePaginas>(sp => sp.GetRequiredService<ExtratorEmProcessoSeparado>());
+        // Capa do livro (1.1.0, DEC-055): a imagem vem do comando "capa" do mesmo extrator, vira JPEG com o WPF e fica em cache\covers (fora de dados\ e do backup);
+        // a escolha (Primeira, Pagina N, Desenhada) e do banco e passa pela guarda do backup como as outras gravacoes.
+        servicos.AddSingleton<IRenderizadorDePagina>(sp => sp.GetRequiredService<ExtratorEmProcessoSeparado>());
+        servicos.AddSingleton<IConversorDeCapa, ConversorDeCapaWpf>();
+        servicos.AddSingleton<ICacheDeCapas>(sp => new CacheDeCapasEmDisco(
+            sp.GetRequiredService<PastasDoAplicativo>().CacheDeCapas, relogio: sp.GetRequiredService<TimeProvider>(), log: sp.GetRequiredService<ILogger<CacheDeCapasEmDisco>>()));
+        servicos.AddSingleton<IServicoDeCapas>(sp => new ServicoDeCapas(
+            sp.GetRequiredService<IConsultasDeLivros>(),
+            sp.GetRequiredService<IConsultasDeReferenciaDosArquivos>(),
+            sp.GetRequiredService<IInspetorDeArquivoDoLivro>(),
+            sp.GetRequiredService<IArmazenamentoArquivos>(),
+            sp.GetRequiredService<ICacheDeCapas>(),
+            sp.GetRequiredService<IRenderizadorDePagina>(),
+            sp.GetRequiredService<IConversorDeCapa>(),
+            sp.GetRequiredService<TimeProvider>(),
+            sp.GetRequiredService<ILogger<ServicoDeCapas>>()));
+        servicos.AddSingleton<IObterCapaDoLivro, ObterCapaDoLivro>();
+        Guardar<IDefinirCapaDoLivro, DefinirCapaDoLivro>(servicos, (interno, c) => new DefinirCapaDoLivroGuardado(interno, c));
+        servicos.AddSingleton<ManutencaoDasCapasNaPartida>();
+        // Miniatura de uma pagina qualquer em Editar informacoes (Pagina 1, Pagina N, a escolha atual): mesmo cache e mesma chave do servico de capas.
+        servicos.AddSingleton<IMiniaturasDaEdicao>(sp => new MiniaturasDaEdicao(
+            sp.GetRequiredService<IConsultasDeLivros>(),
+            sp.GetRequiredService<IInspetorDeArquivoDoLivro>(),
+            sp.GetRequiredService<IArmazenamentoArquivos>(),
+            sp.GetRequiredService<ICacheDeCapas>(),
+            sp.GetRequiredService<IRenderizadorDePagina>(),
+            sp.GetRequiredService<IConversorDeCapa>(),
+            sp.GetRequiredService<ILogger<MiniaturasDaEdicao>>(),
+            ImagensDeCapa.EscalaDoMonitor));
         // Texto e indice (E5-2): normalizador e classificador puros, a extracao com recuperacao de queda, e a reindexacao de um livro ja importado.
         servicos.AddSingleton<INormalizadorDeTexto, NormalizadorDeTexto>();
         servicos.AddSingleton<IClassificadorDeTexto>(sp => new ClassificadorDeTexto(sp.GetRequiredService<INormalizadorDeTexto>()));
@@ -212,6 +244,8 @@ internal static class RegistroDeServicos
             AtualizarNota = sp.GetRequiredService<IAtualizarNota>(),
             ExcluirNota = sp.GetRequiredService<IExcluirNota>(),
             ListarNotas = sp.GetRequiredService<IListarNotasDoLivro>(),
+            ObterCapa = sp.GetRequiredService<IObterCapaDoLivro>(),
+            DefinirCapa = sp.GetRequiredService<IDefinirCapaDoLivro>(),
             Estante = sp.GetRequiredService<IPonteDaEstante>(),
             Seletor = sp.GetRequiredService<ISeletorDeArquivos>(),
             Explorador = sp.GetRequiredService<IExploradorDeArquivos>(),

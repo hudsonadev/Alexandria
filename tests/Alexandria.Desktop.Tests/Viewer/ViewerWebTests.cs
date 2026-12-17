@@ -216,6 +216,7 @@ public sealed partial class ViewerWebTests
         Assert.Equal(LimitesDoProtocolo.OcorrenciasTermosMaximos, Inteiro(js, "OCORRENCIAS_TERMOS_MAX"));
         Assert.Equal(LimitesDoProtocolo.OcorrenciaTermoMaximo, Inteiro(js, "OCORRENCIA_TERMO_MAX"));
         Assert.Equal(LimitesDoProtocolo.OrdemNaPaginaMaxima, Inteiro(js, "ORDEM_NA_PAGINA_MAX"));
+        Assert.Equal(LimitesDoProtocolo.PontoDoMenuMaximo, Inteiro(js, "PONTO_DO_MENU_MAX"));
     }
 
     [Fact]

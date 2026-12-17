@@ -69,6 +69,14 @@ public sealed class RegistroDeServicosTests
         Assert.Contains(typeof(Alexandria.Application.Leitura.IAlternarMarcador), resolvidos);
         Assert.Contains(typeof(Alexandria.Application.Leitura.IExcluirMarcador), resolvidos);
         Assert.Contains(typeof(Alexandria.Application.Leitura.IListarMarcadores), resolvidos);
+        Assert.Contains(typeof(Alexandria.Application.Capas.IServicoDeCapas), resolvidos);
+        Assert.Contains(typeof(Alexandria.Application.Capas.IObterCapaDoLivro), resolvidos);
+        Assert.Contains(typeof(Alexandria.Application.Capas.IDefinirCapaDoLivro), resolvidos);
+        Assert.Contains(typeof(Alexandria.Application.Capas.ICacheDeCapas), resolvidos);
+        Assert.Contains(typeof(Alexandria.Desktop.Servicos.IMiniaturasDaEdicao), resolvidos);
+        Assert.Contains(typeof(Alexandria.Application.Capas.IRenderizadorDePagina), resolvidos);
+        Assert.Contains(typeof(Alexandria.Application.Capas.IConversorDeCapa), resolvidos);
+        Assert.Contains(typeof(Alexandria.Desktop.Composicao.ManutencaoDasCapasNaPartida), resolvidos);
     }
 
     internal static void EmThreadSta(Action acao)

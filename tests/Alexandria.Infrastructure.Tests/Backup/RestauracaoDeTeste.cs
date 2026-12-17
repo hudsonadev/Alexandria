@@ -18,9 +18,12 @@ internal static class RestauracaoDeTeste
 {
     public static IReadOnlyList<ScriptDeMigracao> Scripts => ScriptsEmbutidos.Carregar();
 
-    /// <summary>Esquema 2 de TESTE (o produto so tem o 1): aditivo, como manda o DATA-MODEL 5.1.</summary>
-    public static IReadOnlyList<ScriptDeMigracao> ScriptsComVersaoDois(string sql = "CREATE TABLE teste_v2 (id INTEGER PRIMARY KEY, nota TEXT); INSERT INTO teste_v2 (nota) VALUES ('migrado');") =>
-        [.. Scripts, new ScriptDeMigracao(2, "teste_v2", sql)];
+    /// <summary>Esquema atual do aplicativo (a versao do ultimo script embutido). Os testes de backup nunca fixam este numero: ele sobe a cada migracao nova.</summary>
+    public static int Versao => Scripts.Count;
+
+    /// <summary>Esquema SEGUINTE ao do produto (<see cref="Versao"/> + 1), de TESTE: aditivo, como manda o DATA-MODEL 5.1. Serve para provar a migracao da copia de preparo.</summary>
+    public static IReadOnlyList<ScriptDeMigracao> ScriptsComVersaoSeguinte(string sql = "CREATE TABLE teste_v2 (id INTEGER PRIMARY KEY, nota TEXT); INSERT INTO teste_v2 (nota) VALUES ('migrado');") =>
+        [.. Scripts, new ScriptDeMigracao(Scripts.Count + 1, "teste_v2", sql)];
 
     public static InspetorDeBackup Inspetor(AmbienteDeBackup a, OpcoesDoBackup? opcoes = null, IBancoDeDados? banco = null, int? versaoDoApp = null) =>
         new(banco ?? a.Banco, versaoDoApp ?? Scripts.Count, opcoes ?? new OpcoesDoBackup());

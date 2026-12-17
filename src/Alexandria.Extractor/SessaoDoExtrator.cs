@@ -9,6 +9,9 @@ namespace Alexandria.Extractor;
 /// <summary>Extracao de paginas (E5-1): emite a inspecao e as paginas por <paramref name="emitir"/> e devolve como terminou.</summary>
 internal delegate DesfechoDaExtracao ExtrairPaginas(string caminho, OpcoesDeExtracao opcoes, Action<MensagemDoExtrator> emitir, out int paginasEntregues, CancellationToken ct);
 
+/// <summary>Renderizacao de uma pagina para a capa (1.1.0): grava o BMP em <paramref name="saida"/> e devolve as medidas em <paramref name="capa"/>.</summary>
+internal delegate DesfechoDaCapa RenderizarCapaDaPagina(string caminho, int pagina, int altura, string saida, CancellationToken ct, out CapaRenderizada capa);
+
 /// <summary>
 /// Uma execucao do extrator: le um comando de stdin, responde em NDJSON por stdout e devolve o codigo de saida
 /// (ProtocoloDoExtrator.CodigosDeSaida). Nenhuma entrada o derruba; toda recusa e uma mensagem <c>erro</c> com codigo fixo.
@@ -21,9 +24,12 @@ internal sealed class SessaoDoExtrator
     private readonly Stream _erro;
     private readonly Func<string, CancellationToken, InspecaoPdf> _inspecionar;
     private readonly ExtrairPaginas _extrair;
+    private readonly RenderizarCapaDaPagina? _renderizarCapa;
 
-    public SessaoDoExtrator(Stream entrada, Stream saida, Stream erro, Func<string, CancellationToken, InspecaoPdf> inspecionar, ExtrairPaginas extrair)
+    public SessaoDoExtrator(
+        Stream entrada, Stream saida, Stream erro, Func<string, CancellationToken, InspecaoPdf> inspecionar, ExtrairPaginas extrair, RenderizarCapaDaPagina? renderizarCapa = null)
     {
+        _renderizarCapa = renderizarCapa;
         _entrada = entrada;
         _saida = saida;
         _erro = erro;
@@ -87,6 +93,7 @@ internal sealed class SessaoDoExtrator
             ProtocoloDoExtrator.Comandos.Cancelar => Recusar(ProtocoloDoExtrator.CodigosDeErro.Cancelado, ProtocoloDoExtrator.CodigosDeSaida.Cancelado),
             ProtocoloDoExtrator.Comandos.Inspecionar => Inspecionar(comando.CaminhoPdf, leitor),
             ProtocoloDoExtrator.Comandos.Extrair => Extrair(comando, leitor),
+            ProtocoloDoExtrator.Comandos.Capa when _renderizarCapa is not null => Capa(comando, leitor, _renderizarCapa),
             _ => Entrada(ProtocoloDoExtrator.CodigosDeErro.ComandoDesconhecido),
         };
     }
@@ -161,6 +168,64 @@ internal sealed class SessaoDoExtrator
                 return ProtocoloDoExtrator.CodigosDeSaida.Sucesso;
         }
     }
+
+    /// <summary>
+    /// Comando <c>capa</c>: <c>pagina</c> a partir de 1, <c>altura</c> entre os limites do protocolo e <c>saida</c> um caminho absoluto de unidade local terminado em .bmp.
+    /// Qualquer outra coisa e parametro invalido, sem tocar o disco.
+    /// </summary>
+    private int Capa(ComandoDoExtrator comando, LeitorDeLinhas leitor, RenderizarCapaDaPagina renderizar)
+    {
+        if (!ValidadorDeCaminho.EhValido(comando.CaminhoPdf) || !ValidadorDeCaminho.EhValido(comando.Saida))
+        {
+            return Recusar(ProtocoloDoExtrator.CodigosDeErro.CaminhoInvalido, ProtocoloDoExtrator.CodigosDeSaida.CaminhoInvalido);
+        }
+
+        if (comando.Pagina is not >= 1
+            || comando.Altura is not (>= ProtocoloDoExtrator.AlturaMinimaDaCapa and <= ProtocoloDoExtrator.AlturaMaximaDaCapa)
+            || !comando.Saida!.EndsWith(".bmp", StringComparison.OrdinalIgnoreCase))
+        {
+            return Entrada(ProtocoloDoExtrator.CodigosDeErro.ParametroInvalido);
+        }
+
+        using var cancelamento = new CancellationTokenSource();
+        VigiarCancelamento(leitor, cancelamento);
+
+        DesfechoDaCapa desfecho;
+        CapaRenderizada capa;
+        try
+        {
+            desfecho = renderizar(comando.CaminhoPdf!, comando.Pagina.Value, comando.Altura.Value, comando.Saida, cancelamento.Token, out capa);
+        }
+        catch (OperationCanceledException)
+        {
+            return Recusar(ProtocoloDoExtrator.CodigosDeErro.Cancelado, ProtocoloDoExtrator.CodigosDeSaida.Cancelado);
+        }
+        catch (Exception e) when (e is IOException and not SaidaFechadaException or UnauthorizedAccessException or SecurityException or NotSupportedException)
+        {
+            return Recusar(ProtocoloDoExtrator.CodigosDeErro.ArquivoIlegivel, ProtocoloDoExtrator.CodigosDeSaida.CaminhoInvalido);
+        }
+
+        switch (desfecho)
+        {
+            case DesfechoDaCapa.Renderizada:
+                Escrever(MensagemDoExtrator.DeCapa(capa.Largura, capa.Altura, capa.PixelsNaoBrancos));
+                Escrever(MensagemDoExtrator.Fim());
+                return ProtocoloDoExtrator.CodigosDeSaida.Sucesso;
+            case DesfechoDaCapa.LarguraExcedida:
+                return Recusar(ProtocoloDoExtrator.CodigosDeErro.LimiteExcedido, ProtocoloDoExtrator.CodigosDeSaida.LimiteExcedido);
+            default:
+                return Recusar(CodigoDeErroDaCapa(desfecho), ProtocoloDoExtrator.CodigosDeSaida.CapaRecusada);
+        }
+    }
+
+    private static string CodigoDeErroDaCapa(DesfechoDaCapa desfecho) => desfecho switch
+    {
+        DesfechoDaCapa.PaginaInexistente => ProtocoloDoExtrator.CodigosDeErro.PaginaInexistente,
+        DesfechoDaCapa.PdfProtegido => ProtocoloDoExtrator.CodigosDeErro.PdfProtegido,
+        DesfechoDaCapa.PdfInvalido => ProtocoloDoExtrator.CodigosDeErro.PdfInvalido,
+        DesfechoDaCapa.PdfVazio => ProtocoloDoExtrator.CodigosDeErro.PdfVazio,
+        _ => ProtocoloDoExtrator.CodigosDeErro.RenderFalhou,
+    };
 
     /// <summary><c>de</c> a partir de 1; <c>ignorar</c> com ate 64 numeros de pagina positivos. Qualquer outra coisa e parametro invalido.</summary>
     private static bool TentarLerOpcoes(ComandoDoExtrator comando, out OpcoesDeExtracao opcoes)

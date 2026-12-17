@@ -61,7 +61,7 @@ public static class LeitorDeEventos
     };
 
     private static readonly HashSet<string> TiposConhecidos =
-        ["pronto", "documentoAberto", "erroDocumento", "posicaoRestaurada", "posicaoMudou", "selecaoMudou", "acaoSelecao", "destaqueClicado", "pinoClicado", "ocorrenciaMarcada", "atalho", "fechado", "diagnostico"];
+        ["pronto", "documentoAberto", "erroDocumento", "posicaoRestaurada", "posicaoMudou", "selecaoMudou", "acaoSelecao", "destaqueClicado", "pinoClicado", "ocorrenciaMarcada", "menuDaPagina", "atalho", "fechado", "diagnostico"];
 
     public static LeituraDeEvento Ler(string? json)
     {
@@ -156,6 +156,9 @@ public static class LeitorDeEventos
             case "ocorrenciaMarcada":
                 d!.SoPermite("pagina", "ordemNaPagina", "achada");
                 return new OcorrenciaMarcada(Pagina(d), d.Inteiro("ordemNaPagina", 1, LimitesDoProtocolo.OrdemNaPaginaMaxima), d.Booleano("achada"));
+            case "menuDaPagina":
+                d!.SoPermite("pagina", "x", "y");
+                return new MenuDaPaginaPedido(Pagina(d), d.Numero("x", 0, LimitesDoProtocolo.PontoDoMenuMaximo), d.Numero("y", 0, LimitesDoProtocolo.PontoDoMenuMaximo));
             case "atalho":
                 d!.SoPermite("combinacao");
                 var combinacao = d.Texto("combinacao", LimitesDoProtocolo.TamanhoMaximoDaCombinacao, 1);

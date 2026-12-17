@@ -36,7 +36,7 @@ public sealed class ZipMaliciosoRecusadoTests : IDisposable
         public string Destino(string nome = "forjado") => Path.Combine(Pasta, nome + ".alexandria-backup");
     }
 
-    private sealed record Caso(string Nome, CodigoErro? Inspecao, CodigoErro Preparo, Func<Forja, string> Forjar, int VersaoDoApp = 1);
+    private sealed record Caso(string Nome, CodigoErro? Inspecao, CodigoErro Preparo, Func<Forja, string> Forjar, bool AppUmaVersaoAdiante = false);
 
     private async Task<Forja> PrepararAmbienteAsync()
     {
@@ -132,7 +132,7 @@ public sealed class ZipMaliciosoRecusadoTests : IDisposable
         new Caso("manifesto-com-formato-desconhecido", CodigosDeErro.Restauracao.FormatoDesconhecido, CodigosDeErro.Restauracao.FormatoDesconhecido, f => RestauracaoDeTeste.Reescrever(
             f.Bom, f.Destino(), manifesto: j => j["formato"] = 9)),
         new Caso("manifesto-de-esquema-mais-novo", CodigosDeErro.Restauracao.BackupMaisNovo, CodigosDeErro.Restauracao.BackupMaisNovo, f => RestauracaoDeTeste.Reescrever(
-            f.Bom, f.Destino(), manifesto: j => j["versaoEsquema"] = 2)),
+            f.Bom, f.Destino(), manifesto: j => j["versaoEsquema"] = RestauracaoDeTeste.Versao + 1)),
         new Caso("entrada-a-mais", Corrompido, Corrompido, f => RestauracaoDeTeste.Reescrever(
             f.Bom, f.Destino(), entradas: e => [.. e, new ZipDeTeste.EntradaLida($"livros/{f.LivroId}/outro.pdf", "x"u8.ToArray(), CompressionLevel.NoCompression)])),
         new Caso("entrada-a-menos", Corrompido, Corrompido, f => RestauracaoDeTeste.Reescrever(f.Bom, f.Destino(), entradas: e => [.. e.Where(x => x.Nome != f.PdfNome)])),
@@ -223,7 +223,7 @@ public sealed class ZipMaliciosoRecusadoTests : IDisposable
         new Caso("divergente-que-nao-diverge", null, Corrompido, f => RestauracaoDeTeste.Reescrever(
             f.Bom, f.Destino(), manifesto: j => j["divergentes"]!.AsArray().Add(f.PdfNome))),
         new Caso("user_version-do-banco-diferente-do-manifesto", null, Corrompido, f => RestauracaoDeTeste.Reescrever(
-            f.Bom, f.Destino(), manifesto: j => j["versaoEsquema"] = 2), VersaoDoApp: 2),
+            f.Bom, f.Destino(), manifesto: j => j["versaoEsquema"] = RestauracaoDeTeste.Versao + 1), AppUmaVersaoAdiante: true),
     }.ToDictionary(c => c.Nome);
 
     public static TheoryData<string> NomesDosCasos()
@@ -257,13 +257,13 @@ public sealed class ZipMaliciosoRecusadoTests : IDisposable
         Assert.StartsWith(CodigosDeErro.MensagemPadrao(erro.Codigo), erro.Mensagem, StringComparison.Ordinal);
     }
 
-    private async Task ExecutarCasoAsync(Forja f, string pacote, CodigoErro? inspecao, CodigoErro preparo, int versaoDoApp = 1)
+    private async Task ExecutarCasoAsync(Forja f, string pacote, CodigoErro? inspecao, CodigoErro preparo, bool appUmaVersaoAdiante = false)
     {
         var dadosAntes = RestauracaoDeTeste.Arvore(_ambiente.Pastas.Dados);
         var hash = AmbienteDeBackup.Sha256DoArquivo(pacote);
-        var scripts = versaoDoApp == 1 ? RestauracaoDeTeste.Scripts : RestauracaoDeTeste.ScriptsComVersaoDois();
+        var scripts = appUmaVersaoAdiante ? RestauracaoDeTeste.ScriptsComVersaoSeguinte() : RestauracaoDeTeste.Scripts;
 
-        var inspecionado = await RestauracaoDeTeste.Inspetor(_ambiente, versaoDoApp: versaoDoApp).ExecutarAsync(pacote, CancellationToken.None);
+        var inspecionado = await RestauracaoDeTeste.Inspetor(_ambiente, versaoDoApp: RestauracaoDeTeste.Versao + (appUmaVersaoAdiante ? 1 : 0)).ExecutarAsync(pacote, CancellationToken.None);
         if (inspecao is { } esperadaNaInspecao)
         {
             Assert.True(inspecionado.Falhou, "a inspecao deveria recusar");
@@ -317,7 +317,7 @@ public sealed class ZipMaliciosoRecusadoTests : IDisposable
         var f = await PrepararAmbienteAsync();
         var pacote = caso.Forjar(f);
 
-        await ExecutarCasoAsync(f, pacote, caso.Inspecao, caso.Preparo, caso.VersaoDoApp);
+        await ExecutarCasoAsync(f, pacote, caso.Inspecao, caso.Preparo, caso.AppUmaVersaoAdiante);
     }
 
     // ---------------------------------------------------------------- path traversal e nomes hostis (extra e renomeada)

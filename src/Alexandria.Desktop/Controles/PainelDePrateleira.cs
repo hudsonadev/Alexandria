@@ -92,6 +92,10 @@ public sealed class PainelDePrateleira : Panel
         }
     }
 
+    /// <summary>A largura da capa do item: a do <see cref="CapaDaGrade"/> (100 a 132 com imagem, 120 desenhada); sem ela, a coluna inteira.</summary>
+    private static double LarguraDaCapaDe(UIElement filho) =>
+        filho is CapaDaGrade { LarguraDaCapa: > 0 } capa ? Math.Min(capa.LarguraDaCapa, GeometriaDaEstante.LarguraDaCapa) : GeometriaDaEstante.LarguraDaCapa;
+
     private static bool MesmaMadeira(GeometriaDaEstante a, GeometriaDaEstante b) =>
         a.ComMoldura == b.ComMoldura && a.Colunas == b.Colunas && a.ColunasUsadas == b.ColunasUsadas && a.Fileiras == b.Fileiras
         && a.Esquerda == b.Esquerda && a.Direita == b.Direita;
@@ -140,10 +144,10 @@ public sealed class PainelDePrateleira : Panel
             }
         }
 
-        // Camada 2: sombra de contato de cada capa e, por cima, a hera.
+        // Camada 2: sombra de contato de cada capa (na largura dela) e, por cima, a hera.
         for (var i = 0; i < InternalChildren.Count; i++)
         {
-            DesenhoDaMadeira.SombraDeContato(dc, g.Capa(i));
+            DesenhoDaMadeira.SombraDeContato(dc, g.Capa(i, LarguraDaCapaDe(InternalChildren[i])));
         }
 
         if (g.ComMoldura)

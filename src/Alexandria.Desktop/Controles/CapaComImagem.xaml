@@ -1,0 +1,65 @@
+<UserControl x:Class="Alexandria.Desktop.Controles.CapaComImagem"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles"
+             Focusable="False" IsTabStop="False" IsHitTestVisible="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <!-- Camadas, de baixo para cima (CAPA-DO-LIVRO 2.4): fundo poco (so aparece fora da faixa), imagem, veu de noite a 8% so sobre a imagem, lombada de 6 px, luz de 1 px em cima e a esquerda,
+         e o progresso (trilho poco de 4 px com o filete ouro de 3 px) ACIMA do veu. A imagem e decorativa: fica fora da arvore de automacao (o nome do livro vem dos dados). -->
+    <Grid Background="{StaticResource Poco}" ClipToBounds="True">
+        <Image x:Name="Figura" Source="{Binding Imagem, RelativeSource={RelativeSource AncestorType=ctl:CapaComImagem}}" RenderOptions.BitmapScalingMode="HighQuality">
+            <Image.Style>
+                <Style TargetType="Image">
+                    <!-- Valores padrao no estilo (nao no elemento): um valor local venceria o gatilho de "fora da faixa". -->
+                    <Setter Property="Stretch" Value="Fill"/>
+                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                    <Setter Property="VerticalAlignment" Value="Stretch"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ForaDaFaixa, RelativeSource={RelativeSource AncestorType=ctl:CapaComImagem}}" Value="True">
+                            <Setter Property="Stretch" Value="Uniform"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Bottom"/>
+                        </DataTrigger>
+                        <!-- So a imagem gerada agora entra com 200 ms de opacidade; do cache e com movimento reduzido a troca e seca. -->
+                        <DataTrigger Binding="{Binding AnimarEntrada, RelativeSource={RelativeSource AncestorType=ctl:CapaComImagem}}" Value="True">
+                            <DataTrigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </DataTrigger.EnterActions>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Image.Style>
+        </Image>
+        <Rectangle x:Name="Veu" Fill="#140E1726"/>
+        <Rectangle x:Name="Lombada" Width="6" HorizontalAlignment="Left">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#4D000000" Offset="0"/>
+                    <GradientStop Color="#00000000" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+        <Rectangle x:Name="LuzDeCima" Height="1" VerticalAlignment="Top" Fill="#14FFFFFF"/>
+        <Rectangle x:Name="LuzDaEsquerda" Width="1" HorizontalAlignment="Left" Fill="#14FFFFFF"/>
+        <Grid x:Name="Progresso" Height="4" VerticalAlignment="Bottom"
+              Visibility="{Binding PercentualLido, RelativeSource={RelativeSource AncestorType=ctl:CapaComImagem}, Converter={StaticResource PercentualParaVisibilidade}}">
+            <Rectangle Fill="{StaticResource Poco}"/>
+            <Rectangle Height="3" VerticalAlignment="Bottom" Fill="{StaticResource Ouro}" RenderTransformOrigin="0,0.5">
+                <Rectangle.RenderTransform>
+                    <ScaleTransform ScaleX="{Binding PercentualLido, RelativeSource={RelativeSource AncestorType=ctl:CapaComImagem}, Converter={StaticResource PercentualParaFracao}}"/>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+        </Grid>
+    </Grid>
+</UserControl>

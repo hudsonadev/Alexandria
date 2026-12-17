@@ -1,8 +1,10 @@
+using Alexandria.Application.Capas;
 using Alexandria.Application.Catalogo;
 using Alexandria.Application.Erros;
 using Alexandria.Desktop.Estante.Dialogos;
 using Alexandria.Domain;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.Logging;
 
 namespace Alexandria.Desktop.Estante;
 
@@ -19,8 +21,17 @@ public sealed partial class EstanteViewModel
 
         await ComSegurancaAsync(async () =>
         {
-            var dialogo = new EdicaoViewModel(item.Titulo, item.Autor, novos => EmSegundoPlano(() => _editar.ExecutarAsync(id, novos, CancellationToken.None)));
-            await Dialogos.MostrarAsync(dialogo).ConfigureAwait(true);
+            var capa = await CapaParaEdicaoAsync(id, item).ConfigureAwait(true);
+            var dialogo = new EdicaoViewModel(item.Titulo, item.Autor, novos => EmSegundoPlano(() => _editar.ExecutarAsync(id, novos, CancellationToken.None)), capa);
+            try
+            {
+                await Dialogos.MostrarAsync(dialogo).ConfigureAwait(true);
+            }
+            finally
+            {
+                dialogo.Dispose();
+            }
+
             if (dialogo.LivroNaoEncontrado)
             {
                 Avisos.Publicar(new AvisoViewModel("O livro não está mais na biblioteca", null, IconeDoAviso.Nenhum, ehErro: true, podeFechar: true));
@@ -31,6 +42,24 @@ public sealed partial class EstanteViewModel
                 await RecarregarAsync().ConfigureAwait(true);
             }
         }).ConfigureAwait(true);
+    }
+
+    /// <summary>A secao "Capa" do dialogo: precisa da escolha salva. Sem os servicos da capa (ou se a leitura falha) o dialogo abre sem a secao.</summary>
+    private async Task<CapaNaEdicaoViewModel?> CapaParaEdicaoAsync(LivroId id, LivroItemViewModel item)
+    {
+        if (_obterCapa is null || _definirCapa is null)
+        {
+            return null;
+        }
+
+        var salva = await EmSegundoPlano(() => _obterCapa.ExecutarAsync(id, CancellationToken.None)).ConfigureAwait(true);
+        if (salva.Falhou)
+        {
+            _log.LogWarning("Estante: a escolha da capa nao foi lida ({Codigo}); Editar informacoes abre sem a secao Capa.", salva.Erro.Codigo.Valor);
+            return null;
+        }
+
+        return new CapaNaEdicaoViewModel(id, salva.Valor, new DadosDaCapaDesenhada(item.Paleta, item.TituloDaCapa, item.AutorDaCapa), _definirCapa, _miniaturas);
     }
 
     [RelayCommand]

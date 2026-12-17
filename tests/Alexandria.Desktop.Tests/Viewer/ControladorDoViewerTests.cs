@@ -397,6 +397,27 @@ public sealed class ControladorDoViewerTests : IDisposable
     // ---------- eventos e mensagens invalidas ----------
 
     [Fact]
+    public async Task Menu_da_pagina_vira_evento_tipado_so_com_documento_aberto_e_dados_validos()
+    {
+        await Iniciado();
+        MenuDaPaginaPedido? pedido = null;
+        _controlador.AoPedirMenuDaPagina += p => pedido = p;
+        const string mensagem = "{\"v\":1,\"tipo\":\"menuDaPagina\",\"dados\":{\"pagina\":37,\"x\":412,\"y\":280}}";
+
+        _ponte.Receber(mensagem); // ainda sem documento aberto
+        Assert.Null(pedido);
+
+        await _controlador.AbrirAsync(Pedido());
+        _ponte.Receber(mensagem);
+        Assert.Equal(new MenuDaPaginaPedido(37, 412, 280), pedido);
+
+        pedido = null;
+        _ponte.Receber("{\"v\":1,\"tipo\":\"menuDaPagina\",\"dados\":{\"pagina\":0,\"x\":1,\"y\":1}}");
+        _ponte.Receber("{\"v\":1,\"tipo\":\"menuDaPagina\",\"dados\":{\"pagina\":2,\"x\":-1,\"y\":1}}");
+        Assert.Null(pedido);
+    }
+
+    [Fact]
     public async Task Eventos_do_viewer_viram_eventos_tipados_do_controlador()
     {
         await Iniciado();

@@ -44,6 +44,11 @@ public interface IPonteDaEstante
     /// </summary>
     string? EscolherArquivoDeBackup() => null;
 
+    /// <summary>A capa do livro mudou no Leitor ("Usar esta pagina como capa"): a Estante recarrega a lista e pede a nova imagem. Membro com implementacao padrao: pontes de teste antigas continuam validas.</summary>
+    void AoMudarACapa(LivroId id)
+    {
+    }
+
     /// <summary>Segue no fluxo de restauração existente (inspeção, pergunta Agora × No backup, preparo, reinício) com o arquivo escolhido. A tarefa termina com o fluxo.</summary>
     Task RestaurarDeArquivoAsync(string arquivo) => Task.CompletedTask;
 }
@@ -68,6 +73,8 @@ public sealed class PonteDaEstante : IPonteDaEstante
         add => _estante.BloqueioMudou += value;
         remove => _estante.BloqueioMudou -= value;
     }
+
+    public void AoMudarACapa(LivroId id) => _estante.AoMudarACapa(id);
 
     public string? EscolherArquivoDeBackup() => _estante.Backup?.EscolherArquivoParaRestaurarDoLeitor();
 

@@ -481,6 +481,38 @@ Não há tabela `setting`. A configuração local (último backup, pasta de back
 
 ---
 
+### 2.9 Esquema 2: capa do livro (versão 1.1.0, aprovado em 2026-12-17)
+
+**Status:** versão 1.1.0, aprovado em 2026-12-17 (`memory/APPROVALS.md`, "1.1.0 — Aprovação do desenho final da capa e da proposta de dados", resposta "Aprovo tudo"; registro em `memory/DECISIONS.md`, DEC-058). Origem técnica: `design/alexandria/capa-do-livro/PROPOSTA-DADOS.md` (Newt). **Não implementado ainda** (migração 0002 pendente).
+
+**Colunas novas na tabela `book`:**
+
+| Coluna | Definição | Regra |
+|---|---|---|
+| `cover_mode` | `TEXT NOT NULL DEFAULT 'first' CHECK (cover_mode IN ('first', 'page', 'drawn'))` | Valor padrão para livros existentes: `first`. |
+| `cover_page` | `INTEGER CHECK (cover_page IS NULL OR cover_page >= 1)` | Preenchida só com `page`. Com `first` e `drawn`, fica nula. |
+
+**Valores de `cover_mode`:**
+
+- `first`: capa é a página 1 do PDF. Padrão.
+- `page`: capa é a página `cover_page`, escolhida no Leitor pelo menu "Usar esta página como capa", ou em Editar informações (seção Capa, opção "Página N").
+- `drawn`: capa desenhada (reserva). `cover_page` fica nula.
+
+**Regras:**
+
+1. A migração 0002 é aditiva: `ALTER TABLE ... ADD COLUMN` com padrão constante, sem reescrever a tabela e sem alterar `book.updated_at`. Não há script de reversão. Reverter é restaurar a cópia pré-migração `dados\migracoes\pre-migration-v1-to-v2-<timestamp>.db` (DEC-051).
+2. Coerência: `page` exige `cover_page`; os outros modos exigem `cover_page` nula. O CHECK de tabela não cabe em `ADD COLUMN`, então a regra fica no repositório. Um gatilho é opcional e não foi decidido.
+3. Escolher a página 1 pelo Leitor grava `first`, com `cover_page` nula. Escolher outra página grava `page` com o número. Escolher "Capa desenhada" grava `drawn`. Uma operação atômica por livro. A página escolhida é validada entre 1 e `page_count` no caso de uso, além do CHECK.
+4. Trocar o PDF (seção 3.4): a escolha permanece se `cover_page <= novo page_count`. Se a página não existir mais, a Estante mostra a página 1 em leitura e **não apaga** a escolha. Assim, voltar ao arquivo anterior restaura a escolha. Decidido e aprovado em 2026-12-17.
+5. Remoção do livro: as colunas saem com a linha, por cascata (seção 2.5).
+6. Backup: as colunas entram no banco e, portanto, no backup. O cache de imagens não entra (seção 6.2).
+7. Compatibilidade (DEC-058): backup 1.0.0 (`versaoEsquema` 1) restaura na 1.1.0 e é migrado na área de preparo, com os livros em `first`. Backup 1.1.0 (`versaoEsquema` 2) é recusado pela 1.0.0 com `BackupMaisNovo`. Voltar à 1.0.0 só pela cópia pré-migração.
+8. Testes de migração (T1, T6 e N-1, seção 9) passam a esperar a versão 2 no lugar da 1.
+
+**Cache de capas (fora do banco):** pasta `%LocalAppData%\ALEXANDRIA\cache\covers`, fora de `dados\`, com teto de 200 MB (aprovado em 2026-12-17). A geração é pelo comando `capa` do `Alexandria.Extractor`, com JPEG codificado no Desktop. **Condicionada a spike de renderização** (em andamento, a cargo do Hefesto). Detalhes de chave, escrita atômica e varredura são propostas da Newt e não fazem parte do texto aprovado; ver DEC-058.
+
+---
+
 ## 3. Destaques
 
 ### 3.1 O que é gravado
@@ -1128,7 +1160,7 @@ Critérios de aceite do G1 cobertos: 1 (T19), 3 e 6 (T5, T15, T8), 4 (T7 e T11, 
 | 10 | Banco e backup **sem criptografia**. O conteúdo (livros, notas) fica em claro em disco e no pacote. Aceitável para o MVP? | Aceitar no MVP e dizer isso na interface do backup; cifrar (SQLCipher ou senha no pacote) exigiria dependência nova. |
 | 11 | **Dapper** (dependência nova; licença a confirmar) ou **ADO puro**? | Dapper (seção 8); ADO puro é aceitável se o gestor preferir nenhuma dependência nova. |
 | 12 | **Seleção que cruza páginas:** um destaque por página e limite de páginas por seleção (R4 da PoC-1)? | Um por página; limite de 2 a 3 páginas (decisão de produto/UX). |
-| 13 | Quem gera as **capas** e onde ficam? | Cache regenerável em `%LOCALAPPDATA%\ALEXANDRIA\cache\covers`, fora do backup; geração por Hefesto/Demeter (não é minha). |
+| 13 | Quem gera as **capas** e onde ficam? | Cache regenerável em `%LOCALAPPDATA%\ALEXANDRIA\cache\covers`, fora do backup; geração por Hefesto/Demeter (não é minha). **RESOLVIDA (versão 1.1.0, aprovado em 2026-12-17):** cache em `%LOCALAPPDATA%\ALEXANDRIA\cache\covers`, fora do backup, teto de 200 MB; geração pelo comando `capa` do `Alexandria.Extractor`, com JPEG no Desktop, condicionada a spike de renderização. Ver seção 2.9 e DEC-058. |
 | 14 | Backup com PDF **ausente** no disco: concluir com aviso ou recusar? | Concluir com aviso e listar no manifesto. |
 
 ### 10.2 Riscos

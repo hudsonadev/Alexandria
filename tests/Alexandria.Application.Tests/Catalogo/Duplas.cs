@@ -269,7 +269,28 @@ internal sealed class BancoFalso : IConsultasDeLivros, IFabricaDeUnidadeDeTrabal
 
             var novo = new Livro(
                 atual.Id, titulo, autor, atual.Editora, atual.Ano, atual.Descricao, fonte, atual.ArquivoRelativo, atual.NomeOriginal,
-                atual.TamanhoBytes, atual.Hash, atual.TotalPaginas, atual.SituacaoTexto, atual.VersaoIndice, atual.ImportadoEm, atual.UltimaLeituraEm);
+                atual.TamanhoBytes, atual.Hash, atual.TotalPaginas, atual.SituacaoTexto, atual.VersaoIndice, atual.ImportadoEm, atual.UltimaLeituraEm, atual.Capa);
+            _alteracoes.Add(() =>
+            {
+                var i = _banco.Livros.FindIndex(l => l.Id == id);
+                _banco.Livros[i] = novo;
+            });
+            _visaoPendente[id] = novo;
+            return Task.FromResult(true);
+        }
+
+        public Task<bool> DefinirCapaAsync(LivroId id, EscolhaDaCapa capa, CancellationToken ct)
+        {
+            _banco._trilha.Passar(Passo.AtualizarMetadados);
+            var atual = _banco.Livros.Concat(_pendentes).FirstOrDefault(l => l.Id == id);
+            if (atual is null)
+            {
+                return Task.FromResult(false);
+            }
+
+            var novo = new Livro(
+                atual.Id, atual.Titulo, atual.Autor, atual.Editora, atual.Ano, atual.Descricao, atual.Fonte, atual.ArquivoRelativo, atual.NomeOriginal,
+                atual.TamanhoBytes, atual.Hash, atual.TotalPaginas, atual.SituacaoTexto, atual.VersaoIndice, atual.ImportadoEm, atual.UltimaLeituraEm, capa);
             _alteracoes.Add(() =>
             {
                 var i = _banco.Livros.FindIndex(l => l.Id == id);

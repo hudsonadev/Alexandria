@@ -1,5 +1,5 @@
 ALEXANDRIA - AVISOS DE TERCEIROS (THIRD-PARTY NOTICES)
-Versao do aplicativo: 1.0.0
+Versao do aplicativo: 1.1.0
 
 Este arquivo lista os componentes de terceiros que vao no pacote do ALEXANDRIA
 (pasta publicada e instalacao), com a licenca de cada um. Ele e GERADO por

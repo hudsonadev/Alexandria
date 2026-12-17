@@ -8,6 +8,7 @@
         <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
         <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
         <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/CapaDoLivro.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     <!-- Dialogos da Estante (FLUXO secao 3; prototipo D.duplicata, D.problema, D.remover, D.editar). Cartao de 440, pedra, linha, sombra-2. -->
 
@@ -110,9 +111,55 @@
 
     <!-- Editar informacoes (RF-003): titulo e autor. -->
     <DataTemplate DataType="{x:Type dlg:EdicaoViewModel}">
-        <ContentControl Style="{StaticResource CartaoDeDialogo}" AutomationProperties.Name="{Binding NomeAcessivel}">
+        <ContentControl Style="{StaticResource CartaoDeDialogo}" Width="480" AutomationProperties.Name="{Binding NomeAcessivel}">
             <StackPanel>
                 <TextBlock Style="{StaticResource TituloDeDialogo}" Text="Editar informações"/>
+                <!-- Capa (1.1.0, CAPA-DO-LIVRO 4.3): miniatura de 80 de coluna (101 de altura, apoiada embaixo), gap 16 e o grupo de opcoes. A miniatura acompanha a opcao marcada. -->
+                <StackPanel Visibility="{Binding TemCapa, Converter={StaticResource BoolParaVisibilidade}}">
+                    <Grid Margin="0,8,0,0" DataContext="{Binding Capa}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0" Height="101" VerticalAlignment="Top">
+                            <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Height="101" Width="{Binding Miniatura.Largura}">
+                                <Viewbox Stretch="Fill" Visibility="{Binding MostrarDesenhada, Converter={StaticResource BoolParaVisibilidade}}">
+                                    <ContentControl Width="120" Height="168" Focusable="False" IsTabStop="False" Content="{Binding Desenhada}" ContentTemplate="{StaticResource Capa}"/>
+                                </Viewbox>
+                                <ctl:CapaComImagem Imagem="{Binding Miniatura.Imagem}" ForaDaFaixa="{Binding Miniatura.ForaDaFaixa}"
+                                                   Visibility="{Binding MostrarDesenhada, Converter={StaticResource InverterBoolParaVisibilidade}}"/>
+                            </Grid>
+                        </Grid>
+                        <StackPanel Grid.Column="2" AutomationProperties.Name="{Binding NomeAcessivel}">
+                            <TextBlock Text="Capa" FontSize="12" Foreground="{StaticResource Tinta2}" Margin="0,0,0,6" AutomationProperties.Name="Capa"/>
+                            <RadioButton Style="{StaticResource OpcaoDeRadioDaCapa}" IsChecked="{Binding EhPrimeira, Mode=TwoWay}" Margin="0,0,0,8"
+                                         AutomationProperties.Name="Página 1">
+                                <TextBlock Text="Página 1"/>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource OpcaoDeRadioDaCapa}" IsChecked="{Binding EhPagina, Mode=TwoWay}" Margin="0,0,0,8"
+                                         Visibility="{Binding TemPaginaEscolhida, Converter={StaticResource BoolParaVisibilidade}}"
+                                         AutomationProperties.Name="{Binding TextoDaPaginaEscolhida, StringFormat={}{0}\, escolhida no Leitor}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding TextoDaPaginaEscolhida}"/>
+                                    <TextBlock Text="{x:Static dlg:CapaNaEdicaoViewModel.DicaDaPaginaEscolhida}" FontSize="12" Foreground="{StaticResource Tinta3}" Margin="4,0,0,0"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource OpcaoDeRadioDaCapa}" IsChecked="{Binding EhDesenhada, Mode=TwoWay}"
+                                         AutomationProperties.Name="Capa desenhada, título e autor">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{x:Static dlg:CapaNaEdicaoViewModel.TextoDaCapaDesenhada}"/>
+                                    <TextBlock Text="{x:Static dlg:CapaNaEdicaoViewModel.DicaDaCapaDesenhada}" FontSize="12" Foreground="{StaticResource Tinta3}" Margin="4,0,0,0"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </RadioButton>
+                            <TextBlock Text="{x:Static dlg:CapaNaEdicaoViewModel.TextoDeAjuda}" FontSize="12" Foreground="{StaticResource Tinta3}" TextWrapping="Wrap" LineHeight="16"
+                                       LineStackingStrategy="BlockLineHeight" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Margin="0,16,0,8"/>
+                </StackPanel>
                 <TextBlock x:Name="RotuloTitulo" Style="{StaticResource RotuloDeCampo}" Text="Título" Margin="0,8,0,4"/>
                 <TextBox Style="{StaticResource CampoDeTexto}" Text="{Binding Titulo, UpdateSourceTrigger=PropertyChanged}"
                          AutomationProperties.LabeledBy="{Binding ElementName=RotuloTitulo}" ctl:FocoInicial.Ativo="True"/>

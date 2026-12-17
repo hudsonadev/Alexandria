@@ -526,6 +526,7 @@ public sealed partial class LeitorViewModel : ObservableObject, IAsyncDisposable
         viewer.AoClicarPino += AoClicarPino;
         viewer.AoFalhar += AoFalharOViewer;
         viewer.AoMarcarOcorrencia += AoMarcarOcorrencia;
+        viewer.AoPedirMenuDaPagina += AoPedirMenuDaPagina;
     }
 
     private void Desanexar()
@@ -544,6 +545,7 @@ public sealed partial class LeitorViewModel : ObservableObject, IAsyncDisposable
         viewer.AoClicarPino -= AoClicarPino;
         viewer.AoFalhar -= AoFalharOViewer;
         viewer.AoMarcarOcorrencia -= AoMarcarOcorrencia;
+        viewer.AoPedirMenuDaPagina -= AoPedirMenuDaPagina;
         _viewer = null;
     }
 
@@ -757,6 +759,7 @@ public sealed partial class LeitorViewModel : ObservableObject, IAsyncDisposable
         _fatorPretendido = null;
         ErroDaPaginaDigitada = null;
         LimparMarcadores();
+        LimparACapa();
     }
 
     // ---------- conversao viewer <-> dominio ----------

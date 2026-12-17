@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><body><pre id="out">PENDENTE</pre>
+<script type="module">
+import * as pdfjs from '/poc/poc1-pdfjs-webview2/node_modules/pdfjs-dist/build/pdf.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc='/poc/poc1-pdfjs-webview2/node_modules/pdfjs-dist/build/pdf.worker.mjs';
+const q=new URLSearchParams(location.search);
+const files=q.get('f').split(',');const pages=(q.get('p')||'1').split(',').map(Number);
+const H=Number(q.get('h')||504);
+const res=[];
+for(const f of files){
+  try{
+    const doc=await pdfjs.getDocument({url:'/livros/'+encodeURIComponent(f)}).promise;
+    for(const pn of pages){
+      if(pn>doc.numPages) continue;
+      const pg=await doc.getPage(pn);const v0=pg.getViewport({scale:1});
+      const sc=H/v0.height;const v=pg.getViewport({scale:sc});
+      const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+      const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:ctx,viewport:v}).promise;
+      const d=ctx.getImageData(0,0,c.width,c.height).data;let ink=0,n=0,sat=0;
+      for(let i=0;i<d.length;i+=16){n++;const r=d[i],g=d[i+1],b=d[i+2];const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<235||mx-mn>20)ink++;if(mx-mn>40)sat++;}
+      res.push({f,pn,np:doc.numPages,w:v0.width,h:v0.height,ink:+(ink/n).toFixed(4),cor:+(sat/n).toFixed(4),url:c.toDataURL('image/jpeg',0.88)});
+    }
+  }catch(e){res.push({f,erro:String(e)})}
+}
+document.getElementById('out').textContent=JSON.stringify(res);
+</script></body></html>

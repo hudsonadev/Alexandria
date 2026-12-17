@@ -1,7 +1,7 @@
 // Viewer do ALEXANDRIA (E3-1): pagina local servida por viewer.alexandria.local. So desenha o PDF e fala o protocolo
 // v1 com o host; nao grava nada e nao decide regras (ARCHITECTURE 3.1). Sem eval, sem conteudo remoto.
 import * as pdfjsLib from './pdfjs/pdf.mjs';
-import { VERSAO, montarEvento, validarComando, validarAcaoSelecao, validarDestaqueClicado } from './protocolo.js';
+import { VERSAO, montarEvento, validarComando, validarAcaoSelecao, validarDestaqueClicado, validarMenuDaPagina } from './protocolo.js';
 import { criarLeitor } from './leitor.js';
 import { criarOcorrencias } from './ocorrencias.js';
 import { criarSelecao } from './selecao.js';
@@ -25,7 +25,7 @@ ocorrencias = criarOcorrencias({ rolagem: document.getElementById('leitor'), lei
 
 // Barra "Destacar" (E4-2): HTML aqui dentro por causa do airspace. A selecao a alimenta (aoAvaliar) e ela pede a acao ao host.
 const areaDeLeitura = document.getElementById('leitor');
-const acoes = { enviadas: 0, descartadas: 0, destaquesClicados: 0, pinosClicados: 0 };   // so para o teste (?diag=1)
+const acoes = { enviadas: 0, descartadas: 0, destaquesClicados: 0, pinosClicados: 0, menusPedidos: 0 };   // so para o teste (?diag=1)
 const barra = criarBarraDeSelecao({
   rolagem: areaDeLeitura,
   calcularSelecao: () => selecao.calcularAgora(),
@@ -134,8 +134,23 @@ document.getElementById('paginas').addEventListener('click', (e) => {
   emitir('destaqueClicado', corpo);
 });
 
-// Sem menu de contexto, sem arrastar e soltar de arquivos para dentro do viewer.
-document.addEventListener('contextmenu', (e) => e.preventDefault());
+// Sem o menu do navegador e sem arrastar e soltar de arquivos para dentro do viewer. O botao direito (ou Shift+F10 / tecla Menu) so PEDE ao host o menu da pagina (1.1.0,
+// "Usar esta pagina como capa"): o viewer diz qual pagina e onde; o host decide, desenha o menu e grava. A pagina e a que esta sob o ponteiro; sem pagina sob o ponto (teclado,
+// margem entre paginas) vale a pagina atual. Do teclado o ponto vem da propria area de leitura (o navegador nao informa onde fica o foco).
+function pedirMenuDaPagina(e) {
+  const alvo = e.target?.closest?.('.page') ?? document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.page');
+  const daPagina = alvo ? Number(alvo.dataset.n) : NaN;
+  const pagina = Number.isInteger(daPagina) && daPagina >= 1 ? daPagina : leitor.posicao().pagina;
+  const doTeclado = e.button !== 2 || (e.clientX === 0 && e.clientY === 0);
+  const area = areaDeLeitura.getBoundingClientRect();
+  const x = doTeclado ? area.left + area.width / 2 : e.clientX;
+  const y = doTeclado ? area.top + Math.min(area.height / 3, 240) : e.clientY;
+  const corpo = { pagina, x: Math.max(0, Math.round(x)), y: Math.max(0, Math.round(y)) };
+  if (!validarMenuDaPagina(corpo).ok) return;
+  acoes.menusPedidos++;
+  emitir('menuDaPagina', corpo);
+}
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); pedirMenuDaPagina(e); });
 for (const nome of ['dragover', 'drop']) document.addEventListener(nome, (e) => e.preventDefault());
 
 if (ponte) ponte.addEventListener('message', (e) => { void tratar(e.data); });

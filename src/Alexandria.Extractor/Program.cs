@@ -8,6 +8,7 @@ var sessao = new SessaoDoExtrator(
     Console.OpenStandardOutput(),
     Console.OpenStandardError(),
     inspetor.Inspecionar,
-    inspetor.Extrair);
+    inspetor.Extrair,
+    inspetor.RenderizarCapa);
 
 return sessao.Executar();

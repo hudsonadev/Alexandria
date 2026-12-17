@@ -56,3 +56,24 @@ public sealed class DoubleParaMargemEsquerdaConverter : IValueConverter
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
 }
+
+/// <summary>Soma o numero do parametro ao valor (o contorno de hover e de foco e a capa mais 6 ou 8 px: segue a largura da capa).</summary>
+public sealed class SomarConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var soma = parameter is string texto && double.TryParse(texto, NumberStyles.Float, CultureInfo.InvariantCulture, out var n) ? n : 0;
+        return (value is double d ? d : 0) + soma;
+    }
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+}
+
+/// <summary>Verdadeiro some (Collapsed); falso aparece (a capa desenhada some quando ha imagem).</summary>
+public sealed class InverterBoolParaVisibilidadeConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is true ? Visibility.Collapsed : Visibility.Visible;
+
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
+}

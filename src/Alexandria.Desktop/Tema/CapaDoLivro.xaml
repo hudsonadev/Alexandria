@@ -1,0 +1,137 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Cores.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Tipografia.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Icones.xaml"/>
+        <ResourceDictionary Source="/Alexandria;component/Tema/Conversores.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- A capa desenhada do livro (reserva da capa com imagem; 1.1.0) e a capa pendente. Compartilhadas pela Estante (grade e faixa Continuar) e por Editar informacoes (miniatura,
+         que mora na camada de dialogos da janela, fora dos recursos da Estante). O modelo so precisa de Paleta, TituloDaCapa, AutorDaCapa e PercentualLido. -->
+    <Style x:Key="TextoDaCapa" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource FonteCapa}"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Foreground" Value="{Binding Paleta.Texto}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Paleta.Digitalizado}" Value="True">
+                <Setter Property="FontFamily" Value="{StaticResource FonteCapaDigitalizada}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <DataTemplate x:Key="Capa">
+        <Grid Background="{Binding Paleta.Fundo}" ClipToBounds="True">
+            <Border Margin="6" BorderBrush="{Binding Paleta.Texto}" BorderThickness="1" Opacity="0.35" IsHitTestVisible="False"/>
+            <Grid Margin="10,14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Style="{StaticResource TextoDaCapa}" FontSize="12" LineHeight="15"
+                           LineStackingStrategy="BlockLineHeight" Text="{Binding TituloDaCapa}" TextTrimming="CharacterEllipsis" MaxHeight="90"/>
+                <TextBlock Grid.Row="2" Style="{StaticResource TextoDaCapa}" FontSize="9" Opacity="0.85"
+                           Text="{Binding AutorDaCapa}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+            </Grid>
+            <!-- Progresso (CAPA-DO-LIVRO 2.4): trilho poco de 4 px com o filete ouro de 3 px apoiado embaixo; tambem na capa desenhada. -->
+            <Grid VerticalAlignment="Bottom" Height="4" Visibility="{Binding PercentualLido, Converter={StaticResource PercentualParaVisibilidade}}">
+                <Rectangle Fill="{StaticResource Poco}"/>
+                <Rectangle Height="3" VerticalAlignment="Bottom" Fill="{StaticResource Ouro}" RenderTransformOrigin="0,0.5">
+                    <Rectangle.RenderTransform>
+                        <ScaleTransform ScaleX="{Binding PercentualLido, Converter={StaticResource PercentualParaFracao}}"/>
+                    </Rectangle.RenderTransform>
+                </Rectangle>
+            </Grid>
+            <Rectangle HorizontalAlignment="Left" Width="1" Fill="#14FFFFFF" IsHitTestVisible="False"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- Capa pendente (importando ou na fila): espaco reservado neutro, filete tracejado, sem texto. A legenda leva o nome do arquivo. -->
+    <DataTemplate x:Key="CapaPendente">
+        <Grid Background="{StaticResource Pedra}">
+            <Rectangle Margin="6" Stroke="{StaticResource Tinta3}" StrokeThickness="1" StrokeDashArray="3 3" Opacity="0.6" IsHitTestVisible="False"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- Opcao de radio simples (CAPA-DO-LIVRO 4.3): circulo de 16, traco tinta2 de 1,5; marcado = anel ouro de 5 px. Foco de teclado = contorno ouro de 2 px. -->
+    <Style x:Key="FocoDoRadioDaCapa">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Rectangle Margin="-3,-2" Stroke="{StaticResource Ouro}" StrokeThickness="2" SnapsToDevicePixels="True" IsHitTestVisible="False"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="OpcaoDeRadioDaCapa" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoDoRadioDaCapa}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <StackPanel Orientation="Horizontal" Background="Transparent">
+                        <Border x:Name="Anel" Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center" CornerRadius="8"
+                                BorderBrush="{StaticResource Tinta2}" BorderThickness="1.5"/>
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Anel" Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                            <Setter TargetName="Anel" Property="BorderThickness" Value="5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Menu da pagina no Leitor (CAPA-DO-LIVRO 5.1): pedra, 1 px linha, 260 de largura, 4 px acima e abaixo; item de 32 com 12 de lado, icone 18 + 10 e texto 13 marmore;
+         realce e foco de teclado em marmore a 8%; desabilitado em tinta3. A sombra do menu fica como a dos outros menus do app (o Popup nativo nao traz a sombra do prototipo). -->
+    <Style x:Key="MenuDoLeitor" TargetType="ContextMenu">
+        <Setter Property="Background" Value="{StaticResource Pedra}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
+        <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FonteTexto}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Width" Value="260"/>
+        <Setter Property="HasDropShadow" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="0,4">
+                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ItemDoMenuDoLeitor" TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource Marmore}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Fundo" Background="Transparent" Padding="12,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Path Style="{StaticResource Icone}" Data="{StaticResource IcCapa}" Width="18" Height="18" Margin="0,0,10,0"/>
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="False" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="#14EDE6D6"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

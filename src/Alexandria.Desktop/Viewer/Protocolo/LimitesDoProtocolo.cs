@@ -55,6 +55,9 @@ public static class LimitesDoProtocolo
     /// <summary>Maior "ordem na pagina" aceita (a pagina tem no maximo 100.000 caracteres de texto indexado, entao nao ha mais ocorrencias que isto).</summary>
     public const int OrdemNaPaginaMaxima = 100_000;
 
+    /// <summary>Maior coordenada (x ou y) do ponto de um <c>menuDaPagina</c>, em pixels da pagina web (uma janela muito maior que um monitor 8K).</summary>
+    public const double PontoDoMenuMaximo = 20_000;
+
     public const double FatorDeZoomMinimo = ModoZoom.FatorMinimo;
     public const double FatorDeZoomMaximo = ModoZoom.FatorMaximo;
 

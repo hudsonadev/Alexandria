@@ -1,3 +1,4 @@
+using Alexandria.Application.Capas;
 using Alexandria.Application.Leitura;
 using Alexandria.Domain;
 
@@ -205,4 +206,27 @@ public sealed class ExcluirNotaGuardado : IExcluirNota
         _coordenador.RecusarEscrita(TipoDeEscrita.Conteudo) is { } erro
             ? Task.FromResult(Resultado<NotasDoLivro>.Falha(erro))
             : _interno.ExecutarAsync(livro, notaId, ct);
+}
+
+/// <summary>Recusa gravar a escolha da capa com restauracao agendada (a escolha e do banco; durante o backup continua permitida, como a posicao).</summary>
+public sealed class DefinirCapaDoLivroGuardado : IDefinirCapaDoLivro
+{
+    private readonly IDefinirCapaDoLivro _interno;
+    private readonly ICoordenadorDeBackup _coordenador;
+
+    public DefinirCapaDoLivroGuardado(IDefinirCapaDoLivro interno, ICoordenadorDeBackup coordenador)
+    {
+        _interno = interno ?? throw new ArgumentNullException(nameof(interno));
+        _coordenador = coordenador ?? throw new ArgumentNullException(nameof(coordenador));
+    }
+
+    public Task<Resultado<CapaDoLivro>> ExecutarAsync(LivroId id, EscolhaDaCapa escolha, CancellationToken ct) =>
+        _coordenador.RecusarEscrita(TipoDeEscrita.Conteudo) is { } erro
+            ? Task.FromResult(Resultado<CapaDoLivro>.Falha(erro))
+            : _interno.ExecutarAsync(id, escolha, ct);
+
+    public Task<Resultado<CapaDoLivro>> EscolherPaginaAsync(LivroId id, int pagina, CancellationToken ct) =>
+        _coordenador.RecusarEscrita(TipoDeEscrita.Conteudo) is { } erro
+            ? Task.FromResult(Resultado<CapaDoLivro>.Falha(erro))
+            : _interno.EscolherPaginaAsync(id, pagina, ct);
 }

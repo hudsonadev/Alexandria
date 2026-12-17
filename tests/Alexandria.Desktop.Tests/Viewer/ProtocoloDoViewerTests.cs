@@ -137,6 +137,29 @@ public sealed class ProtocoloDoViewerTests
     }
 
     [Fact]
+    public void Le_o_menu_da_pagina_com_pagina_e_ponto()
+    {
+        Assert.Equal(new MenuDaPaginaPedido(37, 412.5, 280), LeitorDeEventos.Ler(Envelope("menuDaPagina", "{\"pagina\":37,\"x\":412.5,\"y\":280}")).Evento);
+        Assert.Equal(new MenuDaPaginaPedido(1, 0, 0), LeitorDeEventos.Ler(Envelope("menuDaPagina", "{\"pagina\":1,\"x\":0,\"y\":0}")).Evento);
+        Assert.Equal(
+            new MenuDaPaginaPedido(LimitesDoProtocolo.PaginaMaxima, LimitesDoProtocolo.PontoDoMenuMaximo, LimitesDoProtocolo.PontoDoMenuMaximo),
+            LeitorDeEventos.Ler(Envelope("menuDaPagina", "{\"pagina\":1000000,\"x\":20000,\"y\":20000}")).Evento);
+    }
+
+    [Theory]
+    [InlineData("{\"pagina\":0,\"x\":1,\"y\":1}")]
+    [InlineData("{\"pagina\":1000001,\"x\":1,\"y\":1}")]
+    [InlineData("{\"pagina\":1.5,\"x\":1,\"y\":1}")]
+    [InlineData("{\"pagina\":2,\"x\":-0.5,\"y\":1}")]
+    [InlineData("{\"pagina\":2,\"x\":1,\"y\":20001}")]
+    [InlineData("{\"pagina\":2,\"x\":\"1\",\"y\":1}")]
+    [InlineData("{\"pagina\":2,\"x\":1}")]
+    [InlineData("{\"pagina\":2,\"x\":1,\"y\":1,\"extra\":true}")]
+    [InlineData("{}")]
+    public void Menu_da_pagina_com_dados_fora_do_contrato_e_recusado(string dados) =>
+        Assert.False(LeitorDeEventos.Ler(Envelope("menuDaPagina", dados)).Valida);
+
+    [Fact]
     public void Todo_atalho_permitido_e_aceito()
     {
         foreach (var combinacao in LimitesDoProtocolo.AtalhosPermitidos)

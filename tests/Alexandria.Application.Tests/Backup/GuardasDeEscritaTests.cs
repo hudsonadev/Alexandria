@@ -1,5 +1,6 @@
 using Alexandria.Application.Backup;
 using Alexandria.Application.Backup.Guardas;
+using Alexandria.Application.Capas;
 using Alexandria.Application.Catalogo;
 using Alexandria.Application.Erros;
 using Alexandria.Application.Leitura;
@@ -12,7 +13,7 @@ public sealed class UsosFalsos :
     IImportarUmLivro, IImportarLivros, IRemoverLivro, IEditarMetadados,
     ISalvarPosicao, IAlternarMarcador, IExcluirMarcador, IReinserirMarcador, ICriarDestaque, IExcluirDestaque,
     IExcluirDestaqueComDesfazer, IDesfazerExclusaoDeDestaque,
-    ICriarNota, IAtualizarNota, IExcluirNota
+    ICriarNota, IAtualizarNota, IExcluirNota, IDefinirCapaDoLivro
 {
     public static readonly CodigoErro Passou = new("interno_chamado");
 
@@ -69,6 +70,10 @@ public sealed class UsosFalsos :
     Task<Resultado<NotaDoLivro>> IAtualizarNota.ExecutarAsync(LivroId livro, Guid notaId, string corpo, CancellationToken ct) => Responder<NotaDoLivro>();
 
     Task<Resultado<NotasDoLivro>> IExcluirNota.ExecutarAsync(LivroId livro, Guid notaId, CancellationToken ct) => Responder<NotasDoLivro>();
+
+    Task<Resultado<CapaDoLivro>> IDefinirCapaDoLivro.ExecutarAsync(LivroId id, EscolhaDaCapa escolha, CancellationToken ct) => Responder<CapaDoLivro>();
+
+    Task<Resultado<CapaDoLivro>> IDefinirCapaDoLivro.EscolherPaginaAsync(LivroId id, int pagina, CancellationToken ct) => Responder<CapaDoLivro>();
 }
 
 /// <summary>Cada caso de uso guardado recusa conforme o estado do coordenador e libera ao fim; o caso de uso de verdade nao e chamado quando recusa.</summary>
@@ -112,6 +117,8 @@ public class GuardasDeEscritaTests
             new("CriarNota.DoDestaque", TipoDeEscrita.Conteudo, (c, f) => Codigo(new CriarNotaGuardado(f, c).DoDestaqueAsync(Livro, Guid.NewGuid(), Ct))),
             new("AtualizarNota", TipoDeEscrita.Conteudo, (c, f) => Codigo(new AtualizarNotaGuardado(f, c).ExecutarAsync(Livro, Guid.NewGuid(), "x", Ct))),
             new("ExcluirNota", TipoDeEscrita.Conteudo, (c, f) => Codigo(new ExcluirNotaGuardado(f, c).ExecutarAsync(Livro, Guid.NewGuid(), Ct))),
+            new("DefinirCapaDoLivro", TipoDeEscrita.Conteudo, (c, f) => Codigo(new DefinirCapaDoLivroGuardado(f, c).ExecutarAsync(Livro, EscolhaDaCapa.Desenhada, Ct))),
+            new("DefinirCapaDoLivro.EscolherPagina", TipoDeEscrita.Conteudo, (c, f) => Codigo(new DefinirCapaDoLivroGuardado(f, c).EscolherPaginaAsync(Livro, 3, Ct))),
         ];
         return casos.Select(c => new object[] { c });
     }

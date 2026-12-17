@@ -1,4 +1,5 @@
 using System.Windows.Input;
+using Alexandria.Application.Capas;
 using Alexandria.Application.Catalogo;
 using Alexandria.Domain;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -94,6 +95,7 @@ public sealed partial class LivroItemViewModel : ObservableObject, IAcoesDoLivro
     private int? _percentualImportando;
 
     private readonly PaletaDeCapa _paletaColorida;
+    private (EscolhaDaCapa Escolha, bool PdfAusente, bool PdfAlterado)? _chaveDaCapa;
 
     private LivroItemViewModel(LivroId? id, string titulo, string? autor, PaletaDeCapa paleta)
     {
@@ -108,6 +110,31 @@ public sealed partial class LivroItemViewModel : ObservableObject, IAcoesDoLivro
 
     /// <summary>Nulo enquanto o livro esta sendo importado.</summary>
     public LivroId? Id { get; }
+
+    /// <summary>
+    /// A capa deste livro na grade: imagem da pagina e largura da caixa (100 a 132) quando ha, ou a capa desenhada (120). O nome acessivel NAO depende dela: a imagem e
+    /// decorativa (CAPA-DO-LIVRO 6).
+    /// </summary>
+    public CapaVisivel Capa { get; } = new(LugarDaCapa.Grade);
+
+    /// <summary>Escolha da capa (pagina 1, pagina N ou desenhada) como veio da consulta.</summary>
+    public EscolhaDaCapa EscolhaDaCapa => _chaveDaCapa?.Escolha ?? default;
+
+    /// <summary>
+    /// Registra o que decide a capa (escolha, PDF ausente, PDF alterado). Verdadeiro na primeira vez e quando algum mudou: a Estante pede a capa de novo. Mudancas de titulo,
+    /// autor e progresso nao refazem a imagem.
+    /// </summary>
+    internal bool AtualizarChaveDaCapa(LivroResumo resumo)
+    {
+        var chave = (resumo.Capa, resumo.PdfAusente, resumo.PdfAlterado);
+        if (_chaveDaCapa == chave)
+        {
+            return false;
+        }
+
+        _chaveDaCapa = chave;
+        return true;
+    }
 
     internal Action<LivroItemViewModel>? AoAbrir { get; set; }
 

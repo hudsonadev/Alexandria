@@ -4,6 +4,9 @@ namespace Alexandria.Application.Extracao.Protocolo;
 /// Contrato NDJSON entre o app e o <c>Alexandria.Extractor</c> (ARCHITECTURE 4.3). Uma mensagem JSON por linha (UTF-8, LF).
 /// Entrada (stdin): <c>{"v":1,"cmd":"inspecionar","pdf":"C:\...\livro.pdf"}</c>; depois, opcionalmente, <c>{"v":1,"cmd":"cancelar"}</c>.
 /// Comando <c>extrair</c> (E5-1): <c>{"v":1,"cmd":"extrair","pdf":"...","de":1,"ignorar":[7]}</c> (<c>de</c> e <c>ignorar</c> opcionais).
+/// Comando <c>capa</c> (1.1.0, aditivo: os comandos acima nao mudam): <c>{"v":1,"cmd":"capa","pdf":"...","pagina":1,"altura":336,"saida":"C:\...\temp\capa-x.bmp"}</c>.
+/// Saida de <c>capa</c>: <c>capa</c> (<c>w</c>, <c>h</c>, <c>nb</c> = pixels nao brancos) seguida de <c>fim</c>, ou so <c>erro</c>. O bitmap NAO vai pelo pipe: o extrator o grava em <c>saida</c>
+/// (BMP 32 bpp BGRA, top-down, cabecalho de 54 bytes; arquivo novo, nunca sobrescreve) e o app o le e apaga.
 /// Saida de <c>inspecionar</c>: <c>inspecao</c> seguida de <c>fim</c>, ou so <c>erro</c>.
 /// Saida de <c>extrair</c>: <c>inspecao</c> (com <c>motor</c>), depois uma mensagem <c>pagina</c> por pagina entregue, em ordem crescente, e <c>fim</c> com <c>paginas</c> = quantas
 /// foram entregues; ou <c>erro</c> em qualquer ponto (e entao e sempre a ultima). Documento que nao abre: <c>inspecao</c> com a classe e <c>fim</c> com zero paginas.
@@ -39,6 +42,9 @@ public static class ProtocoloDoExtrator
         public const string Inspecionar = "inspecionar";
         public const string Extrair = "extrair";
         public const string Cancelar = "cancelar";
+
+        /// <summary>Renderiza uma pagina em BGRA para a capa do livro (1.1.0).</summary>
+        public const string Capa = "capa";
     }
 
     public static class Mensagens
@@ -47,6 +53,9 @@ public static class ProtocoloDoExtrator
         public const string Pagina = "pagina";
         public const string Fim = "fim";
         public const string Erro = "erro";
+
+        /// <summary>Resposta de <c>capa</c>: largura, altura e pixels nao brancos do bitmap gravado.</summary>
+        public const string Capa = "capa";
     }
 
     /// <summary>Valores do campo <c>s</c> da mensagem <c>pagina</c>.</summary>
@@ -67,6 +76,9 @@ public static class ProtocoloDoExtrator
 
         /// <summary>O documento passa de <see cref="LimiteDePaginas"/> paginas: nada foi extraido.</summary>
         public const int LimiteExcedido = 6;
+
+        /// <summary>O comando <c>capa</c> foi entendido, mas o documento ou a pagina nao permitem a imagem (senha, formato, vazio, pagina inexistente, falha ao renderizar).</summary>
+        public const int CapaRecusada = 7;
     }
 
     /// <summary>Valores do campo <c>codigo</c> da mensagem <c>erro</c>. Fixos; nunca carregam texto do livro nem caminho.</summary>
@@ -87,7 +99,32 @@ public static class ProtocoloDoExtrator
 
         /// <summary>O documento tem mais paginas que <see cref="LimiteDePaginas"/>.</summary>
         public const string LimiteExcedido = "limite_excedido";
+
+        // Comando capa (1.1.0). Fixos, sem texto do livro nem caminho.
+
+        /// <summary>A pagina pedida nao existe no documento.</summary>
+        public const string PaginaInexistente = "pagina_inexistente";
+
+        /// <summary>O PDF exige senha para abrir.</summary>
+        public const string PdfProtegido = "pdf_protegido";
+
+        /// <summary>O PDF nao e um PDF, esta danificado ou nao abre por formato.</summary>
+        public const string PdfInvalido = "pdf_invalido";
+
+        /// <summary>Arquivo de zero byte.</summary>
+        public const string PdfVazio = "pdf_vazio";
+
+        /// <summary>O PDFium abriu o documento mas nao conseguiu carregar ou renderizar a pagina.</summary>
+        public const string RenderFalhou = "render_falhou";
     }
+
+    /// <summary>Altura minima e maxima aceitas por <c>capa</c>, em pixels (parametro fora disto e <c>parametro_invalido</c>).</summary>
+    public const int AlturaMinimaDaCapa = 16;
+
+    public const int AlturaMaximaDaCapa = 1024;
+
+    /// <summary>Largura maxima do bitmap de <c>capa</c> (pagina muito larga e <c>limite_excedido</c>).</summary>
+    public const int LarguraMaximaDaCapa = 2000;
 
     /// <summary>Nomes de <see cref="ClasseDoPdf"/> no fio (estaveis; o enum pode mudar de nome sem quebrar o protocolo).</summary>
     public static string NomeNoFio(ClasseDoPdf classe) => classe switch

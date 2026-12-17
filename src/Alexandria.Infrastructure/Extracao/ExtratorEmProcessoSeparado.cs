@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
+using Alexandria.Application.Capas;
 using Alexandria.Application.Erros;
 using Alexandria.Application.Extracao;
 using Alexandria.Application.Extracao.Protocolo;
@@ -21,7 +22,7 @@ namespace Alexandria.Infrastructure.Extracao;
 /// ordem das mensagens, numeros de pagina, contagem final e codigo de saida sao conferidos, nunca presumidos.
 /// </para>
 /// </summary>
-public sealed class ExtratorEmProcessoSeparado : IExtratorTexto, IExtratorDePaginas
+public sealed partial class ExtratorEmProcessoSeparado : IExtratorTexto, IExtratorDePaginas, IRenderizadorDePagina
 {
     private static readonly TimeSpan EsperaPelaSaida = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan GracaDaLeituraAposSaida = TimeSpan.FromMilliseconds(500);

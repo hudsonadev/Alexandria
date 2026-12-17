@@ -76,7 +76,7 @@ public sealed class RestaurarBackupTests : IDisposable
         Assert.Equal(r.Valor.Contagens, diario.Contagens);
         Assert.Equal(_ambiente.Relogio.Agora, diario.CriadoEm);
         Assert.Equal(Path.GetFileName(backup), diario.BackupDeOrigem);
-        Assert.Equal(1, diario.VersaoDoEsquema);
+        Assert.Equal(RestauracaoDeTeste.Versao, diario.VersaoDoEsquema);
         Assert.Equal(2, diario.Pdfs.Count);
         Assert.Equal(AmbienteDeBackup.Sha256DoArquivo(Path.Combine(area, "dados", "alexandria.db")), diario.Banco.Sha256);
         Assert.All(diario.Pdfs, p =>

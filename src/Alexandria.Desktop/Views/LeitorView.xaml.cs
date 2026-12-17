@@ -340,6 +340,7 @@ public partial class LeitorView : UserControl
             _vm.IrParaPaginaSolicitada -= AoSolicitarIrParaPagina;
             DesligarAnotacoes(_vm);
             DesligarABusca(_vm);
+            DesligarACapa(_vm);
             ((INotifyCollectionChanged)_vm.Marcadores).CollectionChanged -= AoMudarOsMarcadores;
             ((INotifyCollectionChanged)_vm.MarcadoresForaDoLivro).CollectionChanged -= AoMudarOsMarcadores;
             if (ReferenceEquals(_vm.AntesDeVoltarPorEsc, _fecharAGaveta))
@@ -356,6 +357,7 @@ public partial class LeitorView : UserControl
             _vm.IrParaPaginaSolicitada += AoSolicitarIrParaPagina;
             LigarAnotacoes(_vm);
             LigarABusca(_vm);
+            LigarACapa(_vm);
             ((INotifyCollectionChanged)_vm.Marcadores).CollectionChanged += AoMudarOsMarcadores;
             ((INotifyCollectionChanged)_vm.MarcadoresForaDoLivro).CollectionChanged += AoMudarOsMarcadores;
             _fecharAGaveta = FecharAGavetaSeAberta;

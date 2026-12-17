@@ -234,6 +234,16 @@ public sealed record OcorrenciaMarcada(int Pagina, int OrdemNaPagina, bool Achad
     public override string Tipo => "ocorrenciaMarcada";
 }
 
+/// <summary>
+/// Botao direito na pagina, ou Shift+F10 / tecla Menu com o foco na area de leitura (<c>menuDaPagina</c>, 1.1.0): a pessoa quer o menu da pagina ("Usar esta pagina como capa").
+/// <see cref="Pagina"/> e a pagina sob o ponteiro (ou a pagina atual, quando o menu vem do teclado) e <see cref="X"/> e <see cref="Y"/> sao o ponto do menu em pixels da pagina web
+/// (iguais a DIPs: o zoom do WebView2 esta desligado), relativos ao canto da area do viewer. O viewer so avisa; quem decide e desenha o menu e o host.
+/// </summary>
+public sealed record MenuDaPaginaPedido(int Pagina, double X, double Y) : EventoDoViewer
+{
+    public override string Tipo => "menuDaPagina";
+}
+
 public sealed record AtalhoPressionado(string Combinacao) : EventoDoViewer
 {
     public override string Tipo => "atalho";

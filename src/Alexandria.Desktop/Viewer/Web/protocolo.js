@@ -24,6 +24,7 @@ export const ID_DE_DESTAQUE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-
 export const OCORRENCIAS_TERMOS_MAX = 12;          // termos de um definirOcorrencias (= IConstrutorDeConsultaFts.MaximoDeTermos)
 export const OCORRENCIA_TERMO_MAX = 200;           // caracteres de um termo (= IConstrutorDeConsultaFts.TamanhoMaximoDoTexto)
 export const ORDEM_NA_PAGINA_MAX = 100000;         // maior "ordem na pagina" (a pagina indexada tem no maximo 100.000 caracteres)
+export const PONTO_DO_MENU_MAX = 20000;            // x e y de um menuDaPagina, em pixels da pagina web (= LimitesDoProtocolo.PontoDoMenuMaximo)
 export const ATALHOS = new Set(['Ctrl+F', 'Ctrl+D', 'Ctrl+H', 'Ctrl+J', 'Ctrl+G', 'Ctrl+O', 'Escape', 'Alt+ArrowLeft', 'F6', 'F9', 'Ctrl+0', 'Ctrl++', 'Ctrl+-']);
 
 const ID_VALIDO = /^[A-Za-z0-9_-]{1,64}$/;
@@ -235,6 +236,19 @@ export function validarAcaoSelecao(d) {
     if (!v.ok) return v;
     if (!corpo.temSelecao || corpo.incompleta) recusar('valorForaDaFaixa');
     return { ok: true, acao };
+  } catch (e) {
+    if (e instanceof Invalida) return { ok: false, motivo: e.message };
+    return { ok: false, motivo: 'erroInterno' };
+  }
+}
+
+/** Corpo de `menuDaPagina` (1.1.0): pagina 1 a PAGINA_MAX e o ponto do menu (x, y) entre 0 e PONTO_DO_MENU_MAX. Campos exatos. O host valida de novo (LeitorDeEventos.cs). */
+export function validarMenuDaPagina(d) {
+  try {
+    if (!ehObjetoSimples(d)) recusar('tipoDeCampoInvalido');
+    soPermite(d, ['pagina', 'x', 'y']);
+    inteiro(d, 'pagina', 1, PAGINA_MAX); numero(d, 'x', 0, PONTO_DO_MENU_MAX); numero(d, 'y', 0, PONTO_DO_MENU_MAX);
+    return { ok: true };
   } catch (e) {
     if (e instanceof Invalida) return { ok: false, motivo: e.message };
     return { ok: false, motivo: 'erroInterno' };

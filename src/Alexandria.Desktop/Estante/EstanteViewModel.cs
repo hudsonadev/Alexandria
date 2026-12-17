@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using Alexandria.Application.Capas;
 using Alexandria.Application.Catalogo;
 using Alexandria.Desktop.Estante.Dialogos;
 using Alexandria.Desktop.Servicos;
@@ -54,6 +55,11 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
     private readonly IExploradorDeArquivos _explorador;
     private readonly TimeProvider _relogio;
     private readonly ILogger<EstanteViewModel> _log;
+    private readonly GerenteDeCapas? _capas;
+    private readonly IObterCapaDoLivro? _obterCapa;
+    private readonly IDefinirCapaDoLivro? _definirCapa;
+    private readonly IMiniaturasDaEdicao? _miniaturas;
+    private (LivroId Id, EscolhaDaCapa Escolha, bool PdfAusente, bool PdfAlterado)? _chaveDoContinuar;
 
     private CancellationTokenSource? _consultaCts;
     private CancellationTokenSource? _buscaCts;
@@ -98,7 +104,11 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
         ISeletorDeArquivos seletor,
         IExploradorDeArquivos explorador,
         TimeProvider relogio,
-        ILogger<EstanteViewModel> log)
+        ILogger<EstanteViewModel> log,
+        IServicoDeCapas? capas = null,
+        IObterCapaDoLivro? obterCapa = null,
+        IDefinirCapaDoLivro? definirCapa = null,
+        IMiniaturasDaEdicao? miniaturas = null)
     {
         _consultar = consultar ?? throw new ArgumentNullException(nameof(consultar));
         _previsao = previsao ?? throw new ArgumentNullException(nameof(previsao));
@@ -110,6 +120,10 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
         _explorador = explorador ?? throw new ArgumentNullException(nameof(explorador));
         _relogio = relogio ?? throw new ArgumentNullException(nameof(relogio));
         _log = log ?? throw new ArgumentNullException(nameof(log));
+        _capas = capas is null ? null : new GerenteDeCapas(capas, ui, log);
+        _obterCapa = obterCapa;
+        _definirCapa = definirCapa;
+        _miniaturas = miniaturas;
 
         Avisos = new AvisosViewModel(relogio, ui);
         Dialogos = new FilaDeDialogos();
@@ -122,6 +136,12 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
     public AvisosViewModel Avisos { get; }
 
     public FilaDeDialogos Dialogos { get; }
+
+    /// <summary>A capa da faixa Continuar (altura 144, largura 86 a 113; desenhada 100). A faixa mostra a imagem quando ha.</summary>
+    public CapaVisivel CapaDoContinuar { get; } = new(LugarDaCapa.Continuar);
+
+    /// <summary>O gerente das capas (para os testes esperarem os pedidos); nulo sem <see cref="IServicoDeCapas"/>.</summary>
+    internal GerenteDeCapas? GerenteDeCapas => _capas;
 
     public IReadOnlyList<OpcaoDeOrdenacao> OpcoesDeOrdenacao => OpcaoDeOrdenacao.Todas;
 
@@ -362,6 +382,8 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
             Continuar = faixa;
         }
 
+        PedirCapaDoContinuar(estado.Continuar);
+
         var texto = TextoDeBusca.Trim();
         CabecalhoDaLista = estado.Buscando
             ? estado.TotalCorrespondente == 0
@@ -391,6 +413,7 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
         {
             if (Livros[i].Id is { } id && !ids.Contains(id))
             {
+                _capas?.Esquecer(Livros[i].Capa);
                 Livros.RemoveAt(i);
             }
         }
@@ -410,7 +433,9 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
 
             if (existente < 0)
             {
-                Livros.Insert(posicao, NovoItem(resumo));
+                var novo = NovoItem(resumo);
+                Livros.Insert(posicao, novo);
+                PedirCapaSeMudou(novo, resumo);
                 continue;
             }
 
@@ -420,7 +445,56 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
             }
 
             Livros[posicao].Atualizar(resumo);
+            PedirCapaSeMudou(Livros[posicao], resumo);
         }
+    }
+
+    /// <summary>Pede a imagem da capa na primeira vez e quando muda o que a decide (escolha, PDF ausente ou alterado); titulo, autor e progresso nao refazem a imagem.</summary>
+    private void PedirCapaSeMudou(LivroItemViewModel item, LivroResumo resumo)
+    {
+        if (_capas is not null && item.AtualizarChaveDaCapa(resumo))
+        {
+            _capas.Pedir(resumo.Id, item.Capa, resumo.Capa.Modo != ModoDaCapa.Desenhada);
+        }
+    }
+
+    private void PedirCapaDoContinuar(LivroResumo? livro)
+    {
+        if (_capas is null)
+        {
+            return;
+        }
+
+        if (livro is null)
+        {
+            _chaveDoContinuar = null;
+            _capas.Esquecer(CapaDoContinuar);
+            CapaDoContinuar.Limpar();
+            return;
+        }
+
+        var chave = (livro.Id, livro.Capa, livro.PdfAusente, livro.PdfAlterado);
+        if (_chaveDoContinuar == chave)
+        {
+            return;
+        }
+
+        if (_chaveDoContinuar is not { } anterior || anterior.Id != livro.Id)
+        {
+            CapaDoContinuar.Limpar(); // outro livro: nunca a imagem do anterior enquanto a nova chega
+        }
+
+        _chaveDoContinuar = chave;
+        _capas.Pedir(livro.Id, CapaDoContinuar, livro.Capa.Modo != ModoDaCapa.Desenhada);
+    }
+
+    /// <summary>
+    /// A escolha da capa de um livro mudou fora da Estante (menu da pagina no Leitor): recarrega a lista, e a lista pede a imagem nova (a chave da capa mudou).
+    /// </summary>
+    internal void AoMudarACapa(LivroId id)
+    {
+        _ = id;
+        _ = ComSegurancaAsync(RecarregarAsync);
     }
 
     private LivroItemViewModel NovoItem(LivroResumo resumo)
@@ -479,6 +553,7 @@ public sealed partial class EstanteViewModel : ObservableObject, IDisposable
         _buscaCts?.Cancel();
         _consultaCts?.Cancel();
         _importacaoCts?.Cancel();
+        _capas?.Dispose();
         ParaAtrasoDoCarregando();
         Avisos.Limpar();
         Dialogos.PropertyChanged -= AoMudarODialogo;

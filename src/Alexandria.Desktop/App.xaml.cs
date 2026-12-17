@@ -43,6 +43,9 @@ public partial class App : System.Windows.Application
 
         // Reindexacao automatica (E5-5): so depois da janela; Iniciar() volta na hora e a fila roda em segundo plano (com atraso inicial).
         _partida.Servicos.GetRequiredService<ReindexacaoEmSegundoPlano>().Iniciar();
+
+        // Cache de capas (1.1.0): varredura de miniaturas orfas em segundo plano, tambem so depois da janela.
+        _ = _partida.Servicos.GetRequiredService<Composicao.ManutencaoDasCapasNaPartida>().Iniciar();
     }
 
     protected override void OnExit(ExitEventArgs e)

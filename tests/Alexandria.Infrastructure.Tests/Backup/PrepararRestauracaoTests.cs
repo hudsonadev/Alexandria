@@ -115,8 +115,8 @@ public sealed class PrepararRestauracaoTests : IDisposable
         Assert.False(p.AreaNaRaizDoApp);
         Assert.Equal(VolumeDoWindows.Identificar(_ambiente.Pastas.Dados), VolumeDoWindows.Identificar(p.PastaDeDados));
         Assert.False(p.Migrado);
-        Assert.Equal(1, p.VersaoDoEsquemaDoBackup);
-        Assert.Equal(1, p.VersaoDoEsquemaPreparada);
+        Assert.Equal(RestauracaoDeTeste.Versao, p.VersaoDoEsquemaDoBackup);
+        Assert.Equal(RestauracaoDeTeste.Versao, p.VersaoDoEsquemaPreparada);
         Assert.Equal(new ContagensDoBackup(3, p.Contagens.Marcadores, p.Contagens.Destaques, p.Contagens.Notas), p.Contagens);
         Assert.Equal(p.Backup.Contagens, p.Contagens);
         Assert.Equal(p.Contagens, p.Backup.ContagensAtuais);
@@ -215,8 +215,8 @@ public sealed class PrepararRestauracaoTests : IDisposable
         var bom = await RestauracaoDeTeste.CriarBackupBomAsync(_ambiente);
         var vivoAntes = AmbienteDeBackup.Sha256DoArquivo(_ambiente.Pastas.ArquivoDoBanco);
         var dadosAntes = RestauracaoDeTeste.Arvore(_ambiente.Pastas.Dados);
-        var scripts = RestauracaoDeTeste.ScriptsComVersaoDois();
-        var inspecao = await RestauracaoDeTeste.Inspetor(_ambiente, versaoDoApp: 2).ExecutarAsync(bom, CancellationToken.None);
+        var scripts = RestauracaoDeTeste.ScriptsComVersaoSeguinte();
+        var inspecao = await RestauracaoDeTeste.Inspetor(_ambiente, versaoDoApp: RestauracaoDeTeste.Versao + 1).ExecutarAsync(bom, CancellationToken.None);
 
         var r = await PrepararAsync(bom, scripts: scripts);
 
@@ -225,14 +225,14 @@ public sealed class PrepararRestauracaoTests : IDisposable
         var p = r.Valor;
         Assert.True(p.Migrado);
         Assert.True(p.Backup.ExigeMigracao);
-        Assert.Equal(1, p.VersaoDoEsquemaDoBackup);
-        Assert.Equal(2, p.VersaoDoEsquemaPreparada);
+        Assert.Equal(RestauracaoDeTeste.Versao, p.VersaoDoEsquemaDoBackup);
+        Assert.Equal(RestauracaoDeTeste.Versao + 1, p.VersaoDoEsquemaPreparada);
         AssertAreaIdenticaAoVivo(p);
         using (var copia = PacoteLidoDeFormaIndependente.AbrirPuro(Path.Combine(p.PastaDeDados, "alexandria.db"), somenteLeitura: true))
         {
-            Assert.Equal(2, PacoteLidoDeFormaIndependente.Escalar(copia, "PRAGMA user_version"));
+            Assert.Equal(RestauracaoDeTeste.Versao + 1, PacoteLidoDeFormaIndependente.Escalar(copia, "PRAGMA user_version"));
             Assert.Equal(1, PacoteLidoDeFormaIndependente.Escalar(copia, "SELECT count(*) FROM teste_v2"));
-            Assert.Equal(["1", "2"], Colunas(copia, "SELECT version FROM schema_migration ORDER BY version"));
+            Assert.Equal(Enumerable.Range(1, RestauracaoDeTeste.Versao + 1).Select(v => v.ToString()).ToList(), Colunas(copia, "SELECT version FROM schema_migration ORDER BY version"));
             Assert.Equal("delete", Colunas(copia, "PRAGMA journal_mode").Single());
         }
 
@@ -242,7 +242,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
         using (var vivo = PacoteLidoDeFormaIndependente.AbrirPuro(_ambiente.Pastas.ArquivoDoBanco, somenteLeitura: true))
         using (var copia = PacoteLidoDeFormaIndependente.AbrirPuro(Path.Combine(p.PastaDeDados, "alexandria.db"), somenteLeitura: true))
         {
-            Assert.Equal(1, PacoteLidoDeFormaIndependente.Escalar(vivo, "PRAGMA user_version"));
+            Assert.Equal(RestauracaoDeTeste.Versao, PacoteLidoDeFormaIndependente.Escalar(vivo, "PRAGMA user_version"));
             foreach (var tabela in new[] { "book", "book_file", "reading_progress", "bookmark", "highlight", "note", "document_page" })
             {
                 Assert.Equal(PacoteLidoDeFormaIndependente.Despejar(vivo, tabela), PacoteLidoDeFormaIndependente.Despejar(copia, tabela));
@@ -257,7 +257,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
     {
         var bom = await RestauracaoDeTeste.CriarBackupBomAsync(_ambiente);
 
-        var r = await PrepararAsync(bom, scripts: RestauracaoDeTeste.ScriptsComVersaoDois("DELETE FROM bookmark;"));
+        var r = await PrepararAsync(bom, scripts: RestauracaoDeTeste.ScriptsComVersaoSeguinte("DELETE FROM bookmark;"));
 
         Assert.True(r.Falhou);
         Assert.Equal(CodigosDeErro.Restauracao.MigracaoFalhou, r.Erro.Codigo);
@@ -271,7 +271,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
         var bom = await RestauracaoDeTeste.CriarBackupBomAsync(_ambiente);
         var dadosAntes = RestauracaoDeTeste.Arvore(_ambiente.Pastas.Dados);
 
-        var r = await PrepararAsync(bom, scripts: RestauracaoDeTeste.ScriptsComVersaoDois("INSERT INTO tabela_que_nao_existe VALUES (1);"));
+        var r = await PrepararAsync(bom, scripts: RestauracaoDeTeste.ScriptsComVersaoSeguinte("INSERT INTO tabela_que_nao_existe VALUES (1);"));
 
         Assert.True(r.Falhou);
         Assert.Equal(CodigosDeErro.Restauracao.MigracaoFalhou, r.Erro.Codigo);
@@ -286,7 +286,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
         var bom = await RestauracaoDeTeste.CriarBackupBomAsync(_ambiente);
 
         // Apaga o inventario de arquivos mas deixa as contagens: so a comparacao do inventario pega.
-        var r = await PrepararAsync(bom, scripts: RestauracaoDeTeste.ScriptsComVersaoDois("UPDATE book_file SET size_bytes = size_bytes + 1;"));
+        var r = await PrepararAsync(bom, scripts: RestauracaoDeTeste.ScriptsComVersaoSeguinte("UPDATE book_file SET size_bytes = size_bytes + 1;"));
 
         Assert.True(r.Falhou);
         Assert.Equal(CodigosDeErro.Restauracao.MigracaoFalhou, r.Erro.Codigo);
@@ -297,7 +297,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
     public async Task Esquema_mais_novo_e_recusado_antes_de_extrair_qualquer_byte()
     {
         var bom = await RestauracaoDeTeste.CriarBackupBomAsync(_ambiente);
-        var novo = RestauracaoDeTeste.Reescrever(bom, Path.Combine(_ambiente.Raiz, "novo.alexandria-backup"), manifesto: j => j["versaoEsquema"] = 5);
+        var novo = RestauracaoDeTeste.Reescrever(bom, Path.Combine(_ambiente.Raiz, "novo.alexandria-backup"), manifesto: j => j["versaoEsquema"] = RestauracaoDeTeste.Versao + 4);
         var criados = 0;
 
         var r = await PrepararAsync(novo, OpcoesPequenas(c =>
@@ -408,7 +408,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
         var opcoes = new OpcoesDoBackup { ConsultarVolume = _ => new VolumeDoDestino(total + 16L * 1024 * 1024 + banco / 2, "NTFS") };
 
         var semMigracao = await PrepararAsync(bom, opcoes);
-        var comMigracao = await PrepararAsync(bom, opcoes, RestauracaoDeTeste.ScriptsComVersaoDois());
+        var comMigracao = await PrepararAsync(bom, opcoes, RestauracaoDeTeste.ScriptsComVersaoSeguinte());
 
         Assert.True(semMigracao.Sucesso);
         Assert.Equal(CodigosDeErro.Restauracao.SemEspaco, comMigracao.Erro.Codigo);
@@ -559,7 +559,7 @@ public sealed class PrepararRestauracaoTests : IDisposable
     public async Task Cancelar_em_QUALQUER_ponto_do_progresso_apaga_a_area_inteira_e_nao_toca_nos_dados(bool comMigracao)
     {
         var bom = await RestauracaoDeTeste.CriarBackupBomAsync(_ambiente, livros: 2, tamanhoDoPdf: 20_000);
-        var scripts = comMigracao ? RestauracaoDeTeste.ScriptsComVersaoDois() : null;
+        var scripts = comMigracao ? RestauracaoDeTeste.ScriptsComVersaoSeguinte() : null;
         var dadosAntes = RestauracaoDeTeste.Arvore(_ambiente.Pastas.Dados);
         var total = 0;
         var amostra = await PrepararAsync(bom, OpcoesPequenas(), scripts, new ProgressoSincrono<ProgressoDaRestauracao>(_ => total++));

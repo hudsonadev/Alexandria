@@ -20,12 +20,14 @@ internal sealed class RepositorioDeLivros : IRepositorioLivros
         "SELECT b.id AS Id, b.title AS Titulo, b.author AS Autor, b.publisher AS Editora, b.year AS Ano, " +
         "b.description AS Descricao, b.meta_source AS Fonte, f.rel_path AS ArquivoRelativo, f.original_filename AS NomeOriginal, " +
         "f.size_bytes AS TamanhoBytes, f.sha256 AS Hash, f.page_count AS TotalPaginas, f.index_state AS EstadoDoIndice, " +
-        "f.normalizer_version AS VersaoIndice, f.imported_at AS ImportadoEm, rp.last_read_at AS UltimaLeituraEm " +
+        "f.normalizer_version AS VersaoIndice, f.imported_at AS ImportadoEm, rp.last_read_at AS UltimaLeituraEm, " +
+        "b.cover_mode AS CapaModo, b.cover_page AS CapaPagina " +
         "FROM book b JOIN book_file f ON f.book_id = b.id LEFT JOIN reading_progress rp ON rp.book_id = b.id ";
 
     private const string SelecionarResumos =
         "SELECT b.id AS Id, b.title AS Titulo, b.author AS Autor, f.page_count AS TotalPaginas, f.index_state AS EstadoDoIndice, " +
-        "f.imported_at AS ImportadoEm, rp.last_read_at AS UltimaLeituraEm, rp.page AS PaginaAtual " +
+        "f.imported_at AS ImportadoEm, rp.last_read_at AS UltimaLeituraEm, rp.page AS PaginaAtual, " +
+        "b.cover_mode AS CapaModo, b.cover_page AS CapaPagina " +
         "FROM book b JOIN book_file f ON f.book_id = b.id LEFT JOIN reading_progress rp ON rp.book_id = b.id ";
 
     /// <summary>Substring em search_key (titulo + autor + editora ja normalizados); o termo chega normalizado e com os curingas escapados.</summary>
@@ -140,8 +142,8 @@ internal sealed class RepositorioDeLivros : IRepositorioLivros
             var autor = TextoDeBusca.Normalizar(livro.Autor);
 
             await _conexao.ExecuteAsync(new CommandDefinition(
-                "INSERT INTO book (id, title, author, publisher, year, description, meta_source, title_sort, author_sort, search_key, created_at, updated_at) " +
-                "VALUES (@id, @titulo, @autor, @editora, @ano, @descricao, @fonte, @tituloSort, @autorSort, @chave, @em, @em)",
+                "INSERT INTO book (id, title, author, publisher, year, description, meta_source, title_sort, author_sort, search_key, created_at, updated_at, cover_mode, cover_page) " +
+                "VALUES (@id, @titulo, @autor, @editora, @ano, @descricao, @fonte, @tituloSort, @autorSort, @chave, @em, @em, @capaModo, @capaPagina)",
                 new
                 {
                     id = TextoDoId(livro.Id),
@@ -155,6 +157,8 @@ internal sealed class RepositorioDeLivros : IRepositorioLivros
                     autorSort = autor,
                     chave = TextoDeBusca.Normalizar($"{livro.Titulo} {livro.Autor} {livro.Editora}"),
                     em = criadoEm,
+                    capaModo = CapaNoBanco.Modo(livro.Capa.Modo),
+                    capaPagina = livro.Capa.Pagina,
                 },
                 cancellationToken: ct)).ConfigureAwait(false);
 
@@ -230,6 +234,16 @@ internal sealed class RepositorioDeLivros : IRepositorioLivros
             return linhas == 1;
         });
 
+    public Task<bool> DefinirCapaAsync(LivroId id, EscolhaDaCapa capa, CancellationToken ct) =>
+        Proteger(async () =>
+        {
+            // So as duas colunas da capa; o gatilho trg_book_touch atualiza updated_at (nada na Estante ordena por ele).
+            var linhas = await _conexao.ExecuteAsync(new CommandDefinition(
+                "UPDATE book SET cover_mode = @modo, cover_page = @pagina WHERE id = @id",
+                new { id = TextoDoId(id), modo = CapaNoBanco.Modo(capa.Modo), pagina = capa.Pagina }, cancellationToken: ct)).ConfigureAwait(false);
+            return linhas == 1;
+        });
+
     private static string TextoDoId(LivroId id) => id.Valor.ToString("D");
 
     private static async Task<T> Proteger<T>(Func<Task<T>> operacao)
@@ -255,10 +269,15 @@ internal sealed class RepositorioDeLivros : IRepositorioLivros
         public string ImportadoEm { get; set; } = "";
         public string? UltimaLeituraEm { get; set; }
         public int? PaginaAtual { get; set; }
+        public string CapaModo { get; set; } = "first";
+        public int? CapaPagina { get; set; }
 
         public LivroResumo ParaResumo() => new(
             new LivroId(Guid.Parse(Id)), Titulo, Autor, TotalPaginas, EstadoDoIndice.ParaSituacao(),
-            TempoNoBanco.Ler(ImportadoEm), UltimaLeituraEm is null ? null : TempoNoBanco.Ler(UltimaLeituraEm), PaginaAtual);
+            TempoNoBanco.Ler(ImportadoEm), UltimaLeituraEm is null ? null : TempoNoBanco.Ler(UltimaLeituraEm), PaginaAtual)
+        {
+            Capa = CapaNoBanco.Ler(CapaModo, CapaPagina),
+        };
     }
 
     private sealed class LinhaDeLivro
@@ -279,11 +298,13 @@ internal sealed class RepositorioDeLivros : IRepositorioLivros
         public int? VersaoIndice { get; set; }
         public string ImportadoEm { get; set; } = "";
         public string? UltimaLeituraEm { get; set; }
+        public string CapaModo { get; set; } = "first";
+        public int? CapaPagina { get; set; }
 
         public Livro ParaLivro() => new(
             new LivroId(Guid.Parse(Id)), Titulo, Autor, Editora, Ano, Descricao, Fonte.ParaFonte(), ArquivoRelativo, NomeOriginal, TamanhoBytes,
             new HashSha256(Hash), TotalPaginas, EstadoDoIndice.ParaSituacao(), VersaoIndice ?? 0,
-            TempoNoBanco.Ler(ImportadoEm), LeituraCoerente());
+            TempoNoBanco.Ler(ImportadoEm), LeituraCoerente(), CapaNoBanco.Ler(CapaModo, CapaPagina));
 
         /// <summary>
         /// O relogio do computador pode voltar (ajuste manual, bateria, fuso): o banco aceita uma leitura anterior a importacao, mas o
@@ -345,5 +366,28 @@ internal static class FonteNoBanco
         "filename" => FonteDosMetadados.NomeDoArquivo,
         "manual" => FonteDosMetadados.Manual,
         _ => throw new InvalidOperationException($"meta_source desconhecido: {meta}."),
+    };
+}
+
+/// <summary>EscolhaDaCapa &lt;-&gt; book.cover_mode e book.cover_page (DATA-MODEL, esquema 2).</summary>
+internal static class CapaNoBanco
+{
+    public static string Modo(ModoDaCapa modo) => modo switch
+    {
+        ModoDaCapa.Primeira => "first",
+        ModoDaCapa.Pagina => "page",
+        ModoDaCapa.Desenhada => "drawn",
+        _ => throw new ArgumentOutOfRangeException(nameof(modo), modo, null),
+    };
+
+    /// <summary>
+    /// Leitura tolerante: o banco garante coerencia (CHECK e gatilhos), mas um valor que escape (banco editado a mao) nunca impede abrir a Estante.
+    /// Modo desconhecido ou "page" sem pagina valida vira pagina 1; pagina em modo que nao a usa e ignorada.
+    /// </summary>
+    public static EscolhaDaCapa Ler(string? modo, int? pagina) => modo switch
+    {
+        "drawn" => EscolhaDaCapa.Desenhada,
+        "page" when pagina is >= 1 => EscolhaDaCapa.DaPagina(pagina.Value),
+        _ => EscolhaDaCapa.Primeira,
     };
 }

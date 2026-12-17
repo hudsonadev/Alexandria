@@ -115,6 +115,9 @@ public sealed class ControladorDoViewer : IViewerDoLeitor, IAsyncDisposable
     /// <summary>O viewer achou (ou nao) a ocorrencia atual da busca na pagina (E5-4, R-B7). So chega com documento aberto.</summary>
     public event Action<OcorrenciaMarcada>? AoMarcarOcorrencia;
 
+    /// <summary>O viewer pediu o menu da pagina (botao direito ou Shift+F10): <c>menuDaPagina</c>. So chega com documento aberto.</summary>
+    public event Action<MenuDaPaginaPedido>? AoPedirMenuDaPagina;
+
     public event Action<Diagnostico>? AoReceberDiagnostico;
 
     /// <summary>O viewer ficou inutilizavel (processo caiu). O leitor deve recarregar (E3-5).</summary>
@@ -483,6 +486,9 @@ public sealed class ControladorDoViewer : IViewerDoLeitor, IAsyncDisposable
                 break;
             case OcorrenciaMarcada marcada when Estado == EstadoDoViewer.Aberto:
                 Notificar(AoMarcarOcorrencia, marcada);
+                break;
+            case MenuDaPaginaPedido menu when Estado == EstadoDoViewer.Aberto:
+                Notificar(AoPedirMenuDaPagina, menu);
                 break;
             case AtalhoPressionado atalho:
                 Notificar(AoPressionarAtalho, atalho.Combinacao);

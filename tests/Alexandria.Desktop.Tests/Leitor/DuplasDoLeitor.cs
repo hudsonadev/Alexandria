@@ -88,6 +88,10 @@ internal sealed class ViewerFalso(Registro registro, string nome = "v1") : IView
 
     public event Action<OcorrenciaMarcada>? AoMarcarOcorrencia;
 
+    public event Action<MenuDaPaginaPedido>? AoPedirMenuDaPagina;
+
+    public void DispararMenuDaPagina(MenuDaPaginaPedido pedido) => AoPedirMenuDaPagina?.Invoke(pedido);
+
     public event Action<Erro>? AoFalhar;
 
     /// <summary>Comandos de busca que o Leitor mandou ao viewer (E5-4): termos, prefixo, atual e o id de correlacao, e quantas vezes limpou.</summary>

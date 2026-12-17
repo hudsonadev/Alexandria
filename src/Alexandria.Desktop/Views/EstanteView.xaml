@@ -21,6 +21,7 @@
                 <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
                 <ResourceDictionary Source="/Alexandria;component/Tema/DialogosDaEstante.xaml"/>
                 <ResourceDictionary Source="/Alexandria;component/Tema/BackupDaEstante.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/CapaDoLivro.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <ImageBrush x:Key="GraoDePapiro" ImageSource="pack://application:,,,/Alexandria;component/Tema/grao.png" TileMode="Tile"
@@ -38,48 +39,6 @@
                 <Setter Property="Foreground" Value="{StaticResource Tinta3}"/>
             </Style>
 
-            <Style x:Key="TextoDaCapa" TargetType="TextBlock">
-                <Setter Property="FontFamily" Value="{StaticResource FonteCapa}"/>
-                <Setter Property="TextAlignment" Value="Center"/>
-                <Setter Property="TextWrapping" Value="Wrap"/>
-                <Setter Property="Foreground" Value="{Binding Paleta.Texto}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Paleta.Digitalizado}" Value="True">
-                        <Setter Property="FontFamily" Value="{StaticResource FonteCapaDigitalizada}"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-            <DataTemplate x:Key="Capa">
-                <Grid Background="{Binding Paleta.Fundo}" ClipToBounds="True">
-                    <Border Margin="6" BorderBrush="{Binding Paleta.Texto}" BorderThickness="1" Opacity="0.35" IsHitTestVisible="False"/>
-                    <Grid Margin="10,14">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Style="{StaticResource TextoDaCapa}" FontSize="12" LineHeight="15"
-                                   LineStackingStrategy="BlockLineHeight" Text="{Binding TituloDaCapa}" TextTrimming="CharacterEllipsis" MaxHeight="90"/>
-                        <TextBlock Grid.Row="2" Style="{StaticResource TextoDaCapa}" FontSize="9" Opacity="0.85"
-                                   Text="{Binding AutorDaCapa}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-                    </Grid>
-                    <Border VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Height="3" Background="{StaticResource Ouro}"
-                            RenderTransformOrigin="0,0" Visibility="{Binding PercentualLido, Converter={StaticResource PercentualParaVisibilidade}}">
-                        <Border.RenderTransform>
-                            <ScaleTransform ScaleX="{Binding PercentualLido, Converter={StaticResource PercentualParaFracao}}"/>
-                        </Border.RenderTransform>
-                    </Border>
-                    <Rectangle HorizontalAlignment="Left" Width="1" Fill="#14FFFFFF" IsHitTestVisible="False"/>
-                </Grid>
-            </DataTemplate>
-
-            <!-- Capa pendente (importando ou na fila): espaco reservado neutro, filete tracejado, sem texto. A legenda leva o nome do arquivo. -->
-            <DataTemplate x:Key="CapaPendente">
-                <Grid Background="{StaticResource Pedra}">
-                    <Rectangle Margin="6" Stroke="{StaticResource Tinta3}" StrokeThickness="1" StrokeDashArray="3 3" Opacity="0.6" IsHitTestVisible="False"/>
-                </Grid>
-            </DataTemplate>
-
             <!-- Sombra em bitmap so para o que nao esta na grade (a capa da faixa Continuar e os avisos); na grade a sombra de contato e pintada pelo painel. -->
             <Style x:Key="SombraDaCapa" TargetType="Border">
                 <Setter Property="Background" Value="Black"/>
@@ -91,28 +50,43 @@
                 </Setter>
             </Style>
 
-            <!-- Item da grade: 120 x 268 = capa 168 + 28 ate a legenda + area de legenda de 72. A capa pressionada vai a 92%. -->
+            <!-- Item da grade: coluna de 132 x 268 = capa 168 + 28 ate a legenda + area de legenda de 72. A capa (100 a 132 com a imagem, 120 desenhada) e a legenda (120)
+                 ficam a esquerda da coluna. A capa pressionada vai a 92%. -->
             <DataTemplate x:Key="ItemDaGrade" DataType="{x:Type est:LivroItemViewModel}">
-                <StackPanel Width="120">
+                <StackPanel Width="132">
                     <Grid Height="168">
-                        <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False">
-                            <ContentControl.Style>
-                                <Style TargetType="ContentControl">
-                                    <Setter Property="ContentTemplate" Value="{StaticResource Capa}"/>
+                        <Grid HorizontalAlignment="Left" Width="{Binding Capa.Largura}">
+                            <Grid.Style>
+                                <Style TargetType="Grid">
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding EhPendente}" Value="True">
-                                            <Setter Property="ContentTemplate" Value="{StaticResource CapaPendente}"/>
-                                        </DataTrigger>
                                         <DataTrigger Binding="{Binding EstaPressionada, RelativeSource={RelativeSource AncestorType=ctl:CapaDaGrade}}" Value="True">
                                             <Setter Property="Opacity" Value="0.92"/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
-                            </ContentControl.Style>
-                        </ContentControl>
-                        <!-- O livro que acaba de entrar vai da capa neutra para a sua cor em 200 ms. -->
-                        <Border x:Name="VeuDeEntrada" Background="{StaticResource Pedra}" IsHitTestVisible="False" Visibility="Collapsed"/>
+                            </Grid.Style>
+                            <!-- Sem imagem (carregando, falha, escolha "capa desenhada", sem PDF e sem cache) ou pendente: a capa desenhada ou a neutra. -->
+                            <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False"
+                                            Visibility="{Binding Capa.TemImagem, Converter={StaticResource InverterBoolParaVisibilidade}}">
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource Capa}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding EhPendente}" Value="True">
+                                                <Setter Property="ContentTemplate" Value="{StaticResource CapaPendente}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
+                            <ctl:CapaComImagem Imagem="{Binding Capa.Imagem}" ForaDaFaixa="{Binding Capa.ForaDaFaixa}" AnimarEntrada="{Binding Capa.AnimarEntrada}"
+                                               PercentualLido="{Binding PercentualLido}"
+                                               Visibility="{Binding Capa.TemImagem, Converter={StaticResource BoolParaVisibilidade}}"/>
+                            <!-- O livro que acaba de entrar vai da capa neutra para a sua cor em 200 ms. -->
+                            <Border x:Name="VeuDeEntrada" Background="{StaticResource Pedra}" IsHitTestVisible="False" Visibility="Collapsed"/>
+                        </Grid>
                     </Grid>
+                    <StackPanel Width="120" HorizontalAlignment="Left">
                     <TextBlock Margin="0,28,0,0" Text="{Binding Titulo}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Marmore}"
                                TextWrapping="Wrap" TextTrimming="CharacterEllipsis" LineHeight="17" LineStackingStrategy="BlockLineHeight" MaxHeight="36">
                         <TextBlock.Style>
@@ -174,6 +148,7 @@
                         <TextBlock Grid.Column="1" Text="{x:Static est:LivroItemViewModel.TextoDigitalizado}" FontSize="12"
                                    Foreground="{StaticResource Tinta2}" TextWrapping="Wrap"/>
                     </Grid>
+                    </StackPanel>
                 </StackPanel>
                 <DataTemplate.Triggers>
                         <DataTrigger Binding="{Binding EntrouAgora}" Value="True">
@@ -210,6 +185,7 @@
                 <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                 <Setter Property="AutomationProperties.Name" Value="{Binding NomeAcessivel}"/>
                 <Setter Property="ContextMenu" Value="{StaticResource MenuDoLivroNaGrade}"/>
+                <Setter Property="ctl:CapaDaGrade.LarguraDaCapa" Value="{Binding Capa.Largura}"/>
                 <EventSetter Event="MouseLeftButtonUp" Handler="AoSoltarOCliqueNoLivro"/>
                 <Setter Property="Template">
                     <Setter.Value>
@@ -217,12 +193,15 @@
                             <Grid Background="Transparent">
                                 <ContentPresenter/>
                                 <!-- Hover: 1 px tinta3, 2 px de afastamento. Foco: ouro 2 px a 2 px, mais o filete poco de 1 px por fora
-                                     (sobre a tabua o ouro sozinho fica a 1,9:1 do realce da madeira). A capa tem 120 x 168 no alto do item. -->
-                                <Border x:Name="Hover" VerticalAlignment="Top" Margin="-3,-3,-3,0" Height="174" BorderBrush="{StaticResource Tinta3}"
+                                     (sobre a tabua o ouro sozinho fica a 1,9:1 do realce da madeira). A capa tem 100 a 132 (120 desenhada) x 168 no alto do item. -->
+                                <Border x:Name="Hover" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="-3,-3,0,0" Height="174" BorderBrush="{StaticResource Tinta3}"
+                                        Width="{Binding LarguraDaCapa, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Somar}, ConverterParameter=6}"
                                         BorderThickness="1" IsHitTestVisible="False" Visibility="Collapsed"/>
-                                <Border x:Name="Poco" VerticalAlignment="Top" Margin="-5,-5,-5,0" Height="178" BorderBrush="{StaticResource Poco}"
+                                <Border x:Name="Poco" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="-5,-5,0,0" Height="178" BorderBrush="{StaticResource Poco}"
+                                        Width="{Binding LarguraDaCapa, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Somar}, ConverterParameter=10}"
                                         BorderThickness="1" IsHitTestVisible="False" Visibility="Collapsed"/>
-                                <Border x:Name="Foco" VerticalAlignment="Top" Margin="-4,-4,-4,0" Height="176" BorderBrush="{StaticResource Ouro}"
+                                <Border x:Name="Foco" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="-4,-4,0,0" Height="176" BorderBrush="{StaticResource Ouro}"
+                                        Width="{Binding LarguraDaCapa, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Somar}, ConverterParameter=8}"
                                         BorderThickness="2" IsHitTestVisible="False" Visibility="Collapsed"/>
                             </Grid>
                             <ControlTemplate.Triggers>
@@ -588,13 +567,22 @@
                 AutomationProperties.Name="{Binding Continuar.NomeAcessivel}"
                 Visibility="{Binding MostrarFaixaContinuar, Converter={StaticResource BoolParaVisibilidade}}">
             <StackPanel Orientation="Horizontal" Margin="32,0" DataContext="{Binding Continuar}" HorizontalAlignment="Left" VerticalAlignment="Center">
-                <Grid Width="100" Height="144">
-                    <Border Style="{StaticResource SombraDaCapa}" Margin="6,12,6,0">
-                        <Border.Effect>
-                            <DropShadowEffect ShadowDepth="0" BlurRadius="20" Opacity="0.85" Color="Black"/>
-                        </Border.Effect>
-                    </Border>
-                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Capa}" Focusable="False" IsTabStop="False"/>
+                <!-- Vaga fixa de 113 x 144: a capa (86 a 113; 100 desenhada) fica a esquerda e embaixo, e o texto comeca sempre em x = 32 + 113 + 32 = 177. -->
+                <Grid Width="113" Height="144">
+                    <Grid HorizontalAlignment="Left" VerticalAlignment="Bottom" Height="144" Width="{Binding DataContext.CapaDoContinuar.Largura, ElementName=Visao}">
+                        <Border Style="{StaticResource SombraDaCapa}" Margin="6,12,6,0">
+                            <Border.Effect>
+                                <DropShadowEffect ShadowDepth="0" BlurRadius="20" Opacity="0.85" Color="Black"/>
+                            </Border.Effect>
+                        </Border>
+                        <ContentControl Content="{Binding DataContext.Continuar, ElementName=Visao}" ContentTemplate="{StaticResource Capa}" Focusable="False" IsTabStop="False"
+                                        Visibility="{Binding DataContext.CapaDoContinuar.TemImagem, ElementName=Visao, Converter={StaticResource InverterBoolParaVisibilidade}}"/>
+                        <ctl:CapaComImagem Imagem="{Binding DataContext.CapaDoContinuar.Imagem, ElementName=Visao}"
+                                           ForaDaFaixa="{Binding DataContext.CapaDoContinuar.ForaDaFaixa, ElementName=Visao}"
+                                           AnimarEntrada="{Binding DataContext.CapaDoContinuar.AnimarEntrada, ElementName=Visao}"
+                                           PercentualLido="{Binding PercentualLido}"
+                                           Visibility="{Binding DataContext.CapaDoContinuar.TemImagem, ElementName=Visao, Converter={StaticResource BoolParaVisibilidade}}"/>
+                    </Grid>
                 </Grid>
                 <StackPanel Margin="32,0,0,0" VerticalAlignment="Center">
                     <ctl:TextoEspacado Texto="Continuar" Style="{StaticResource Rotulo}" Foreground="{StaticResource Tinta2}"/>

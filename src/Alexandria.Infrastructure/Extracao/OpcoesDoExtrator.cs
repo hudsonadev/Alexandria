@@ -23,6 +23,12 @@ public sealed record OpcoesDoExtrator(
     /// <summary>Teto da chamada inteira de <c>extrair</c>. <c>TempoLimite</c> e, nela, o maximo SEM chegar uma mensagem nova.</summary>
     public TimeSpan TempoTotalDaExtracao { get; init; } = TempoTotalDaExtracaoPadrao;
 
+    /// <summary>
+    /// Pasta onde o extrator grava o bitmap do comando <c>capa</c> (arquivo temporario por chamada, apagado ao fim). Nulo = a pasta temporaria do usuario. A partida real informa
+    /// <c>PastasDoAplicativo.Temporaria</c>.
+    /// </summary>
+    public string? PastaDasCapas { get; init; }
+
     /// <summary>Argumentos fixos passados ao executavel (o executavel de teste usa para escolher o comportamento).</summary>
     public IReadOnlyList<string> Argumentos { get; init; } = [];
 }

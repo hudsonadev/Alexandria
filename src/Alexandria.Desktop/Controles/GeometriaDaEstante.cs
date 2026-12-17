@@ -10,9 +10,15 @@ namespace Alexandria.Desktop.Controles;
 /// </summary>
 public sealed class GeometriaDaEstante
 {
-    public const double LarguraDaCapa = 120;
+    /// <summary>
+    /// Largura da COLUNA: a maior capa (132). A capa em si tem 100 a 132 (a imagem da pagina) ou 120 (desenhada), alinhada a esquerda da coluna; a legenda tem 120
+    /// (CAPA-DO-LIVRO 2.2). Coluna 132 + vao minimo 40 = passo de 172, o mesmo de antes (120 + 52).
+    /// </summary>
+    public const double LarguraDaCapa = 132;
+    public const double LarguraDaLegenda = 120;
+    public const double LarguraDaCapaDesenhada = 120;
     public const double AlturaDaCapa = 168;
-    public const double VaoEntreColunas = 52;
+    public const double VaoEntreColunas = 40;
     public const double PassoDaColuna = LarguraDaCapa + VaoEntreColunas;
 
     /// <summary>Altura fixa de cada andar: 16 + 168 - 4 + 20 + 12 + 72.</summary>
@@ -115,13 +121,17 @@ public sealed class GeometriaDaEstante
 
     public (int Fileira, int Coluna) PosicaoDe(int indice) => (indice / Colunas, indice % Colunas);
 
-    public Rect Capa(int indice)
+    /// <summary>A COLUNA da capa (132 x 168). A capa real, mais estreita, fica a esquerda dela: use <see cref="Capa(int, double)"/> com a largura dela.</summary>
+    public Rect Capa(int indice) => Capa(indice, LarguraDaCapa);
+
+    /// <summary>A capa de largura <paramref name="largura"/> (100 a 132; 120 a desenhada), alinhada a esquerda da coluna.</summary>
+    public Rect Capa(int indice, double largura)
     {
         var (fileira, coluna) = PosicaoDe(indice);
-        return new Rect(X0 + coluna * PassoDaColuna, TopoDaFileira(fileira) + RespiroSobreACapa, LarguraDaCapa, AlturaDaCapa);
+        return new Rect(X0 + coluna * PassoDaColuna, TopoDaFileira(fileira) + RespiroSobreACapa, largura, AlturaDaCapa);
     }
 
-    /// <summary>Capa mais a legenda: 120 x 268 (168 + 28 + 72).</summary>
+    /// <summary>Coluna mais a legenda: 132 x 268 (168 + 28 + 72); a legenda mora nos 120 da esquerda.</summary>
     public Rect Item(int indice)
     {
         var capa = Capa(indice);

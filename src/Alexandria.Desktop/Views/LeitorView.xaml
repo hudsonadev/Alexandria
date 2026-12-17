@@ -20,6 +20,7 @@
                 <ResourceDictionary Source="/Alexandria;component/Tema/Controles.xaml"/>
                 <ResourceDictionary Source="/Alexandria;component/Tema/Anotacoes.xaml"/>
                 <ResourceDictionary Source="/Alexandria;component/Tema/BuscaNoLeitor.xaml"/>
+                <ResourceDictionary Source="/Alexandria;component/Tema/CapaDoLivro.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Pagina-esqueleto do design (prototipo .folha.esq): #1A2438, sem sombra. -->
@@ -623,7 +624,15 @@
 
                 <Grid x:Name="AreaDaPagina" Grid.Row="0">
                     <!-- A area do viewer: o WebView2 e posto aqui pela JanelaDoLeitor, a 6 px das bordas laterais da janela (spike E3-S1). -->
-                    <Grid x:Name="AreaDoViewer" Style="{StaticResource AreaDoViewerEstilo}"/>
+                    <Grid x:Name="AreaDoViewer" Style="{StaticResource AreaDoViewerEstilo}">
+                        <!-- Menu da pagina (1.1.0): abre como o menu nativo do WPF sobre o WebView2 (janela propria, sem o problema de airspace); aberto por LeitorView.Capa.cs. -->
+                        <Grid.ContextMenu>
+                            <ContextMenu x:Name="MenuDaPagina" Style="{StaticResource MenuDoLeitor}" Placement="Relative" PlacementTarget="{Binding ElementName=AreaDoViewer}">
+                                <MenuItem x:Name="ItemUsarComoCapa" Style="{StaticResource ItemDoMenuDoLeitor}" Command="{Binding UsarPaginaComoCapaCommand}"
+                                          Header="{Binding TextoDoItemDoMenuDaCapa}" IsEnabled="{Binding PaginaDoMenuJaEhACapa, Converter={StaticResource InverterBool}}"/>
+                            </ContextMenu>
+                        </Grid.ContextMenu>
+                    </Grid>
 
                     <!-- leitor-abrindo: pagina-esqueleto com o texto no meio. O tamanho segue a conta do prototipo (ver AjustarEsqueleto). -->
                     <Grid x:Name="Esqueleto" Style="{StaticResource EsqueletoEstilo}">
@@ -666,6 +675,30 @@
                         </Border>
                     </Grid>
                 </Grid>
+
+                <!-- Aviso da capa (1.1.0, CAPA-DO-LIVRO 5.2): canto inferior direito da area da pagina, 24 acima da regua e 24 da direita, pedra com filete ouro de 3 px (terracota na falha), sem
+                     acao, some em 6 s, role=status (leitura educada). E um Popup porque nada do WPF pode ficar sobre o hwnd do WebView2 (airspace); segue a janela e a gaveta. -->
+                <Popup x:Name="AvisoDaCapaPopup" PlacementTarget="{Binding ElementName=AreaDaPagina}" Placement="Custom" AllowsTransparency="True" StaysOpen="True"
+                       IsOpen="{Binding AvisoDaCapaVisivel, Mode=OneWay}" Focusable="False" PopupAnimation="None">
+                    <Border x:Name="AvisoDaCapa" Background="{StaticResource Pedra}" BorderThickness="3,0,0,0" MinWidth="360" MaxWidth="480" Padding="16,12" Focusable="False"
+                            AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{Binding TextoDoAvisoDaCapa}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="BorderBrush" Value="{StaticResource Ouro}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding AvisoDaCapaEhErro}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource Terracota}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <TextBlock x:Name="TextoDoAvisoDaCapaBloco" Text="{Binding TextoDoAvisoDaCapa}" FontSize="13" Foreground="{StaticResource Marmore}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding OrientacaoDoAvisoDaCapa}" FontSize="13" Foreground="{StaticResource Tinta3}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                       Visibility="{Binding OrientacaoDoAvisoDaCapa, Converter={StaticResource TextoParaVisibilidade}}"/>
+                        </StackPanel>
+                    </Border>
+                </Popup>
 
                 <!-- Aviso de erro de marcador (4.2): nao bloqueante, nunca sobre o WebView2 (airspace). "O que houve" em marmore + consequencia em tinta2. -->
                 <!-- Aviso de erro de destaque/nota (FAIXA PROPRIA, E4-3): mesmo molde da faixa de marcador (32, pedra, filete terracota 2x14, "o que houve" em

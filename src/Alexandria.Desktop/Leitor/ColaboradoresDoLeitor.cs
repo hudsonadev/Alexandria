@@ -1,4 +1,5 @@
 using Alexandria.Application.Busca;
+using Alexandria.Application.Capas;
 using Alexandria.Application.Extracao;
 using Alexandria.Application.Leitura;
 using Alexandria.Desktop.Servicos;
@@ -53,6 +54,12 @@ public sealed class ColaboradoresDoLeitor
 
     /// <summary>Tempos do autosave das notas (debounce de 600 ms, espera maxima); nulo = os padroes. Os testes usam tempos controlados.</summary>
     public OpcoesDoGravadorDeNota? OpcoesDoGravadorDeNota { get; init; }
+
+    /// <summary>Ler a escolha da capa do livro aberto (o item do menu da pagina fica desabilitado quando a pagina ja e a capa; 1.1.0).</summary>
+    public IObterCapaDoLivro? ObterCapa { get; init; }
+
+    /// <summary>Gravar "Usar esta pagina como capa" (1.1.0).</summary>
+    public IDefinirCapaDoLivro? DefinirCapa { get; init; }
 
     /// <summary>Importar (Ctrl+O) e remover (erro "arquivo ausente") pela Estante.</summary>
     public IPonteDaEstante? Estante { get; init; }

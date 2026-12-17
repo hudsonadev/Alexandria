@@ -407,6 +407,46 @@ public sealed class ViewerIntegracaoTests : IClassFixture<AmbienteDoViewer>
         Assert.True(Math.Abs(p2.GetProperty("fracao").GetDouble() - f1) <= 1e-6, $"fracao mudou: {f1} -> {p2.GetProperty("fracao").GetDouble()}");
     }
 
+    // ---------- menu da pagina (1.1.0) ----------
+
+    [FatoDoViewer]
+    public async Task Botao_direito_na_pagina_pede_o_menu_da_pagina_sob_o_ponteiro_e_do_teclado_a_pagina_atual()
+    {
+        var relativo = Copiar("menu.pdf", PdfsDeTeste.Simples(5));
+        Assert.True((await AbrirAsync(new PedidoDeAbertura(relativo))).Sucesso);
+        Assert.True(await _amb.EsperarAsync(async () =>
+        {
+            var p = await _amb.JsAsync("window.__alexDiag.inspecionarPagina(2)");
+            return p.ValueKind == JsonValueKind.Object && p.GetProperty("pronta").GetBoolean();
+        }, TimeSpan.FromSeconds(15)));
+        var pedidos = new List<MenuDaPaginaPedido>();
+        void Ouvir(MenuDaPaginaPedido pedido) { lock (pedidos) { pedidos.Add(pedido); } }
+        _amb.Controlador.AoPedirMenuDaPagina += Ouvir;
+        try
+        {
+            // Botao direito no meio da pagina 2: o menu do navegador nao abre (preventDefault) e o host recebe a pagina e o ponto.
+            var cancelado = await _amb.JsAsync(
+                "(() => { const p = document.querySelector('.page[data-n=\"2\"]'); p.scrollIntoView(); const r = p.getBoundingClientRect();" +
+                " const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: Math.round(r.left + 20), clientY: Math.round(r.top + 20) });" +
+                " return !p.dispatchEvent(e); })()");
+            Assert.True(cancelado.GetBoolean(), "o menu do navegador tem de ser bloqueado");
+            Assert.True(await _amb.EsperarAsync(() => Task.FromResult(pedidos.Count == 1), TimeSpan.FromSeconds(5)));
+            Assert.Equal(2, pedidos[0].Pagina);
+            Assert.InRange(pedidos[0].X, 0, 20_000);
+
+            // Do teclado (Shift+F10: botao 0, sem ponto): vale a pagina atual e o ponto vem da area de leitura.
+            await _amb.JsAsync("document.getElementById('leitor').dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 0 })) && 0");
+            Assert.True(await _amb.EsperarAsync(() => Task.FromResult(pedidos.Count == 2), TimeSpan.FromSeconds(5)));
+            Assert.InRange(pedidos[1].Pagina, 1, 5);
+        }
+        finally
+        {
+            _amb.Controlador.AoPedirMenuDaPagina -= Ouvir;
+        }
+
+        await FecharAsync();
+    }
+
     [FatoDoViewer]
     public async Task Eventos_de_posicao_nao_passam_de_4_por_segundo_durante_a_rolagem_continua()
     {

@@ -7,7 +7,7 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <Deterministic>true</Deterministic>
     <RootNamespace>Alexandria</RootNamespace>
-    <!-- Fonte unica da versao (tools/publicar.ps1 le daqui). 1.0.0 e a versao de entrega (decisao do gestor, G7, 2026-12-15). -->
-    <Version>1.0.0</Version>
+    <!-- Fonte unica da versao (tools/publicar.ps1 le daqui). 1.1.0: capa do livro (aprovada em 2026-12-17); a 1.0.0 foi a versao de entrega do G7. -->
+    <Version>1.1.0</Version>
   </PropertyGroup>
 </Project>

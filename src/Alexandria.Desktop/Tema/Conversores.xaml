@@ -3,9 +3,11 @@
                     xmlns:ctl="clr-namespace:Alexandria.Desktop.Controles">
     <BooleanToVisibilityConverter x:Key="BoolParaVisibilidade"/>
     <ctl:InverterBoolConverter x:Key="InverterBool"/>
+    <ctl:InverterBoolParaVisibilidadeConverter x:Key="InverterBoolParaVisibilidade"/>
     <ctl:TextoParaVisibilidadeConverter x:Key="TextoParaVisibilidade"/>
     <ctl:PercentualParaFracaoConverter x:Key="PercentualParaFracao"/>
     <ctl:PercentualParaVisibilidadeConverter x:Key="PercentualParaVisibilidade"/>
     <ctl:SaoIguaisConverter x:Key="SaoIguais"/>
     <ctl:DoubleParaMargemEsquerdaConverter x:Key="DoubleParaMargemEsquerda"/>
+    <ctl:SomarConverter x:Key="Somar"/>
 </ResourceDictionary>
